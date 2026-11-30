@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AuditFlow Pro — Statutory Audit & Finalization Suite</title>
+  <title>AuditFlow Pro v2.0 — Interactive Statutory Audit Suite</title>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
       --surface: #ffffff;
-      --border: #e2e8f0;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
       --text: #0f172a;
-      --muted: #64748b;
+      --muted: #475569;
       --primary: #1e3a8a;
       --primary-hover: #172554;
       --accent: #2563eb;
@@ -23,6 +24,9 @@
       --green-bg: #f0fdf4;
       --green-text: #15803d;
       --green-border: #bbf7d0;
+      --blue-bg: #eff6ff;
+      --blue-text: #1d4ed8;
+      --blue-border: #bfdbfe;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,14 +34,15 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
+      font-size: 14px;
     }
 
     /* Header */
     header {
       background: var(--primary);
-      color: #ffffff;
-      padding: 16px 28px;
+      color: #fff;
+      padding: 14px 26px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -45,928 +50,84 @@
       gap: 12px;
       border-bottom: 3px solid #1d4ed8;
     }
-    .brand h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
-    .brand p { font-size: 0.8rem; color: #cbd5e1; }
-    .privacy-badge {
-      background: rgba(255,255,255,0.12);
+    .brand h1 { font-size: 1.2rem; font-weight: 700; }
+    .brand p { font-size: 0.78rem; color: #cbd5e1; }
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .pill-info {
+      background: rgba(255,255,255,0.14);
       border: 1px solid rgba(255,255,255,0.25);
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 6px;
-      font-size: 0.78rem;
-      color: #e2e8f0;
+      font-size: 0.76rem;
+      color: #f8fafc;
     }
 
-    .container { max-width: 1360px; margin: 24px auto; padding: 0 20px; }
+    .container { max-width: 1420px; margin: 20px auto; padding: 0 18px; }
 
-    /* Upload Panel */
-    .upload-card {
+    /* Cards & Buttons */
+    .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-light);
       border-radius: 10px;
-      padding: 22px;
+      padding: 18px 20px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
-    .upload-header {
+    .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
       gap: 10px;
     }
-    .upload-header h2 { font-size: 1.05rem; font-weight: 700; }
+    .card-top h2 { font-size: 1rem; font-weight: 700; }
+
     .upload-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
       align-items: end;
     }
     .file-box {
       border: 1.5px dashed #94a3b8;
       border-radius: 8px;
-      padding: 14px;
+      padding: 12px 14px;
       background: #f8fafc;
     }
-    .file-box label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-    .file-box small { display: block; color: var(--muted); font-size: 0.76rem; margin-top: 4px; }
-    input[type="file"] { font-size: 0.85rem; width: 100%; }
+    .file-box label { display: block; font-weight: 600; font-size: 0.84rem; margin-bottom: 5px; }
+    .file-box small { display: block; color: var(--muted); font-size: 0.74rem; margin-top: 4px; }
+    input[type="file"] { font-size: 0.82rem; width: 100%; }
 
-    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
     button {
       cursor: pointer;
       border: none;
-      border-radius: 7px;
-      padding: 10px 16px;
-      font-size: 0.86rem;
+      border-radius: 6px;
+      padding: 9px 14px;
+      font-size: 0.83rem;
       font-weight: 600;
-      transition: background 0.15s;
+      transition: all 0.15s;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #1d4ed8; }
     .btn-secondary { background: #e2e8f0; color: #1e293b; }
     .btn-secondary:hover { background: #cbd5e1; }
-    .btn-outline {
-      background: #fff;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 12px;
-      font-size: 0.8rem;
-    }
-    .btn-outline:hover { background: #f1f5f9; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-sm { padding: 5px 10px; font-size: 0.76rem; }
 
-    /* Status Banner */
     #statusBar {
-      margin-top: 14px;
-      padding: 10px 14px;
+      margin-top: 12px;
+      padding: 9px 13px;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       display: none;
     }
     .status-ok { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
     .status-err { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
 
-    /* KPI Strip */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 16px;
-    }
-    .kpi .label { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
-    .kpi .value { font-size: 1.35rem; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
-    .kpi .sub { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
-
-    /* Tabs */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      border-bottom: 2px solid var(--border);
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-    .tab-btn {
-      background: transparent;
-      color: var(--muted);
-      border-radius: 6px 6px 0 0;
-      padding: 10px 18px;
-      font-size: 0.9rem;
-      border-bottom: 3px solid transparent;
-      margin-bottom: -2px;
-    }
-    .tab-btn.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
+    /* Engagement Summary Strip */
+    .scope-bar {
       background: #eff6ff;
-    }
-
-    /* Controls & Table */
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
-    }
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    input[type="text"], select {
-      padding: 8px 11px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.85rem;
-      background: #fff;
-    }
-    input[type="text"] { min-width: 240px; }
-
-    .table-wrap { overflow-x: auto; max-height: 600px; border: 1px solid var(--border); border-radius: 7px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    th {
-      position: sticky;
-      top: 0;
-      background: #f1f5f9;
-      color: #334155;
-      font-weight: 700;
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-      z-index: 2;
-    }
-    td {
-      padding: 9px 12px;
-      border-bottom: 1px solid #f1f5f9;
-      vertical-align: top;
-    }
-    tr:hover td { background: #f8fafc; }
-    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-    /* Badges */
-    .badge {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .badge-high { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
-    .badge-med { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
-    .badge-ok { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
-
-    .remark-input {
-      width: 100%;
-      min-width: 170px;
-      padding: 5px 8px;
-      border: 1px solid #cbd5e1;
-      border-radius: 4px;
-      font-size: 0.8rem;
-    }
-    .hidden { display: none; }
-  </style>
-</head>
-<body>
-
-<header>
-  <div class="brand">
-    <h1>AuditFlow Pro — Statutory Audit &amp; Finalization Suite</h1>
-    <p>Module 1: Tally XML Ingestion, Rebuilt Trial Balance &amp; Automated Ledger Scrutiny</p>
-  </div>
-  <div class="privacy-badge">100% Client-Side Browser Engine • Zero Server Upload</div>
-</header>
-
-<div class="container">
-  <!-- Data Ingestion Card -->
-  <div class="upload-card">
-    <div class="upload-header">
-      <h2>1. Import TallyPrime / Tally.ERP 9 XML Exports</h2>
-      <button class="btn-outline" id="loadSampleBtn" title="Test immediately with built-in FY 24-25 dummy company data">
-        Load Built-in Demo Company (FY 24-25)
-      </button>
-    </div>
-
-    <div class="upload-grid">
-      <div class="file-box">
-        <label for="masterFile">Master.xml (Chart of Accounts &amp; Opening Balances)</label>
-        <input type="file" id="masterFile" accept=".xml" />
-        <small>Export from Tally: Alt+E → Masters → All Masters → XML</small>
-      </div>
-
-      <div class="file-box">
-        <label for="daybookFile">DayBook.xml (Full-Year Vouchers)</label>
-        <input type="file" id="daybookFile" accept=".xml" />
-        <small>Export from Tally: Alt+E → Transactions → All Vouchers → XML</small>
-      </div>
-
-      <div class="btn-row">
-        <button class="btn-primary" id="runAuditBtn">Run Audit &amp; Rebuild Trial Balance</button>
-      </div>
-    </div>
-
-    <div id="statusBar"></div>
-  </div>
-
-  <!-- Results Workspace -->
-  <div id="workspace" class="hidden">
-    <div class="kpi-grid" id="kpiGrid"></div>
-
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="tbTab">Trial Balance &amp; TB Scrutiny</button>
-      <button class="tab-btn" data-tab="ledgerTab">Ledger Scrutiny Exceptions (<span id="excCountBadge">0</span>)</button>
-    </div>
-
-    <!-- TAB 1: TRIAL BALANCE -->
-    <div id="tbTab" class="panel">
-      <div class="toolbar">
-        <div class="filters">
-          <input type="text" id="tbSearch" placeholder="Search ledger, group, or nature..." />
-          <select id="tbNatureFilter">
-            <option value="ALL">All Accounting Natures</option>
-            <option value="Assets">Assets</option>
-            <option value="Liabilities">Liabilities</option>
-            <option value="Income">Income</option>
-            <option value="Expenses">Expenses</option>
-          </select>
-          <select id="tbFlagFilter">
-            <option value="ALL">All Ledgers</option>
-            <option value="FLAGGED">Flagged TB Exceptions Only</option>
-          </select>
-        </div>
-        <button class="btn-secondary" id="exportTbBtn">Export Trial Balance (CSV)</button>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Ledger Name</th>
-              <th>Tally Parent Group</th>
-              <th>Primary Nature</th>
-              <th class="num">Opening Bal</th>
-              <th class="num">Total Debit</th>
-              <th class="num">Total Credit</th>
-              <th class="num">Closing Bal</th>
-              <th>TB Scrutiny Flag</th>
-            </tr>
-          </thead>
-          <tbody id="tbBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- TAB 2: LEDGER SCRUTINY -->
-    <div id="ledgerTab" class="panel hidden">
-      <div class="toolbar">
-        <div class="filters">
-          <input type="text" id="lsSearch" placeholder="Search party, voucher no, narration..." />
-          <select id="lsRiskFilter">
-            <option value="ALL">All Risk Levels</option>
-            <option value="HIGH">High Risk (Sec 40A(3) / 269SS)</option>
-            <option value="MEDIUM">Medium Risk (Disallowances)</option>
-            <option value="LOW">Low Risk (Missing Narration)</option>
-          </select>
-        </div>
-        <button class="btn-secondary" id="exportLsBtn">Export Scrutiny Working Paper (CSV)</button>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Risk</th>
-              <th>Audit Rule Triggered</th>
-              <th>Date</th>
-              <th>Vch Type / No</th>
-              <th>Account / Party</th>
-              <th class="num">Amount (₹)</th>
-              <th>Particulars &amp; Narration</th>
-              <th>CA Audit Remark</th>
-            </tr>
-          </thead>
-          <tbody id="lsBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-  // State Store
-  let state = {
-    companyName: "Loaded Company",
-    ledgers: [],
-    exceptions: [],
-    stats: {}
-  };
-
-  // Standard Tally Primary Group -> Accounting Nature Mapping
-  const PRIMARY_NATURE_MAP = {
-    "current assets": "Assets",
-    "fixed assets": "Assets",
-    "investments": "Assets",
-    "misc. expenses (asset)": "Assets",
-    "capital account": "Liabilities",
-    "loans (liability)": "Liabilities",
-    "current liabilities": "Liabilities",
-    "branch / divisions": "Liabilities",
-    "suspense a/c": "Liabilities",
-    "sales accounts": "Income",
-    "direct incomes": "Income",
-    "indirect incomes": "Income",
-    "purchase accounts": "Expenses",
-    "direct expenses": "Expenses",
-    "indirect expenses": "Expenses"
-  };
-
-  // 1. Smart Decoder & XML Sanitizer (Handles Tally UTF-16LE BOM & illegal XML control chars)
-  async function readAndCleanTallyXML(file) {
-    const buffer = await file.arrayBuffer();
-    const bytes = new Uint8Array(buffer);
-    let text = "";
-
-    if (bytes.length >= 2 && bytes[0] === 0xFF && bytes[1] === 0xFE) {
-      text = new TextDecoder("utf-16le").decode(bytes);
-    } else if (bytes.length >= 2 && bytes[0] === 0xFE && bytes[1] === 0xFF) {
-      text = new TextDecoder("utf-16be").decode(bytes);
-    } else {
-      text = new TextDecoder("utf-8").decode(bytes);
-    }
-
-    // Remove illegal XML numeric character references (e.g., &#4;) and raw ASCII control chars
-    text = text
-      .replace(/&#([0-8]|1[12]|1[4-9]|2[0-9]|3[01]);/g, "")
-      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "");
-
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(text, "text/xml");
-    const parseErr = doc.querySelector("parsererror");
-    if (parseErr) {
-      throw new Error("XML structure error in " + file.name + ": " + parseErr.textContent.slice(0, 120));
-    }
-    return doc;
-  }
-
-  function getTagText(parent, tagName) {
-    const el = parent.querySelector(tagName);
-    return el ? el.textContent.trim() : "";
-  }
-
-  function getEntityName(el) {
-    const attrName = el.getAttribute("NAME");
-    if (attrName && attrName.trim()) return attrName.trim();
-    const nameTag = el.querySelector("NAME");
-    return nameTag ? nameTag.textContent.trim() : "";
-  }
-
-  // 2. Parse Master.xml & Build Group Hierarchy
-  function parseMasters(masterDoc) {
-    const groups = {}; // key: lowercase group name -> { name, parent, nature }
-    const ledgers = {}; // key: lowercase ledger name -> ledger object
-
-    const companyEl = masterDoc.querySelector("COMPANY, SVCURRENTCOMPANY");
-    const companyName = companyEl ? (getEntityName(companyEl) || companyEl.textContent.trim()) : "Tally Company";
-
-    masterDoc.querySelectorAll("GROUP").forEach(g => {
-      const name = getEntityName(g);
-      if (!name) return;
-      const parent = getTagText(g, "PARENT");
-      const explicitNature = getTagText(g, "NATURE");
-      groups[name.toLowerCase()] = { name, parent, explicitNature };
-    });
-
-    // Recursive resolver to find Primary Group, Nature, and full Group Chain
-    function resolveGroupHierarchy(groupName) {
-      const chain = [];
-      let curr = (groupName || "").trim();
-      const visited = new Set();
-
-      while (curr && !visited.has(curr.toLowerCase())) {
-        visited.add(curr.toLowerCase());
-        chain.push(curr);
-        const gObj = groups[curr.toLowerCase()];
-        if (!gObj || !gObj.parent || gObj.parent.toLowerCase() === "primary") break;
-        curr = gObj.parent;
-      }
-
-      let nature = "Unclassified";
-      for (const gName of chain) {
-        const key = gName.toLowerCase();
-        if (groups[key] && groups[key].explicitNature) {
-          nature = groups[key].explicitNature;
-          break;
-        }
-        if (PRIMARY_NATURE_MAP[key]) {
-          nature = PRIMARY_NATURE_MAP[key];
-          break;
-        }
-      }
-      return { chain, nature };
-    }
-
-    masterDoc.querySelectorAll("LEDGER").forEach(l => {
-      const name = getEntityName(l);
-      if (!name) return;
-      const parent = getTagText(l, "PARENT") || "Primary";
-      const openRaw = parseFloat(getTagText(l, "OPENINGBALANCE")) || 0;
-      const gstin = getTagText(l, "PARTYGSTIN");
-      const pan = getTagText(l, "INCOMETAXNUMBER");
-      const { chain, nature } = resolveGroupHierarchy(parent);
-
-      ledgers[name.toLowerCase()] = {
-        name,
-        parent,
-        chain,
-        nature,
-        gstin,
-        pan,
-        openBal: openRaw, // Tally convention: negative = Dr, positive = Cr
-        drTotal: 0,
-        crTotal: 0,
-        closeBal: openRaw,
-        txnCount: 0,
-        tbFlag: null
-      };
-    });
-
-    return { companyName, ledgers, resolveGroupHierarchy };
-  }
-
-  // 3. Parse DayBook.xml & Run Statutory Audit Rules
-  function processDayBook(daybookDoc, masterData) {
-    const { ledgers } = masterData;
-    const vouchers = [];
-
-    daybookDoc.querySelectorAll("VOUCHER").forEach(v => {
-      const isCancelled = (v.getAttribute("ISCANCELLED") || getTagText(v, "ISCANCELLED")).toLowerCase() === "yes";
-      const isOptional = (v.getAttribute("ISOPTIONAL") || getTagText(v, "ISOPTIONAL")).toLowerCase() === "yes";
-      const isDeleted = (v.getAttribute("ISDELETED") || getTagText(v, "ISDELETED")).toLowerCase() === "yes";
-      if (isCancelled || isOptional || isDeleted) return;
-
-      const rawDate = getTagText(v, "DATE");
-      const fmtDate = rawDate.length === 8
-        ? `${rawDate.slice(6,8)}-${rawDate.slice(4,6)}-${rawDate.slice(0,4)}`
-        : rawDate;
-      const vchType = getTagText(v, "VOUCHERTYPENAME");
-      const vchNo = getTagText(v, "VOUCHERNUMBER") || "-";
-      const narration = getTagText(v, "NARRATION");
-
-      const entryNodes = v.querySelectorAll("ALLLEDGERENTRIES\\.LIST, LEDGERENTRIES\\.LIST");
-      const entries = [];
-
-      entryNodes.forEach(e => {
-        const lName = getTagText(e, "LEDGERNAME");
-        if (!lName) return;
-        let amt = parseFloat(getTagText(e, "AMOUNT")) || 0;
-        const deemedPos = getTagText(e, "ISDEEMEDPOSITIVE").toLowerCase();
-
-        // Enforce Tally Sign Convention: Debit = negative, Credit = positive
-        if (deemedPos === "yes" && amt > 0) amt = -amt;
-        if (deemedPos === "no" && amt < 0) amt = Math.abs(amt);
-
-        const key = lName.toLowerCase();
-        if (!ledgers[key]) {
-          ledgers[key] = {
-            name: lName,
-            parent: "Unmapped (Missing in Master)",
-            chain: ["Unmapped"],
-            nature: "Unclassified",
-            gstin: "",
-            pan: "",
-            openBal: 0,
-            drTotal: 0,
-            crTotal: 0,
-            closeBal: 0,
-            txnCount: 0,
-            tbFlag: null
-          };
-        }
-
-        if (amt < 0) {
-          ledgers[key].drTotal += Math.abs(amt);
-        } else if (amt > 0) {
-          ledgers[key].crTotal += amt;
-        }
-        ledgers[key].txnCount += 1;
-
-        entries.push({ ledgerName: lName, ledgerKey: key, amount: amt });
-      });
-
-      if (entries.length > 0) {
-        vouchers.push({ rawDate, fmtDate, vchType, vchNo, narration, entries });
-      }
-    });
-
-    // Finalize Closing Balances & Trial Balance Scrutiny Flags
-    let totalOpenSigned = 0;
-    let totalCloseDr = 0;
-    let totalCloseCr = 0;
-
-    Object.values(ledgers).forEach(l => {
-      l.closeBal = l.openBal - l.drTotal + l.crTotal;
-      totalOpenSigned += l.openBal;
-      if (l.closeBal < -0.005) totalCloseDr += Math.abs(l.closeBal);
-      if (l.closeBal > 0.005) totalCloseCr += l.closeBal;
-
-      const chainLower = l.chain.map(c => c.toLowerCase()).join(" | ");
-      const nameLower = l.name.toLowerCase();
-
-      if ((chainLower.includes("suspense") || nameLower.includes("suspense") || nameLower.includes("difference")) && Math.abs(l.closeBal) > 0.01) {
-        l.tbFlag = { level: "HIGH", text: "Suspense / Unreconciled Balance" };
-      } else if (chainLower.includes("cash-in-hand") && l.closeBal > 0.01) {
-        l.tbFlag = { level: "HIGH", text: "Negative (Credit) Cash Balance" };
-      } else if (l.nature === "Expenses" && l.closeBal > 0.01) {
-        l.tbFlag = { level: "MED", text: "Abnormal Credit Balance in Expense" };
-      } else if (l.nature === "Income" && l.closeBal < -0.01) {
-        l.tbFlag = { level: "MED", text: "Abnormal Debit Balance in Income" };
-      } else if (chainLower.includes("fixed assets") && l.closeBal > 0.01) {
-        l.tbFlag = { level: "MED", text: "Credit Balance in Fixed Asset" };
-      } else if (Math.abs(l.openBal) >= 50000 && l.txnCount === 0) {
-        l.tbFlag = { level: "MED", text: "Dormant High-Value Balance (Zero Movement)" };
-      }
-    });
-
-    // Run Ledger Scrutiny Rules on Vouchers
-    const exceptions = [];
-    const cashDailyTracker = {}; // key: rawDate + "|" + partyName -> { totalCashPaid, vchNos, fmtDate, partyName, narrations }
-
-    const isCashLedger = (ledgerObj) => {
-      if (!ledgerObj) return false;
-      const c = ledgerObj.chain.map(x => x.toLowerCase()).join("|");
-      return c.includes("cash-in-hand") || ledgerObj.name.toLowerCase() === "cash";
-    };
-
-    const isBankLedger = (ledgerObj) => {
-      if (!ledgerObj) return false;
-      const c = ledgerObj.chain.map(x => x.toLowerCase()).join("|");
-      return c.includes("bank accounts") || c.includes("bank od");
-    };
-
-    const isLoanOrDeposit = (ledgerObj) => {
-      if (!ledgerObj) return false;
-      const c = ledgerObj.chain.map(x => x.toLowerCase()).join("|");
-      return c.includes("loans (liability)") || c.includes("unsecured loans") || c.includes("secured loans") || c.includes("deposits");
-    };
-
-    const sensitiveKeywords = ["penalty", "fine", "late fee", "interest on tds", "interest on gst", "personal", "club", "gift", "donation", "charity"];
-
-    vouchers.forEach(v => {
-      const cashEntries = v.entries.filter(e => isCashLedger(ledgers[e.ledgerKey]));
-      const nonCashEntries = v.entries.filter(e => !isCashLedger(ledgers[e.ledgerKey]));
-
-      // Check Cash Transactions
-      if (cashEntries.length > 0 && nonCashEntries.length > 0) {
-        const netCash = cashEntries.reduce((s, e) => s + e.amount, 0); // > 0 means Cash Credited (Paid out), < 0 means Cash Debited (Received)
-
-        nonCashEntries.forEach(party => {
-          const partyObj = ledgers[party.ledgerKey];
-          if (isBankLedger(partyObj)) return; // Skip Contra bank deposits/withdrawals
-
-          // Sec 40A(3) Daily Cash Payment Aggregation
-          if (netCash > 0 && party.amount < 0) {
-            const paidAmt = Math.abs(party.amount);
-            const dayKey = `${v.rawDate}|${party.ledgerName}`;
-            if (!cashDailyTracker[dayKey]) {
-              cashDailyTracker[dayKey] = {
-                fmtDate: v.fmtDate,
-                partyName: party.ledgerName,
-                totalCashPaid: 0,
-                vchNos: [],
-                narrations: []
-              };
-            }
-            cashDailyTracker[dayKey].totalCashPaid += paidAmt;
-            cashDailyTracker[dayKey].vchNos.push(v.vchNo);
-            if (v.narration) cashDailyTracker[dayKey].narrations.push(v.narration);
-          }
-
-          // Sec 269SS / 269T Cash Loan / Deposit >= 20,000
-          if (isLoanOrDeposit(partyObj) && Math.abs(party.amount) >= 20000) {
-            exceptions.push({
-              risk: "HIGH",
-              rule: netCash < 0 ? "Sec 269SS: Cash Loan/Deposit Accepted ≥ ₹20k" : "Sec 269T: Cash Loan/Deposit Repaid ≥ ₹20k",
-              date: v.fmtDate,
-              vch: `${v.vchType} #${v.vchNo}`,
-              party: party.ledgerName,
-              amount: Math.abs(party.amount),
-              details: v.narration || "(No narration entered)",
-              remark: ""
-            });
-          }
-        });
-      }
-
-      // Check Disallowance Keywords & Missing Narrations
-      const maxVchAmt = Math.max(...v.entries.map(e => Math.abs(e.amount)));
-      const primaryParty = v.entries[0]?.ledgerName || "";
-      const combinedText = (v.narration + " " + v.entries.map(e => e.ledgerName).join(" ")).toLowerCase();
-
-      const matchedKw = sensitiveKeywords.find(kw => combinedText.includes(kw));
-      if (matchedKw && maxVchAmt > 0) {
-        exceptions.push({
-          risk: "MEDIUM",
-          rule: `Keyword Flag ("${matchedKw}") — Verify Allowability`,
-          date: v.fmtDate,
-          vch: `${v.vchType} #${v.vchNo}`,
-          party: primaryParty,
-          amount: maxVchAmt,
-          details: v.narration || "(Matched in ledger head)",
-          remark: ""
-        });
-      } else if (!v.narration && maxVchAmt >= 25000 && ["payment", "receipt", "journal"].includes(v.vchType.toLowerCase())) {
-        exceptions.push({
-          risk: "LOW",
-          rule: "Missing Narration on High-Value Voucher (≥ ₹25k)",
-          date: v.fmtDate,
-          vch: `${v.vchType} #${v.vchNo}`,
-          party: primaryParty,
-          amount: maxVchAmt,
-          details: "Ledgers: " + v.entries.map(e => e.ledgerName).join(", "),
-          remark: ""
-        });
-      }
-    });
-
-    // Emit Aggregated Sec 40A(3) Breaches (> ₹10,000 per person per day)
-    Object.values(cashDailyTracker).forEach(item => {
-      if (item.totalCashPaid > 10000) {
-        const isSplit = item.vchNos.length > 1;
-        exceptions.unshift({
-          risk: "HIGH",
-          rule: isSplit
-            ? `Sec 40A(3): Split Cash Payments > ₹10k/Day (${item.vchNos.length} vchs)`
-            : "Sec 40A(3): Single Cash Payment > ₹10,000",
-          date: item.fmtDate,
-          vch: `Payment #${item.vchNos.join(", #")}`,
-          party: item.partyName,
-          amount: item.totalCashPaid,
-          details: item.narrations.join(" | ") || "(No narration entered)",
-          remark: ""
-        });
-      }
-    });
-
-    return {
-      ledgers: Object.values(ledgers).sort((a, b) => a.name.localeCompare(b.name)),
-      exceptions,
-      stats: {
-        ledgerCount: Object.keys(ledgers).length,
-        voucherCount: vouchers.length,
-        openDiff: Math.abs(totalOpenSigned),
-        totalCloseDr,
-        totalCloseCr,
-        tbDiff: Math.abs(totalCloseDr - totalCloseCr),
-        tbFlagsCount: Object.values(ledgers).filter(l => l.tbFlag).length,
-        excCount: exceptions.length
-      }
-    };
-  }
-
-  // Formatting Helpers
-  function fmtINR(num) {
-    return num.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  }
-
-  function fmtSignedBal(val) {
-    if (Math.abs(val) < 0.005) return "0.00";
-    return val < 0 ? `${fmtINR(Math.abs(val))} Dr` : `${fmtINR(val)} Cr`;
-  }
-
-  function showStatus(msg, isError = false) {
-    const bar = document.getElementById("statusBar");
-    bar.style.display = "block";
-    bar.className = isError ? "status-err" : "status-ok";
-    bar.textContent = msg;
-  }
-
-  // Render Functions
-  function renderDashboard() {
-    document.getElementById("workspace").classList.remove("hidden");
-    const s = state.stats;
-
-    document.getElementById("kpiGrid").innerHTML = `
-      <div class="kpi">
-        <div class="label">Vouchers Scanned</div>
-        <div class="value">${s.voucherCount.toLocaleString("en-IN")}</div>
-        <div class="sub">Across ${s.ledgerCount} active/master ledgers</div>
-      </div>
-      <div class="kpi">
-        <div class="label">Rebuilt Closing Trial Balance</div>
-        <div class="value">₹ ${fmtINR(s.totalCloseDr)}</div>
-        <div class="sub">${s.tbDiff < 0.05 ? "Tallied (Dr = Cr)" : "Difference: ₹ " + fmtINR(s.tbDiff)}</div>
-      </div>
-      <div class="kpi">
-        <div class="label">Opening Balance Integrity</div>
-        <div class="value">${s.openDiff < 0.05 ? "Matched" : "₹ " + fmtINR(s.openDiff)}</div>
-        <div class="sub">${s.openDiff < 0.05 ? "Zero opening difference" : "Opening Dr/Cr mismatch detected"}</div>
-      </div>
-      <div class="kpi">
-        <div class="label">Audit Exceptions Flagged</div>
-        <div class="value">${s.tbFlagsCount + s.excCount}</div>
-        <div class="sub">${s.tbFlagsCount} TB flags • ${s.excCount} Ledger scrutiny items</div>
-      </div>
-    `;
-
-    document.getElementById("excCountBadge").textContent = s.excCount;
-    renderTBTable();
-    renderLSTable();
-  }
-
-  function renderTBTable() {
-    const q = document.getElementById("tbSearch").value.toLowerCase();
-    const nature = document.getElementById("tbNatureFilter").value;
-    const flagOnly = document.getElementById("tbFlagFilter").value === "FLAGGED";
-
-    const rows = state.ledgers.filter(l => {
-      if (nature !== "ALL" && l.nature !== nature) return false;
-      if (flagOnly && !l.tbFlag) return false;
-      if (q && !(l.name.toLowerCase().includes(q) || l.parent.toLowerCase().includes(q) || l.nature.toLowerCase().includes(q))) return false;
-      return true;
-    });
-
-    const tbody = document.getElementById("tbBody");
-    tbody.innerHTML = rows.map(l => {
-      let badgeHtml = `<span class="badge badge-ok">OK</span>`;
-      if (l.tbFlag) {
-        const cls = l.tbFlag.level === "HIGH" ? "badge-high" : "badge-med";
-        badgeHtml = `<span class="badge ${cls}">${l.tbFlag.text}</span>`;
-      }
-      return `
-        <tr>
-          <td><strong>${l.name}</strong></td>
-          <td>${l.parent}</td>
-          <td>${l.nature}</td>
-          <td class="num">${fmtSignedBal(l.openBal)}</td>
-          <td class="num">${fmtINR(l.drTotal)}</td>
-          <td class="num">${fmtINR(l.crTotal)}</td>
-          <td class="num"><strong>${fmtSignedBal(l.closeBal)}</strong></td>
-          <td>${badgeHtml}</td>
-        </tr>
-      `;
-    }).join("");
-  }
-
-  function renderLSTable() {
-    const q = document.getElementById("lsSearch").value.toLowerCase();
-    const risk = document.getElementById("lsRiskFilter").value;
-
-    const rows = state.exceptions.filter((ex, idx) => {
-      ex._idx = idx;
-      if (risk !== "ALL" && ex.risk !== risk) return false;
-      if (q && !(ex.party.toLowerCase().includes(q) || ex.vch.toLowerCase().includes(q) || ex.details.toLowerCase().includes(q) || ex.rule.toLowerCase().includes(q))) return false;
-      return true;
-    });
-
-    const tbody = document.getElementById("lsBody");
-    tbody.innerHTML = rows.map(ex => {
-      const cls = ex.risk === "HIGH" ? "badge-high" : (ex.risk === "MEDIUM" ? "badge-med" : "badge-ok");
-      return `
-        <tr>
-          <td><span class="badge ${cls}">${ex.risk}</span></td>
-          <td><strong>${ex.rule}</strong></td>
-          <td style="white-space:nowrap">${ex.date}</td>
-          <td style="white-space:nowrap">${ex.vch}</td>
-          <td>${ex.party}</td>
-          <td class="num"><strong>${fmtINR(ex.amount)}</strong></td>
-          <td>${ex.details}</td>
-          <td>
-            <input class="remark-input" type="text" placeholder="Enter audit note..."
-              value="${ex.remark.replace(/"/g, '&quot;')}"
-              oninput="state.exceptions[${ex._idx}].remark = this.value" />
-          </td>
-        </tr>
-      `;
-    }).join("");
-  }
-
-  // CSV Export Helpers
-  function downloadCSV(filename, rows) {
-    const csv = rows.map(r => r.map(cell => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
-    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = filename;
-    link.click();
-  }
-
-  document.getElementById("exportTbBtn").addEventListener("click", () => {
-    const headers = ["Ledger Name", "Tally Group", "Primary Nature", "Opening Balance", "Total Debit", "Total Credit", "Closing Balance", "TB Scrutiny Flag"];
-    const data = state.ledgers.map(l => [
-      l.name, l.parent, l.nature, fmtSignedBal(l.openBal), l.drTotal.toFixed(2), l.crTotal.toFixed(2), fmtSignedBal(l.closeBal), l.tbFlag ? l.tbFlag.text : "OK"
-    ]);
-    downloadCSV("Rebuilt_Trial_Balance_FY24-25.csv", [headers, ...data]);
-  });
-
-  document.getElementById("exportLsBtn").addEventListener("click", () => {
-    const headers = ["Risk Level", "Audit Rule", "Date", "Voucher", "Party / Ledger", "Amount (INR)", "Particulars / Narration", "CA Audit Remark"];
-    const data = state.exceptions.map(e => [
-      e.risk, e.rule, e.date, e.vch, e.party, e.amount.toFixed(2), e.details, e.remark
-    ]);
-    downloadCSV("Ledger_Scrutiny_Working_Paper.csv", [headers, ...data]);
-  });
-
-  // Tab Switching & Live Filter Listeners
-  document.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("tbTab").classList.toggle("hidden", btn.dataset.tab !== "tbTab");
-      document.getElementById("ledgerTab").classList.toggle("hidden", btn.dataset.tab !== "ledgerTab");
-    });
-  });
-
-  ["tbSearch", "tbNatureFilter", "tbFlagFilter"].forEach(id =>
-    document.getElementById(id).addEventListener("input", renderTBTable)
-  );
-  ["lsSearch", "lsRiskFilter"].forEach(id =>
-    document.getElementById(id).addEventListener("input", renderLSTable)
-  );
-
-  // Main Run Handler (Real Tally XML Files)
-  document.getElementById("runAuditBtn").addEventListener("click", async () => {
-    const mFile = document.getElementById("masterFile").files[0];
-    const dFile = document.getElementById("daybookFile").files[0];
-    if (!mFile || !dFile) {
-      showStatus("Please select both Master.xml and DayBook.xml exported from Tally.", true);
-      return;
-    }
-
-    try {
-      showStatus("Parsing Tally XML files locally in browser...");
-      const [mDoc, dDoc] = await Promise.all([readAndCleanTallyXML(mFile), readAndCleanTallyXML(dFile)]);
-      const masterData = parseMasters(mDoc);
-      const result = processDayBook(dDoc, masterData);
-
-      state = { companyName: masterData.companyName, ...result };
-      showStatus(`Success! Processed ${result.stats.voucherCount} vouchers across ${result.stats.ledgerCount} ledgers locally.`);
-      renderDashboard();
-    } catch (err) {
-      showStatus(err.message, true);
-    }
-  });
-
-  // Built-in Demo Sample Generator (For Instant Testing)
-  document.getElementById("loadSampleBtn").addEventListener("click", () => {
-    const sampleMaster = `<ENVELOPE>
-      <GROUP NAME="Unsecured Loans"><PARENT>Loans (Liability)</PARENT></GROUP>
-      <LEDGER NAME="Cash"><PARENT>Cash-in-Hand</PARENT><OPENINGBALANCE>-145000.00</OPENINGBALANCE></LEDGER>
-      <LEDGER NAME="HDFC Bank Current A/c"><PARENT>Bank Accounts</PARENT><OPENINGBALANCE>-420000.00</OPENINGBALANCE></LEDGER>
-      <LEDGER NAME="Capital A/c"><PARENT>Capital Account</PARENT><OPENINGBALANCE>565000.00</OPENINGBALANCE></LEDGER>
-      <LEDGER NAME="Sales GST"><PARENT>Sales Accounts</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
-      <LEDGER NAME="Staff Welfare Expenses"><PARENT>Indirect Expenses</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
-      <LEDGER NAME="Rates &amp; Taxes"><PARENT>Indirect Expenses</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
-      <LEDGER NAME="Ramesh Logistics"><PARENT>Sundry Creditors</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
-      <LEDGER NAME="Mr. Sharma Loan A/c"><PARENT>Unsecured Loans</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
-      <LEDGER NAME="Suspense A/c"><PARENT>Suspense A/c</PARENT><OPENINGBALANCE>-18500.00</OPENINGBALANCE></LEDGER>
-    </ENVELOPE>`;
-
-    const sampleDaybook = `<ENVELOPE>
-      <VOUCHER><DATE>20240514</DATE><VOUCHERTYPENAME>Payment</VOUCHERTYPENAME><VOUCHERNUMBER>12</VOUCHERNUMBER><NARRATION>Cash paid towards labour bill part 1</NARRATION>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Ramesh Logistics</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-7500.00</AMOUNT></ALLLEDGERENTRIES.LIST>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Cash</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>7500.00</AMOUNT></ALLLEDGERENTRIES.LIST>
-      </VOUCHER>
-      <VOUCHER><DATE>20240514</DATE><VOUCHERTYPENAME>Payment</VOUCHERTYPENAME><VOUCHERNUMBER>13</VOUCHERTYPENAME><NARRATION>Cash paid towards labour bill part 2</NARRATION>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Ramesh Logistics</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-6000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Cash</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>6000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
-      </VOUCHER>
-      <VOUCHER><DATE>20240720</DATE><VOUCHERTYPENAME>Receipt</VOUCHERTYPENAME><VOUCHERNUMBER>44</VOUCHERNUMBER><NARRATION>Temporary cash loan received</NARRATION>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Cash</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-50000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Mr. Sharma Loan A/c</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>50000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
-      </VOUCHER>
-      <VOUCHER><DATE>20240910</DATE><VOUCHERTYPENAME>Payment</VOUCHERTYPENAME><VOUCHERNUMBER>89</VOUCHERNUMBER><NARRATION>Paid GST late fee and penalty challan</NARRATION>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Rates &amp; Taxes</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-4200.00</AMOUNT></ALLLEDGERENTRIES.LIST>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>HDFC Bank Current A/c</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>4200.00</AMOUNT></ALLLEDGERENTRIES.LIST>
-      </VOUCHER>
-      <VOUCHER><DATE>20241118</DATE><VOUCHERTYPENAME>Journal</VOUCHERTYPENAME><VOUCHERNUMBER>102</VOUCHERNUMBER><NARRATION></NARRATION>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Staff Welfare Expenses</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-32000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>HDFC Bank Current A/c</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>32000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
-      </VOUCHER>
-    </ENVELOPE>`;
-
-    const parser = new DOMParser();
-    const masterData = parseMasters(parser.parseFromString(sampleMaster, "text/xml"));
-    const result = processDayBook(parser.parseFromString(sampleDaybook, "text/xml"), masterData);
-    state = { companyName: "Demo Enterprise (FY 24-25)", ...result };
-    showStatus("Loaded built-in FY 2024-25 demo company! Upload your own Tally XML files above anytime.");
-    renderDashboard();
-  });
-</script>
-</body>
-</html>
