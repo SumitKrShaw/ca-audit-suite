@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AuditFlow Pro v2.0 — Interactive Statutory Audit Suite</title>
+  <title>AuditFlow Pro v2.0 — Interactive Statutory Audit &amp; Classification Suite</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -38,11 +38,11 @@
       font-size: 14px;
     }
 
-    /* Header */
+    /* Top Header */
     header {
       background: var(--primary);
-      color: #fff;
-      padding: 14px 26px;
+      color: #ffffff;
+      padding: 14px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -50,60 +50,90 @@
       gap: 12px;
       border-bottom: 3px solid #1d4ed8;
     }
-    .brand h1 { font-size: 1.2rem; font-weight: 700; }
+    .brand h1 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; }
     .brand p { font-size: 0.78rem; color: #cbd5e1; }
     .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .pill-info {
-      background: rgba(255,255,255,0.14);
+    .privacy-pill {
+      background: rgba(255,255,255,0.12);
       border: 1px solid rgba(255,255,255,0.25);
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 6px;
-      font-size: 0.76rem;
-      color: #f8fafc;
+      font-size: 0.75rem;
+      color: #e2e8f0;
     }
 
-    .container { max-width: 1420px; margin: 20px auto; padding: 0 18px; }
+    .container { max-width: 1420px; margin: 18px auto; padding: 0 18px; }
 
-    /* Cards & Buttons */
+    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border-light);
       border-radius: 10px;
       padding: 18px 20px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
       margin-bottom: 18px;
     }
-    .card-top {
+    .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
       flex-wrap: wrap;
       gap: 10px;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 10px;
     }
-    .card-top h2 { font-size: 1rem; font-weight: 700; }
+    .card-header h2 { font-size: 1rem; font-weight: 700; color: var(--primary); }
 
-    .upload-grid {
+    /* Form Controls */
+    .setup-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .field small { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      background: #fff;
+      color: var(--text);
+    }
+    select:focus, input:focus, textarea:focus {
+      outline: 2px solid #93c5fd;
+      border-color: var(--accent);
+    }
+
+    .upload-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
       align-items: end;
-    }
-    .file-box {
-      border: 1.5px dashed #94a3b8;
-      border-radius: 8px;
-      padding: 12px 14px;
       background: #f8fafc;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
     }
-    .file-box label { display: block; font-weight: 600; font-size: 0.84rem; margin-bottom: 5px; }
-    .file-box small { display: block; color: var(--muted); font-size: 0.74rem; margin-top: 4px; }
+    .file-box label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
+    .file-box small { display: block; font-size: 0.73rem; color: var(--muted); margin-top: 4px; }
     input[type="file"] { font-size: 0.82rem; width: 100%; }
 
+    /* Buttons */
     button {
       cursor: pointer;
       border: none;
       border-radius: 6px;
-      padding: 9px 14px;
+      padding: 8px 14px;
       font-size: 0.83rem;
       font-weight: 600;
       transition: all 0.15s;
@@ -116,7 +146,7 @@
     .btn-secondary:hover { background: #cbd5e1; }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
     .btn-outline:hover { background: #f8fafc; }
-    .btn-sm { padding: 5px 10px; font-size: 0.76rem; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
 
     #statusBar {
       margin-top: 12px;
@@ -128,6 +158,2035 @@
     .status-ok { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
     .status-err { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
 
-    /* Engagement Summary Strip */
-    .scope-bar {
-      background: #eff6ff;
+    /* Engagement & Sign-Off Bar */
+    .audit-bar {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .eng-meta h3 { font-size: 1rem; font-weight: 700; }
+    .eng-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .tag {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .progress-box { min-width: 290px; }
+    .progress-stats {
+      display: flex;
+      gap: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .progress-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+    .prog-checked { background: #16a34a; transition: width 0.25s; }
+    .prog-discuss { background: #dc2626; transition: width 0.25s; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 9px;
+      padding: 14px 16px;
+    }
+    .kpi .label { font-size: 0.73rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .kpi .value { font-size: 1.28rem; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .kpi .sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border-radius: 6px 6px 0 0;
+      padding: 9px 16px;
+      font-size: 0.86rem;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: #ffffff;
+    }
+
+    /* Tables */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .filters input[type="text"] { width: 230px; }
+    .filters select { width: auto; min-width: 165px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 580px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th {
+      position: sticky;
+      top: 0;
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      z-index: 2;
+    }
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+    tr.clickable-row { cursor: pointer; }
+    tr.clickable-row:hover td { background: #eff6ff; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    /* Badges & Status Selectors */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-high { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
+    .badge-med { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+    .badge-low { background: var(--blue-bg); color: var(--blue-text); border: 1px solid var(--blue-border); }
+    .badge-ok { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
+
+    .status-select {
+      padding: 4px 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 5px;
+      width: 132px;
+    }
+    .st-Pending { background: #fffbeb; color: #b45309; border-color: #fcd34d; }
+    .st-Checked { background: #f0fdf4; color: #15803d; border-color: #86efac; }
+    .st-ToBeDiscussed { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
+
+    .inline-remark {
+      width: 170px;
+      padding: 4px 7px;
+      font-size: 0.78rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+    }
+
+    /* Slide-Over Drawer & Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 50;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .overlay.center-modal {
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+    .drawer {
+      width: 100%;
+      max-width: 960px;
+      background: #fff;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 24px rgba(0,0,0,0.18);
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      background: #fff;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+      overflow: hidden;
+    }
+    .drawer-head {
+      background: #1e293b;
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .drawer-head h3 { font-size: 1.02rem; }
+    .drawer-head p { font-size: 0.77rem; color: #cbd5e1; margin-top: 2px; }
+    .drawer-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .drawer-foot {
+      padding: 12px 20px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .verdict-box {
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .verdict-box.flagged {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+    .verdict-box h4 { font-size: 0.85rem; margin-bottom: 4px; }
+    .verdict-box ul { margin-left: 18px; font-size: 0.82rem; color: #334155; }
+
+    .signoff-strip {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 12px;
+      background: #f1f5f9;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>AuditFlow Pro v2.0 — Statutory Audit &amp; Classification Suite</h1>
+    <p>Behavioral Ledger Audit • Interactive Voucher Drill-Down • CA Sign-Off &amp; Query Workflow</p>
+  </div>
+  <div class="header-actions">
+    <button class="btn-outline btn-sm" id="resumeSessionBtn" title="Load a previously saved .json audit session">
+      Resume Saved Session (.json)
+    </button>
+    <input type="file" id="sessionFileInput" accept=".json" class="hidden" />
+    <div class="privacy-pill">100% Local Browser Engine • Zero Data Uploaded</div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- ENGAGEMENT CONFIGURATION & TALLY UPLOAD -->
+  <div class="card">
+    <div class="card-header">
+      <h2>1. Engagement Profile &amp; Tally Data Ingestion</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-outline btn-sm" id="loadSampleBtn">Load FY 24-25 Demo Company</button>
+        <button class="btn-outline btn-sm hidden" id="toggleSetupBtn">Show / Hide Setup</button>
+      </div>
+    </div>
+
+    <div id="setupPanel">
+      <div class="setup-grid">
+        <div class="field">
+          <label for="cfgFY">Financial Year</label>
+          <select id="cfgFY">
+            <option value="2024-25" selected>FY 2024–25 (01-04-2024 to 31-03-2025)</option>
+            <option value="2025-26">FY 2025–26 (01-04-2025 to 31-03-2026)</option>
+            <option value="2026-27">FY 2026–27 (01-04-2026 to 31-03-2027)</option>
+          </select>
+          <small>Controls cut-off dates &amp; statutory citations</small>
+        </div>
+
+        <div class="field">
+          <label for="cfgEntity">Entity Constitution</label>
+          <select id="cfgEntity">
+            <option value="Company" selected>Company (Pvt Ltd / Public / OPC)</option>
+            <option value="LLP">Limited Liability Partnership (LLP)</option>
+            <option value="Firm">Partnership Firm</option>
+            <option value="Individual">Proprietorship (Individual)</option>
+            <option value="HUF">Hindu Undivided Family (HUF)</option>
+            <option value="Trust">Trust / Society / Section 8</option>
+          </select>
+          <small>Enables Sec 40(b), Sec 185, or Drawings checks</small>
+        </div>
+
+        <div class="field">
+          <label for="cfgFramework">Financial Reporting Framework</label>
+          <select id="cfgFramework">
+            <option value="Schedule III (AS)" selected>Companies Act — Schedule III (AS)</option>
+            <option value="Schedule III (Ind AS)">Companies Act — Schedule III (Ind AS)</option>
+            <option value="ICAI Non-Corporate / LLP">ICAI Non-Corporate &amp; LLP Format</option>
+            <option value="Traditional">Traditional Balance Sheet &amp; P&amp;L</option>
+          </select>
+          <small>Guides classification &amp; grouping checks</small>
+        </div>
+
+        <div class="field">
+          <label for="cfgBillWise">Invoice / Bill-Wise Tagging in Tally</label>
+          <select id="cfgBillWise">
+            <option value="Maintained" selected>Maintained (Bill-by-Bill Active)</option>
+            <option value="NotMaintained">Not Maintained (On-Account / Lump Sum)</option>
+          </select>
+          <small>Parses bill references or flags control gap</small>
+        </div>
+
+        <div class="field">
+          <label for="cfgGST">GST &amp; Tax Audit Status</label>
+          <select id="cfgGST">
+            <option value="Regular_44AB" selected>GST Regular + Tax Audit (44AB)</option>
+            <option value="Regular_Non44AB">GST Regular (Non-Tax Audit)</option>
+            <option value="Composition">GST Composition Dealer</option>
+            <option value="Unregistered">GST Unregistered</option>
+          </select>
+          <small>Activates Sec 17(5) ITC &amp; Form 3CD rules</small>
+        </div>
+
+        <div class="field">
+          <label for="cfgCapex">Capex Scrutiny Threshold (₹)</label>
+          <input type="number" id="cfgCapex" value="15000" min="1000" step="1000" />
+          <small>Flags single expense bills ≥ this amount</small>
+        </div>
+
+        <div class="field">
+          <label for="cfgMat">High-Value / Narration Threshold (₹)</label>
+          <input type="number" id="cfgMat" value="25000" min="1000" step="1000" />
+          <small>Flags missing narrations &amp; year-end spikes</small>
+        </div>
+      </div>
+
+      <div class="upload-row">
+        <div class="file-box">
+          <label for="masterFile">Master.xml (Groups, Ledgers, Opening Bal, PAN/GSTIN)</label>
+          <input type="file" id="masterFile" accept=".xml" />
+          <small>Tally: Alt+E → Masters → All Masters → XML</small>
+        </div>
+
+        <div class="file-box">
+          <label for="daybookFile">DayBook.xml (All Vouchers &amp; Bill Allocations)</label>
+          <input type="file" id="daybookFile" accept=".xml" />
+          <small>Tally: Alt+E → Transactions → All Vouchers → XML</small>
+        </div>
+
+        <div>
+          <button class="btn-primary" style="width:100%; padding:11px;" id="runAuditBtn">
+            Run Complete Behavioral Audit
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="statusBar"></div>
+  </div>
+
+  <!-- INTERACTIVE AUDIT WORKSPACE -->
+  <div id="workspace" class="hidden">
+    <!-- Top Engagement & Audit Sign-Off Bar -->
+    <div class="audit-bar">
+      <div class="eng-meta">
+        <h3 id="wsCompanyTitle">Company Name</h3>
+        <div class="eng-tags" id="wsEngTags"></div>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-stats" id="progressStats"></div>
+        <div class="progress-track">
+          <div class="prog-checked" id="progChecked" style="width:0%"></div>
+          <div class="prog-discuss" id="progDiscuss" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-accent btn-sm" id="saveSessionBtn">Save Audit Session (.json)</button>
+        <button class="btn-outline btn-sm" id="exportQueriesBtn">Export Client Queries ("To Be Discussed")</button>
+      </div>
+    </div>
+
+    <!-- KPI Summary -->
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <!-- Main Audit Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tbTab">1. Trial Balance &amp; Ledger Inspection</button>
+      <button class="tab-btn" data-tab="classTab">2. Classification Audit (<span id="classCountBadge">0</span>)</button>
+      <button class="tab-btn" data-tab="scrutinyTab">3. Transaction Scrutiny Flags (<span id="excCountBadge">0</span>)</button>
+    </div>
+
+    <!-- TAB 1: TRIAL BALANCE -->
+    <div id="tbTab" class="card">
+      <div class="toolbar">
+        <div class="filters">
+          <input type="text" id="tbSearch" placeholder="Search ledger or Tally group..." />
+          <select id="tbNatureFilter">
+            <option value="ALL">All Natures</option>
+            <option value="Assets">Assets</option>
+            <option value="Liabilities">Liabilities</option>
+            <option value="Income">Income</option>
+            <option value="Expenses">Expenses</option>
+          </select>
+          <select id="tbFlagFilter">
+            <option value="ALL">All Ledgers</option>
+            <option value="FLAGGED">Flagged / Misclassified Only</option>
+          </select>
+          <select id="tbStatusFilter">
+            <option value="ALL">All Review Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="ToBeDiscussed">To Be Discussed</option>
+            <option value="Checked">Checked</option>
+          </select>
+        </div>
+        <button class="btn-secondary btn-sm" id="exportTbBtn">Export Trial Balance + Remarks (CSV)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ledger Name (Click to Open Ledger)</th>
+              <th>Tally Group</th>
+              <th>Nature</th>
+              <th class="num">Opening Bal</th>
+              <th class="num">Debit</th>
+              <th class="num">Credit</th>
+              <th class="num">Closing Bal</th>
+              <th>Classification &amp; TB Verdict</th>
+              <th>Audit Status</th>
+              <th>CA Remark</th>
+            </tr>
+          </thead>
+          <tbody id="tbBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: LEDGER CLASSIFICATION AUDIT -->
+    <div id="classTab" class="card hidden">
+      <div class="toolbar">
+        <div style="font-size:0.84rem; color:#334155;">
+          <strong>Behavioral Classification Check:</strong> Ledgers where transaction patterns suggest wrong head of account, capex-in-revenue, prepaid cut-off, or Schedule III reclassification. Click any row to inspect entries.
+        </div>
+        <button class="btn-secondary btn-sm" id="exportClassBtn">Export Classification Sheet (CSV)</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Severity</th>
+              <th>Ledger Name (Click to Inspect)</th>
+              <th>Current Tally Group</th>
+              <th class="num">Closing Bal</th>
+              <th>Behavioral Audit Finding &amp; Suggested Action</th>
+              <th>Audit Status</th>
+              <th>CA Remark</th>
+            </tr>
+          </thead>
+          <tbody id="classBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: TRANSACTION SCRUTINY FLAGS -->
+    <div id="scrutinyTab" class="card hidden">
+      <div class="toolbar">
+        <div class="filters">
+          <input type="text" id="lsSearch" placeholder="Search party, voucher no, rule..." />
+          <select id="lsRiskFilter">
+            <option value="ALL">All Severities</option>
+            <option value="HIGH">High Risk</option>
+            <option value="MEDIUM">Medium Risk</option>
+            <option value="LOW">Low Risk</option>
+          </select>
+          <select id="lsCatFilter">
+            <option value="ALL">All Audit Categories</option>
+            <option value="Classification">Capex / Prepaid / Classification</option>
+            <option value="Cash">Sec 40A(3) / 269SS / Cash</option>
+            <option value="Statutory">Statutory / GST / Tax</option>
+            <option value="Anomaly">Cut-off / Anomaly / Narration</option>
+          </select>
+          <select id="lsStatusFilter">
+            <option value="ALL">All Review Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="ToBeDiscussed">To Be Discussed</option>
+            <option value="Checked">Checked</option>
+          </select>
+        </div>
+        <button class="btn-secondary btn-sm" id="exportLsBtn">Export Scrutiny Working Paper (CSV)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Risk</th>
+              <th>Category</th>
+              <th>Audit Rule Triggered (Click for Voucher)</th>
+              <th>Date</th>
+              <th>Vch No</th>
+              <th>Account / Party</th>
+              <th class="num">Amount (₹)</th>
+              <th>Audit Status</th>
+              <th>CA Remark</th>
+            </tr>
+          </thead>
+          <tbody id="lsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE-OVER DRAWER: FULL LEDGER ACCOUNT DRILL-DOWN -->
+<div id="ledgerDrawerOverlay" class="overlay hidden">
+  <div class="drawer">
+    <div class="drawer-head">
+      <div>
+        <h3 id="ldTitle">Ledger Account</h3>
+        <p id="ldSub">Group hierarchy &amp; Tax IDs</p>
+      </div>
+      <button class="btn-secondary btn-sm" id="closeLedgerDrawerBtn">Close (Esc)</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="ldVerdictBox" class="verdict-box"></div>
+
+      <div class="signoff-strip">
+        <div>
+          <label style="font-size:0.75rem; font-weight:700; display:block; margin-bottom:3px;">Ledger Audit Status</label>
+          <select id="ldStatusSelect" class="status-select" style="width:100%;">
+            <option value="Pending">Pending</option>
+            <option value="ToBeDiscussed">To Be Discussed</option>
+            <option value="Checked">Checked</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:0.75rem; font-weight:700; display:block; margin-bottom:3px;">Ledger-Level CA Observation / Working Note</label>
+          <input type="text" id="ldRemarkInput" placeholder="Write classification note, client explanation, or sample conclusion..." />
+        </div>
+      </div>
+
+      <div style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">
+        <strong>Chronological Ledger Entries</strong> (Click any voucher row below to inspect full Double-Entry journal &amp; bill details):
+      </div>
+
+      <div class="table-wrap" style="max-height:420px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Particulars (Contra Account)</th>
+              <th>Vch Type</th>
+              <th>Vch No</th>
+              <th>Narration</th>
+              <th class="num">Debit (₹)</th>
+              <th class="num">Credit (₹)</th>
+              <th class="num">Running Bal</th>
+              <th>Flags</th>
+            </tr>
+          </thead>
+          <tbody id="ldTxnBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="drawer-foot">
+      <div style="display:flex; gap:8px;">
+        <button class="btn-outline btn-sm" id="prevLedgerBtn">← Previous Ledger</button>
+        <button class="btn-outline btn-sm" id="nextLedgerBtn">Next Ledger →</button>
+      </div>
+      <button class="btn-primary btn-sm" id="saveCloseLedgerBtn">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- CENTER MODAL: FULL DOUBLE-ENTRY VOUCHER DRILL-DOWN -->
+<div id="voucherModalOverlay" class="overlay center-modal hidden">
+  <div class="modal-box">
+    <div class="drawer-head">
+      <div>
+        <h3 id="vmTitle">Voucher Inspection</h3>
+        <p id="vmSub">Double-Entry Breakdown &amp; Audit Sign-Off</p>
+      </div>
+      <button class="btn-secondary btn-sm" id="closeVoucherModalBtn">Close (Esc)</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="vmAlertsBox" class="verdict-box flagged"></div>
+
+      <div style="margin-bottom:14px;">
+        <strong style="font-size:0.83rem;">Complete Double-Entry Accounting Lines:</strong>
+        <div class="table-wrap" style="margin-top:6px; max-height:230px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Ledger Account</th>
+                <th>Tally Parent Group</th>
+                <th>PAN / GSTIN</th>
+                <th class="num">Debit (₹)</th>
+                <th class="num">Credit (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="vmEntriesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="vmBillBox" class="verdict-box hidden" style="font-size:0.81rem;"></div>
+      <div id="vmNarrationBox" style="background:#f8fafc; border:1px solid var(--border-light); padding:10px; border-radius:6px; margin-bottom:14px; font-size:0.82rem;"></div>
+
+      <div id="vmSignoffArea" class="signoff-strip">
+        <div>
+          <label style="font-size:0.75rem; font-weight:700; display:block; margin-bottom:3px;">Exception Status</label>
+          <select id="vmStatusSelect" class="status-select" style="width:100%;">
+            <option value="Pending">Pending</option>
+            <option value="ToBeDiscussed">To Be Discussed</option>
+            <option value="Checked">Checked</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:0.75rem; font-weight:700; display:block; margin-bottom:3px;">CA Audit Remark / Query for Client</label>
+          <input type="text" id="vmRemarkInput" placeholder="e.g., Verify invoice copy; capitalize under Office Equipment if > ₹15k..." />
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-foot">
+      <div id="vmNavBtns" style="display:flex; gap:8px;">
+        <button class="btn-outline btn-sm" id="prevExcBtn">← Prev Exception</button>
+        <button class="btn-outline btn-sm" id="nextExcBtn">Next Exception →</button>
+      </div>
+      <button class="btn-primary btn-sm" id="saveCloseVoucherBtn">Save &amp; Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Global Application State
+  let state = {
+    version: "2.0",
+    companyName: "",
+    config: {},
+    ledgers: [],
+    vouchers: [],
+    exceptions: [],
+    stats: {}
+  };
+
+  let activeLedgerIndex = -1;
+  let activeExceptionIndex = -1;
+
+  const PRIMARY_NATURE_MAP = {
+    "current assets": "Assets",
+    "fixed assets": "Assets",
+    "investments": "Assets",
+    "misc. expenses (asset)": "Assets",
+    "capital account": "Liabilities",
+    "loans (liability)": "Liabilities",
+    "current liabilities": "Liabilities",
+    "branch / divisions": "Liabilities",
+    "suspense a/c": "Liabilities",
+    "sales accounts": "Income",
+    "direct incomes": "Income",
+    "indirect incomes": "Income",
+    "purchase accounts": "Expenses",
+    "direct expenses": "Expenses",
+    "indirect expenses": "Expenses"
+  };
+
+  function esc(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fmtINR(num) {
+    return Math.abs(num).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function fmtSignedBal(val) {
+    if (Math.abs(val) < 0.005) return "0.00";
+    return val < 0 ? `${fmtINR(val)} Dr` : `${fmtINR(val)} Cr`;
+  }
+
+  function getConfig() {
+    const fy = document.getElementById("cfgFY").value;
+    const startYear = parseInt(fy.split("-")[0], 10);
+    return {
+      fy,
+      startYear,
+      endYear: startYear + 1,
+      fyStartRaw: `${startYear}0401`,
+      fyEndRaw: `${startYear + 1}0331`,
+      prevFyTag: `${String(startYear - 1).slice(2)}-${String(startYear).slice(2)}`,
+      nextFyTag: `${String(startYear + 1).slice(2)}-${String(startYear + 2).slice(2)}`,
+      entity: document.getElementById("cfgEntity").value,
+      framework: document.getElementById("cfgFramework").value,
+      billWise: document.getElementById("cfgBillWise").value,
+      gstStatus: document.getElementById("cfgGST").value,
+      capexLimit: parseFloat(document.getElementById("cfgCapex").value) || 15000,
+      matLimit: parseFloat(document.getElementById("cfgMat").value) || 25000
+    };
+  }
+
+  // XML Decoder & Control-Char Sanitizer
+  async function readAndCleanTallyXML(file) {
+    const buffer = await file.arrayBuffer();
+    const bytes = new Uint8Array(buffer);
+    let text = "";
+
+    if (bytes.length >= 2 && bytes[0] === 0xFF && bytes[1] === 0xFE) {
+      text = new TextDecoder("utf-16le").decode(bytes);
+    } else if (bytes.length >= 2 && bytes[0] === 0xFE && bytes[1] === 0xFF) {
+      text = new TextDecoder("utf-16be").decode(bytes);
+    } else {
+      text = new TextDecoder("utf-8").decode(bytes);
+    }
+
+    text = text
+      .replace(/&#([0-8]|1[12]|1[4-9]|2[0-9]|3[01]);/g, "")
+      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "");
+
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(text, "text/xml");
+    const parseErr = doc.querySelector("parsererror");
+    if (parseErr) {
+      throw new Error("XML parse error in " + file.name + ": " + parseErr.textContent.slice(0, 110));
+    }
+    return doc;
+  }
+
+  function getTagText(parent, tagName) {
+    const el = parent.querySelector(tagName);
+    return el ? el.textContent.trim() : "";
+  }
+
+  function getEntityName(el) {
+    const attrName = el.getAttribute("NAME");
+    if (attrName && attrName.trim()) return attrName.trim();
+    const nameTag = el.querySelector("NAME");
+    return nameTag ? nameTag.textContent.trim() : "";
+  }
+
+  // Step 1: Parse Masters
+  function parseMasters(masterDoc) {
+    const groups = {};
+    const ledgers = {};
+
+    const companyEl = masterDoc.querySelector("COMPANY, SVCURRENTCOMPANY");
+    const companyName = companyEl ? (getEntityName(companyEl) || companyEl.textContent.trim()) : "Tally Audit Client";
+
+    masterDoc.querySelectorAll("GROUP").forEach(g => {
+      const name = getEntityName(g);
+      if (!name) return;
+      groups[name.toLowerCase()] = {
+        name,
+        parent: getTagText(g, "PARENT"),
+        explicitNature: getTagText(g, "NATURE")
+      };
+    });
+
+    function resolveGroupHierarchy(groupName) {
+      const chain = [];
+      let curr = (groupName || "").trim();
+      const visited = new Set();
+
+      while (curr && !visited.has(curr.toLowerCase())) {
+        visited.add(curr.toLowerCase());
+        chain.push(curr);
+        const gObj = groups[curr.toLowerCase()];
+        if (!gObj || !gObj.parent || gObj.parent.toLowerCase() === "primary") break;
+        curr = gObj.parent;
+      }
+
+      let nature = "Unclassified";
+      for (const gName of chain) {
+        const key = gName.toLowerCase();
+        if (groups[key] && groups[key].explicitNature) {
+          nature = groups[key].explicitNature;
+          break;
+        }
+        if (PRIMARY_NATURE_MAP[key]) {
+          nature = PRIMARY_NATURE_MAP[key];
+          break;
+        }
+      }
+      return { chain, nature };
+    }
+
+    masterDoc.querySelectorAll("LEDGER").forEach(l => {
+      const name = getEntityName(l);
+      if (!name) return;
+      const parent = getTagText(l, "PARENT") || "Primary";
+      const openRaw = parseFloat(getTagText(l, "OPENINGBALANCE")) || 0;
+      const { chain, nature } = resolveGroupHierarchy(parent);
+
+      ledgers[name.toLowerCase()] = {
+        name,
+        parent,
+        chain,
+        nature,
+        gstin: getTagText(l, "PARTYGSTIN"),
+        pan: getTagText(l, "INCOMETAXNUMBER"),
+        isBillWiseOn: getTagText(l, "ISBILLWISEON").toLowerCase() === "yes",
+        openBal: openRaw,
+        drTotal: 0,
+        crTotal: 0,
+        closeBal: openRaw,
+        txns: [],
+        findings: [], // { severity, type, message }
+        status: "Pending",
+        remark: ""
+      };
+    });
+
+    return { companyName, ledgers };
+  }
+
+  // Step 2: Process DayBook + Run Behavioral Ledger Classification & Statutory Audit
+  function runFullAudit(daybookDoc, masterData, config) {
+    const { ledgers } = masterData;
+    const vouchers = [];
+    const exceptions = [];
+
+    // Helper checks
+    const chainHas = (l, ...terms) => {
+      if (!l) return false;
+      const c = l.chain.map(x => x.toLowerCase()).join(" | ");
+      return terms.some(t => c.includes(t));
+    };
+
+    const isCash = l => chainHas(l, "cash-in-hand") || l?.name.toLowerCase() === "cash";
+    const isBank = l => chainHas(l, "bank accounts", "bank od");
+    const isLoan = l => chainHas(l, "loans (liability)", "unsecured loans", "secured loans", "deposits");
+    const isDebtor = l => chainHas(l, "sundry debtors");
+    const isCreditor = l => chainHas(l, "sundry creditors");
+    const isFixedAsset = l => chainHas(l, "fixed assets");
+
+    const addException = (ex) => {
+      exceptions.push({
+        id: exceptions.length + 1,
+        status: "Pending",
+        remark: "",
+        ...ex
+      });
+    };
+
+    // Parse Vouchers
+    daybookDoc.querySelectorAll("VOUCHER").forEach(v => {
+      const isCancelled = (v.getAttribute("ISCANCELLED") || getTagText(v, "ISCANCELLED")).toLowerCase() === "yes";
+      const isOptional = (v.getAttribute("ISOPTIONAL") || getTagText(v, "ISOPTIONAL")).toLowerCase() === "yes";
+      const isDeleted = (v.getAttribute("ISDELETED") || getTagText(v, "ISDELETED")).toLowerCase() === "yes";
+      if (isCancelled || isOptional || isDeleted) return;
+
+      const rawDate = getTagText(v, "DATE");
+      const fmtDate = rawDate.length === 8
+        ? `${rawDate.slice(6,8)}-${rawDate.slice(4,6)}-${rawDate.slice(0,4)}`
+        : rawDate;
+      const vchType = getTagText(v, "VOUCHERTYPENAME");
+      const vchNo = getTagText(v, "VOUCHERNUMBER") || "-";
+      const narration = getTagText(v, "NARRATION");
+
+      const entries = [];
+      const bills = [];
+
+      v.querySelectorAll("ALLLEDGERENTRIES\\.LIST, LEDGERENTRIES\\.LIST").forEach(e => {
+        const lName = getTagText(e, "LEDGERNAME");
+        if (!lName) return;
+        let amt = parseFloat(getTagText(e, "AMOUNT")) || 0;
+        const deemedPos = getTagText(e, "ISDEEMEDPOSITIVE").toLowerCase();
+
+        if (deemedPos === "yes" && amt > 0) amt = -amt;
+        if (deemedPos === "no" && amt < 0) amt = Math.abs(amt);
+
+        e.querySelectorAll("BILLALLOCATIONS\\.LIST").forEach(b => {
+          bills.push({
+            ledger: lName,
+            billType: getTagText(b, "BILLTYPE"),
+            billName: getTagText(b, "NAME"),
+            amount: Math.abs(parseFloat(getTagText(b, "AMOUNT")) || 0)
+          });
+        });
+
+        const key = lName.toLowerCase();
+        if (!ledgers[key]) {
+          ledgers[key] = {
+            name: lName,
+            parent: "Unmapped (Not in Master.xml)",
+            chain: ["Unmapped"],
+            nature: "Unclassified",
+            gstin: "",
+            pan: "",
+            isBillWiseOn: false,
+            openBal: 0,
+            drTotal: 0,
+            crTotal: 0,
+            closeBal: 0,
+            txns: [],
+            findings: [],
+            status: "Pending",
+            remark: ""
+          };
+        }
+
+        if (amt < 0) ledgers[key].drTotal += Math.abs(amt);
+        else if (amt > 0) ledgers[key].crTotal += amt;
+
+        entries.push({ ledgerName: lName, ledgerKey: key, amount: amt });
+      });
+
+      if (entries.length === 0) return;
+
+      const vchIdx = vouchers.length;
+      const vchObj = { vchIdx, rawDate, fmtDate, vchType, vchNo, narration, entries, bills, flags: [] };
+      vouchers.push(vchObj);
+
+      // Map transactions into each participating Ledger for Ledger Drill-Down
+      entries.forEach(ent => {
+        const others = entries.filter(o => o !== ent).map(o => o.ledgerName);
+        const contraLabel = others.length === 0
+          ? ent.ledgerName
+          : (others.length === 1 ? others[0] : `${others[0]} (+${others.length - 1} more)`);
+
+        ledgers[ent.ledgerKey].txns.push({
+          vchIdx,
+          rawDate,
+          fmtDate,
+          vchType,
+          vchNo,
+          narration,
+          contraLabel,
+          amount: ent.amount // <0 Dr, >0 Cr
+        });
+      });
+    });
+
+    // Sort transactions chronologically inside every ledger & compute running balances
+    Object.values(ledgers).forEach(l => {
+      l.txns.sort((a, b) => a.rawDate.localeCompare(b.rawDate));
+      let run = l.openBal;
+      l.txns.forEach(t => {
+        run += t.amount;
+        t.runningBal = run;
+      });
+      l.closeBal = run;
+    });
+
+    // ---------------------------------------------------------
+    // PART A: BEHAVIORAL LEDGER CLASSIFICATION & TB AUDIT ENGINE
+    // ---------------------------------------------------------
+    const capexKeywords = ["laptop", "computer", "desktop", "printer", "scanner", "ac ", "air conditioner", "furniture", "chair", "table", "inverter", "battery", "mobile", "iphone", "machinery", "equipment", "renovation", "cctv", "server"];
+    const repairKeywords = ["toner", "cartridge", "amc", "servicing", "repair", "maintenance", "refill", "consumable"];
+    const prepaidKeywords = ["annual", "12 months", "1 year", "one year", "prepaid", "wef", "w.e.f", config.nextFyTag, String(config.endYear + 1)];
+    const priorKeywords = [config.prevFyTag, `20${config.prevFyTag.split("-")[0]}`, "prior period", "last year", "arrears", "old bill"];
+    const personalKeywords = ["hospital", "medical", "school", "tuition", "grocery", "jewellery", "club", "residence", "home", "family", "traffic", "challan", "personal"];
+    const taxPenaltyKeywords = ["income tax", "advance tax", "self assessment", "tds payment", "gst late fee", "late fee", "interest on tds", "interest on gst", "penalty", "fine"];
+    const blocked17_5Keywords = ["food", "catering", "restaurant", "zomato", "swiggy", "motor car", "car repair", "club", "health insurance", "life insurance"];
+
+    Object.values(ledgers).forEach(l => {
+      const nameL = l.name.toLowerCase();
+      const chainL = l.chain.join(" > ").toLowerCase();
+
+      // 1. Suspense / Difference in Opening
+      if ((chainL.includes("suspense") || nameL.includes("suspense") || nameL.includes("difference")) && Math.abs(l.closeBal) > 0.01) {
+        l.findings.push({
+          severity: "HIGH",
+          type: "Unreconciled Suspense",
+          message: `Suspense/Difference ledger holds closing balance of ${fmtSignedBal(l.closeBal)}. Must be investigated and cleared before finalization.`
+        });
+      }
+
+      // 2. Contra / Abnormal Closing Balances & Schedule III Reclassification
+      if (isCash(l) && l.closeBal > 0.01) {
+        l.findings.push({
+          severity: "HIGH",
+          type: "Negative Cash Balance",
+          message: `Cash ledger has a Credit closing balance of ${fmtSignedBal(l.closeBal)}, indicating unrecorded cash receipts or wrong date sequence.`
+        });
+      }
+      if (isDebtor(l) && l.closeBal > 0.01) {
+        l.findings.push({
+          severity: "MEDIUM",
+          type: "Reclassify: Credit Debtor",
+          message: `Sundry Debtor has a Credit balance (${fmtSignedBal(l.closeBal)}). Reclassify under "Advances from Customers" (${config.framework}) and check GST on service advances.`
+        });
+      }
+      if (isCreditor(l) && l.closeBal < -0.01) {
+        l.findings.push({
+          severity: "MEDIUM",
+          type: "Reclassify: Debit Creditor",
+          message: `Sundry Creditor has a Debit balance (${fmtSignedBal(l.closeBal)}). Reclassify under "Advances to Suppliers" (${config.framework}) instead of netting off against Trade Payables.`
+        });
+      }
+      if (l.nature === "Expenses" && l.closeBal > 0.01) {
+        l.findings.push({
+          severity: "MEDIUM",
+          type: "Abnormal Credit in Expense",
+          message: `Expense ledger closed with a Credit balance (${fmtSignedBal(l.closeBal)}). Verify if excess provision reversal or income was wrongly credited here.`
+        });
+      }
+      if (l.nature === "Income" && l.closeBal < -0.01) {
+        l.findings.push({
+          severity: "MEDIUM",
+          type: "Abnormal Debit in Income",
+          message: `Income ledger closed with a Debit balance (${fmtSignedBal(l.closeBal)}). Verify credit notes or wrong expense postings.`
+        });
+      }
+
+      // 3. Improper Netting Off Inside Expense Ledgers (Mixed Debit & Credit Movements)
+      if (l.nature === "Expenses" && l.drTotal > 0 && l.crTotal > 0 && (l.crTotal / l.drTotal) >= 0.15) {
+        l.findings.push({
+          severity: "MEDIUM",
+          type: "Improper Netting Off",
+          message: `Expense ledger has ₹${fmtINR(l.crTotal)} in Credit entries against ₹${fmtINR(l.drTotal)} Debits. Check if recoveries, deposits, or advances were netted off against expenses.`
+        });
+      }
+
+      // 4. Behavioral Transaction Inspection Inside Expense Ledgers
+      if (l.nature === "Expenses" && l.txns.length > 0) {
+        let capexHits = [];
+        let prepaidHits = [];
+        let priorHits = [];
+        let personalHits = [];
+        let taxHits = [];
+
+        l.txns.forEach(t => {
+          if (t.amount >= 0) return; // inspect debit expense bookings
+          const absAmt = Math.abs(t.amount);
+          const text = (t.narration + " " + l.name).toLowerCase();
+
+          // Capex in Revenue check
+          const kwCap = capexKeywords.find(k => text.includes(k));
+          const isRepairHead = nameL.includes("repair") || nameL.includes("maint") || nameL.includes("office") || nameL.includes("general") || nameL.includes("consumable");
+          if ((absAmt >= config.capexLimit && (kwCap || isRepairHead)) || (kwCap && absAmt >= config.capexLimit * 0.6)) {
+            capexHits.push(t);
+            const reason = kwCap ? `asset keyword "${kwCap}"` : `lump-sum bill ≥ ₹${fmtINR(config.capexLimit)} in ${l.name}`;
+            vouchers[t.vchIdx].flags.push(`Capex vs Revenue (${reason})`);
+            addException({
+              risk: "HIGH",
+              category: "Classification",
+              rule: `Potential Capital Expenditure in Revenue (${reason})`,
+              date: t.fmtDate,
+              vch: `${t.vchType} #${t.vchNo}`,
+              party: l.name,
+              amount: absAmt,
+              vchIdx: t.vchIdx,
+              ledgerName: l.name
+            });
+          }
+
+          // Prepaid Expense Cut-Off check
+          const isPrepaidHead = nameL.includes("insurance") || nameL.includes("amc") || nameL.includes("software") || nameL.includes("subscription") || nameL.includes("license") || nameL.includes("rent");
+          const kwPre = prepaidKeywords.find(k => text.includes(k));
+          const isQ4 = t.rawDate >= `${config.endYear}0101`;
+          if (kwPre || (isPrepaidHead && isQ4 && absAmt >= 10000)) {
+            prepaidHits.push(t);
+            vouchers[t.vchIdx].flags.push("Prepaid / Cut-Off Verification");
+            addException({
+              risk: "MEDIUM",
+              category: "Classification",
+              rule: kwPre ? `Prepaid Cut-Off Cue ("${kwPre}") — Check Deferral` : `Q4 Annual/Service Payment in ${l.name} — Check Prepaid`,
+              date: t.fmtDate,
+              vch: `${t.vchType} #${t.vchNo}`,
+              party: l.name,
+              amount: absAmt,
+              vchIdx: t.vchIdx,
+              ledgerName: l.name
+            });
+          }
+
+          // Prior Period check
+          const kwPrior = priorKeywords.find(k => text.includes(k));
+          if (kwPrior) {
+            priorHits.push(t);
+            vouchers[t.vchIdx].flags.push(`Prior Period Cue ("${kwPrior}")`);
+            addException({
+              risk: "MEDIUM",
+              category: "Classification",
+              rule: `Prior-Period Item Indicator ("${kwPrior}")`,
+              date: t.fmtDate,
+              vch: `${t.vchType} #${t.vchNo}`,
+              party: l.name,
+              amount: absAmt,
+              vchIdx: t.vchIdx,
+              ledgerName: l.name
+            });
+          }
+
+          // Personal / Drawings leakage
+          const kwPers = personalKeywords.find(k => text.includes(k));
+          if (kwPers) {
+            personalHits.push(t);
+            vouchers[t.vchIdx].flags.push(`Personal / Sec 37(1) Risk ("${kwPers}")`);
+            addException({
+              risk: "MEDIUM",
+              category: "Statutory",
+              rule: config.entity === "Individual" || config.entity === "HUF"
+                ? `Personal Drawings Risk ("${kwPers}") — Reclassify to Capital`
+                : `Non-Business / Personal Expense ("${kwPers}") — Sec 37(1)`,
+              date: t.fmtDate,
+              vch: `${t.vchType} #${t.vchNo}`,
+              party: l.name,
+              amount: absAmt,
+              vchIdx: t.vchIdx,
+              ledgerName: l.name
+            });
+          }
+
+          // Direct Tax / Penalty Contamination
+          const kwTax = taxPenaltyKeywords.find(k => text.includes(k));
+          if (kwTax) {
+            taxHits.push(t);
+            vouchers[t.vchIdx].flags.push(`Disallowable Tax/Penalty ("${kwTax}")`);
+            addException({
+              risk: "HIGH",
+              category: "Statutory",
+              rule: `Tax / Penalty Disallowance ("${kwTax}") — Sec 40(a)(ii) / 37(1)`,
+              date: t.fmtDate,
+              vch: `${t.vchType} #${t.vchNo}`,
+              party: l.name,
+              amount: absAmt,
+              vchIdx: t.vchIdx,
+              ledgerName: l.name
+            });
+          }
+        });
+
+        if (capexHits.length > 0) {
+          l.findings.push({
+            severity: "HIGH",
+            type: "Suspected Capex in Revenue",
+            message: `${capexHits.length} transaction(s) show capital asset characteristics (≥ ₹${fmtINR(config.capexLimit)} or asset keywords). Verify invoices for Fixed Asset capitalization.`
+          });
+        }
+        if (prepaidHits.length > 0 && l.crTotal === 0) {
+          l.findings.push({
+            severity: "MEDIUM",
+            type: "Prepaid Cut-Off Risk",
+            message: `${prepaidHits.length} entry(ies) indicate multi-period/Q4 service coverage with zero year-end Prepaid reversal credit in this ledger.`
+          });
+        }
+        if (priorHits.length > 0) {
+          l.findings.push({
+            severity: "MEDIUM",
+            type: "Prior-Period Expenses",
+            message: `${priorHits.length} entry(ies) reference prior financial year (${config.prevFyTag}). Disclose separately as Prior Period Items.`
+          });
+        }
+        if (taxHits.length > 0) {
+          l.findings.push({
+            severity: "HIGH",
+            type: "Disallowable Tax/Penalty",
+            message: `${taxHits.length} entry(ies) contain Income Tax, GST late fee, or statutory interest/penalties. Disallow in tax computation.`
+          });
+        }
+      }
+
+      // 5. Revenue Items Inside Fixed Assets
+      if (isFixedAsset(l) && l.txns.length > 0) {
+        const revInAsset = l.txns.filter(t => {
+          const txt = t.narration.toLowerCase();
+          return t.amount < 0 && (Math.abs(t.amount) < 5000 || repairKeywords.some(k => txt.includes(k)));
+        });
+        if (revInAsset.length > 0) {
+          l.findings.push({
+            severity: "MEDIUM",
+            type: "Suspected Revenue in Fixed Asset",
+            message: `${revInAsset.length} small or routine repair/AMC entry(ies) capitalized inside Fixed Assets. Verify if these belong in P&L.`
+          });
+        }
+      }
+
+      // 6. Entity-Specific Checks (Firm/LLP vs Company)
+      if ((config.entity === "Firm" || config.entity === "LLP") && (nameL.includes("partner") || nameL.includes("remuneration") || nameL.includes("interest on capital"))) {
+        l.findings.push({
+          severity: "MEDIUM",
+          type: "Sec 40(b) Partnership Check",
+          message: `Verify Partnership Deed / LLP Agreement authorization and Sec 40(b) book-profit limits for Partner Remuneration/Interest.`
+        });
+      }
+      if (config.entity === "Company" && nameL.includes("director") && (isLoan(l) || chainL.includes("loans & advances"))) {
+        l.findings.push({
+          severity: "HIGH",
+          type: "Companies Act Sec 185 Check",
+          message: `Director loan/advance detected. Verify compliance with Section 185 restrictions and Schedule III related-party disclosures.`
+        });
+      }
+
+      // 7. GST Input Blocked Credit Sec 17(5) Check
+      if (config.gstStatus.startsWith("Regular") && (nameL.includes("cgst") || nameL.includes("sgst") || nameL.includes("igst") || nameL.includes("input gst"))) {
+        l.txns.forEach(t => {
+          const txt = t.narration.toLowerCase();
+          const kw17 = blocked17_5Keywords.find(k => txt.includes(k));
+          if (t.amount < 0 && kw17) {
+            vouchers[t.vchIdx].flags.push(`Sec 17(5) Blocked ITC ("${kw17}")`);
+            addException({
+              risk: "HIGH",
+              category: "Statutory",
+              rule: `Potential Sec 17(5) Blocked GST Credit ("${kw17}")`,
+              date: t.fmtDate,
+              vch: `${t.vchType} #${t.vchNo}`,
+              party: l.name,
+              amount: Math.abs(t.amount),
+              vchIdx: t.vchIdx,
+              ledgerName: l.name
+            });
+          }
+        });
+      }
+    });
+
+    // ---------------------------------------------------------
+    // PART B: VOUCHER-LEVEL STATUTORY & ANOMALY ENGINE
+    // ---------------------------------------------------------
+    const cashDailyTracker = {};
+
+    vouchers.forEach(v => {
+      const cashEntries = v.entries.filter(e => isCash(ledgers[e.ledgerKey]));
+      const nonCashEntries = v.entries.filter(e => !isCash(ledgers[e.ledgerKey]));
+
+      // Cash Transaction Rules
+      if (cashEntries.length > 0 && nonCashEntries.length > 0) {
+        const netCash = cashEntries.reduce((s, e) => s + e.amount, 0); // >0 Cash Cr (Paid), <0 Cash Dr (Received)
+
+        // Direct Journal entry touching Cash/Bank
+        if (v.vchType.toLowerCase() === "journal") {
+          v.flags.push("Journal Entry Touching Cash");
+          addException({
+            risk: "MEDIUM",
+            category: "Anomaly",
+            rule: "Control Bypass: Journal Voucher Directly Affecting Cash",
+            date: v.fmtDate,
+            vch: `${v.vchType} #${v.vchNo}`,
+            party: nonCashEntries[0].ledgerName,
+            amount: Math.abs(netCash),
+            vchIdx: v.vchIdx,
+            ledgerName: nonCashEntries[0].ledgerName
+          });
+        }
+
+        nonCashEntries.forEach(party => {
+          const pObj = ledgers[party.ledgerKey];
+          if (isBank(pObj)) return;
+          const absAmt = Math.abs(party.amount);
+
+          // Sec 40A(3) Daily Aggregation
+          if (netCash > 0 && party.amount < 0) {
+            const dayKey = `${v.rawDate}|${party.ledgerName}`;
+            if (!cashDailyTracker[dayKey]) {
+              cashDailyTracker[dayKey] = {
+                fmtDate: v.fmtDate,
+                partyName: party.ledgerName,
+                total: 0,
+                vchNos: [],
+                vchIdx: v.vchIdx
+              };
+            }
+            cashDailyTracker[dayKey].total += absAmt;
+            cashDailyTracker[dayKey].vchNos.push(v.vchNo);
+
+            // Threshold skirting (₹9,000 - ₹9,999)
+            if (absAmt >= 9000 && absAmt <= 10000) {
+              v.flags.push("Cash Threshold Skirting (₹9k-10k)");
+              addException({
+                risk: "MEDIUM",
+                category: "Cash",
+                rule: "Threshold Skirting: Cash Payment Just Below ₹10,000 Limit",
+                date: v.fmtDate,
+                vch: `${v.vchType} #${v.vchNo}`,
+                party: party.ledgerName,
+                amount: absAmt,
+                vchIdx: v.vchIdx,
+                ledgerName: party.ledgerName
+              });
+            }
+          }
+
+          // Sec 269SS / 269T Loan/Deposit >= 20,000
+          if (isLoan(pObj) && absAmt >= 20000) {
+            const sec = netCash < 0 ? "Sec 269SS: Cash Loan/Deposit Accepted ≥ ₹20k" : "Sec 269T: Cash Loan/Deposit Repaid ≥ ₹20k";
+            v.flags.push(sec);
+            addException({
+              risk: "HIGH",
+              category: "Cash",
+              rule: sec,
+              date: v.fmtDate,
+              vch: `${v.vchType} #${v.vchNo}`,
+              party: party.ledgerName,
+              amount: absAmt,
+              vchIdx: v.vchIdx,
+              ledgerName: party.ledgerName
+            });
+          }
+
+          // Sec 269ST Cash Receipt >= 2,00,000
+          if (netCash < 0 && party.amount > 0 && absAmt >= 200000) {
+            v.flags.push("Sec 269ST Cash Receipt ≥ ₹2L");
+            addException({
+              risk: "HIGH",
+              category: "Cash",
+              rule: "Sec 269ST: Single Cash Receipt ≥ ₹2,00,000",
+              date: v.fmtDate,
+              vch: `${v.vchType} #${v.vchNo}`,
+              party: party.ledgerName,
+              amount: absAmt,
+              vchIdx: v.vchIdx,
+              ledgerName: party.ledgerName
+            });
+          }
+        });
+      }
+
+      // Missing Narration on High-Value Voucher
+      const maxAmt = Math.max(...v.entries.map(e => Math.abs(e.amount)));
+      if (!v.narration && maxAmt >= config.matLimit && ["payment", "receipt", "journal"].includes(v.vchType.toLowerCase())) {
+        v.flags.push("Missing Narration");
+        addException({
+          risk: "LOW",
+          category: "Anomaly",
+          rule: `Missing Narration on High-Value Voucher (≥ ₹${fmtINR(config.matLimit)})`,
+          date: v.fmtDate,
+          vch: `${v.vchType} #${v.vchNo}`,
+          party: v.entries[0].ledgerName,
+          amount: maxAmt,
+          vchIdx: v.vchIdx,
+          ledgerName: v.entries[0].ledgerName
+        });
+      }
+
+      // Year-End Window Dressing (Last 7 days of March)
+      if (v.rawDate >= `${config.endYear}0325` && v.rawDate <= `${config.endYear}0331` && maxAmt >= config.matLimit * 2 && ["sales", "journal"].includes(v.vchType.toLowerCase())) {
+        v.flags.push("March-End High-Value Cut-Off");
+        addException({
+          risk: "MEDIUM",
+          category: "Anomaly",
+          rule: "Year-End Window Dressing / Cut-Off Check (25–31 March)",
+          date: v.fmtDate,
+          vch: `${v.vchType} #${v.vchNo}`,
+          party: v.entries[0].ledgerName,
+          amount: maxAmt,
+          vchIdx: v.vchIdx,
+          ledgerName: v.entries[0].ledgerName
+        });
+      }
+    });
+
+    // Emit Aggregated Sec 40A(3) Cash Breaches
+    Object.values(cashDailyTracker).forEach(item => {
+      if (item.total > 10000) {
+        const isSplit = item.vchNos.length > 1;
+        vouchers[item.vchIdx].flags.push("Sec 40A(3) Cash > ₹10k/Day");
+        addException({
+          risk: "HIGH",
+          category: "Cash",
+          rule: isSplit
+            ? `Sec 40A(3): Split Cash Payments > ₹10k/Day (${item.vchNos.length} vouchers)`
+            : "Sec 40A(3): Single Cash Payment > ₹10,000",
+          date: item.fmtDate,
+          vch: `Payment #${item.vchNos.join(", #")}`,
+          party: item.partyName,
+          amount: item.total,
+          vchIdx: item.vchIdx,
+          ledgerName: item.partyName
+        });
+      }
+    });
+
+    // Bill-wise Control Observation if Not Maintained
+    if (config.billWise === "NotMaintained") {
+      addException({
+        risk: "MEDIUM",
+        category: "Statutory",
+        rule: "Internal Control Gap: Bill-by-Bill Tracking Disabled (Affects MSME 43B(h) & Rule 37 Ageing)",
+        date: `31-03-${config.endYear}`,
+        vch: "Master Config",
+        party: "Sundry Creditors / Debtors",
+        amount: 0,
+        vchIdx: -1,
+        ledgerName: ""
+      });
+    }
+
+    // Totals
+    const ledgerList = Object.values(ledgers).sort((a, b) => a.name.localeCompare(b.name));
+    let totalOpenSigned = 0, totalCloseDr = 0, totalCloseCr = 0;
+    ledgerList.forEach(l => {
+      totalOpenSigned += l.openBal;
+      if (l.closeBal < -0.005) totalCloseDr += Math.abs(l.closeBal);
+      if (l.closeBal > 0.005) totalCloseCr += l.closeBal;
+    });
+
+    return {
+      ledgers: ledgerList,
+      vouchers,
+      exceptions,
+      stats: {
+        ledgerCount: ledgerList.length,
+        voucherCount: vouchers.length,
+        openDiff: Math.abs(totalOpenSigned),
+        totalCloseDr,
+        totalCloseCr,
+        tbDiff: Math.abs(totalCloseDr - totalCloseCr),
+        classFlagCount: ledgerList.filter(l => l.findings.length > 0).length,
+        excCount: exceptions.length
+      }
+    };
+  }
+
+  // ---------------------------------------------------------
+  // UI RENDERING & INTERACTIVE SIGN-OFF
+  // ---------------------------------------------------------
+  function updateProgressTracker() {
+    const allItems = [...state.ledgers, ...state.exceptions];
+    const total = allItems.length || 1;
+    const checked = allItems.filter(x => x.status === "Checked").length;
+    const discuss = allItems.filter(x => x.status === "ToBeDiscussed").length;
+    const pending = allItems.filter(x => x.status === "Pending").length;
+
+    document.getElementById("progressStats").innerHTML = `
+      <span style="color:#15803d;">Checked: ${checked}</span>
+      <span style="color:#b45309;">Pending: ${pending}</span>
+      <span style="color:#b91c1c;">To Be Discussed: ${discuss}</span>
+    `;
+    document.getElementById("progChecked").style.width = `${(checked / total) * 100}%`;
+    document.getElementById("progDiscuss").style.width = `${(discuss / total) * 100}%`;
+  }
+
+  function renderWorkspace() {
+    document.getElementById("workspace").classList.remove("hidden");
+    const c = state.config;
+    const s = state.stats;
+
+    document.getElementById("wsCompanyTitle").textContent = `${state.companyName} — FY ${c.fy}`;
+    document.getElementById("wsEngTags").innerHTML = `
+      <span class="tag">${esc(c.entity)}</span>
+      <span class="tag">${esc(c.framework)}</span>
+      <span class="tag">Bill-Wise: ${c.billWise === "Maintained" ? "Yes" : "No"}</span>
+      <span class="tag">Capex Limit: ₹${fmtINR(c.capexLimit)}</span>
+    `;
+
+    document.getElementById("kpiGrid").innerHTML = `
+      <div class="kpi">
+        <div class="label">Rebuilt Trial Balance</div>
+        <div class="value">₹ ${fmtINR(s.totalCloseDr)}</div>
+        <div class="sub">${s.tbDiff < 0.05 ? "Tallied (Dr = Cr)" : "Diff: ₹ " + fmtINR(s.tbDiff)}</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Vouchers Scanned</div>
+        <div class="value">${s.voucherCount.toLocaleString("en-IN")}</div>
+        <div class="sub">Across ${s.ledgerCount} ledgers</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Ledgers Needing Reclassification</div>
+        <div class="value" style="color:#b45309;">${s.classFlagCount}</div>
+        <div class="sub">Behavioral head-of-account flags</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Transaction Scrutiny Flags</div>
+        <div class="value" style="color:#b91c1c;">${s.excCount}</div>
+        <div class="sub">Click any row to inspect double-entry</div>
+      </div>
+    `;
+
+    document.getElementById("classCountBadge").textContent = s.classFlagCount;
+    document.getElementById("excCountBadge").textContent = s.excCount;
+
+    updateProgressTracker();
+    renderTBTable();
+    renderClassTable();
+    renderScrutinyTable();
+  }
+
+  function statusSelectHTML(currentStatus, onChangeCode) {
+    return `
+      <select class="status-select st-${currentStatus}" onclick="event.stopPropagation()" onchange="${onChangeCode}">
+        <option value="Pending" ${currentStatus === "Pending" ? "selected" : ""}>Pending</option>
+        <option value="ToBeDiscussed" ${currentStatus === "ToBeDiscussed" ? "selected" : ""}>To Be Discussed</option>
+        <option value="Checked" ${currentStatus === "Checked" ? "selected" : ""}>Checked</option>
+      </select>
+    `;
+  }
+
+  function setLedgerStatus(idx, val, el) {
+    state.ledgers[idx].status = val;
+    if (el) el.className = `status-select st-${val}`;
+    updateProgressTracker();
+  }
+
+  function setExcStatus(idx, val, el) {
+    state.exceptions[idx].status = val;
+    if (el) el.className = `status-select st-${val}`;
+    updateProgressTracker();
+  }
+
+  function renderTBTable() {
+    const q = document.getElementById("tbSearch").value.toLowerCase();
+    const nat = document.getElementById("tbNatureFilter").value;
+    const flg = document.getElementById("tbFlagFilter").value;
+    const st = document.getElementById("tbStatusFilter").value;
+
+    const rows = state.ledgers.map((l, idx) => ({ l, idx })).filter(({ l }) => {
+      if (nat !== "ALL" && l.nature !== nat) return false;
+      if (flg === "FLAGGED" && l.findings.length === 0) return false;
+      if (st !== "ALL" && l.status !== st) return false;
+      if (q && !(l.name.toLowerCase().includes(q) || l.parent.toLowerCase().includes(q))) return false;
+      return true;
+    });
+
+    document.getElementById("tbBody").innerHTML = rows.map(({ l, idx }) => {
+      let verdictHtml = `<span class="badge badge-ok">Verified OK</span>`;
+      if (l.findings.length > 0) {
+        const top = l.findings[0];
+        const cls = top.severity === "HIGH" ? "badge-high" : "badge-med";
+        verdictHtml = `<span class="badge ${cls}">${esc(top.type)}${l.findings.length > 1 ? ` (+${l.findings.length - 1})` : ""}</span>`;
+      }
+      return `
+        <tr class="clickable-row" onclick="openLedgerDrawer(${idx})">
+          <td><strong>${esc(l.name)}</strong> <span style="color:var(--accent); font-size:0.75rem;">↗</span></td>
+          <td>${esc(l.parent)}</td>
+          <td>${esc(l.nature)}</td>
+          <td class="num">${fmtSignedBal(l.openBal)}</td>
+          <td class="num">${fmtINR(l.drTotal)}</td>
+          <td class="num">${fmtINR(l.crTotal)}</td>
+          <td class="num"><strong>${fmtSignedBal(l.closeBal)}</strong></td>
+          <td>${verdictHtml}</td>
+          <td>${statusSelectHTML(l.status, `setLedgerStatus(${idx}, this.value, this)`)}</td>
+          <td onclick="event.stopPropagation()">
+            <input class="inline-remark" type="text" placeholder="Add remark..." value="${esc(l.remark)}"
+              oninput="state.ledgers[${idx}].remark = this.value" />
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function renderClassTable() {
+    const rows = state.ledgers.map((l, idx) => ({ l, idx })).filter(({ l }) => l.findings.length > 0);
+    document.getElementById("classBody").innerHTML = rows.map(({ l, idx }) => {
+      const top = l.findings[0];
+      const cls = top.severity === "HIGH" ? "badge-high" : "badge-med";
+      const msgs = l.findings.map(f => `• <strong>${esc(f.type)}:</strong> ${esc(f.message)}`).join("<br/>");
+      return `
+        <tr class="clickable-row" onclick="openLedgerDrawer(${idx})">
+          <td><span class="badge ${cls}">${top.severity}</span></td>
+          <td><strong>${esc(l.name)}</strong> <span style="color:var(--accent); font-size:0.75rem;">↗</span></td>
+          <td>${esc(l.parent)}</td>
+          <td class="num"><strong>${fmtSignedBal(l.closeBal)}</strong></td>
+          <td style="font-size:0.8rem; line-height:1.45;">${msgs}</td>
+          <td>${statusSelectHTML(l.status, `setLedgerStatus(${idx}, this.value, this)`)}</td>
+          <td onclick="event.stopPropagation()">
+            <input class="inline-remark" type="text" placeholder="Add remark..." value="${esc(l.remark)}"
+              oninput="state.ledgers[${idx}].remark = this.value" />
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function renderScrutinyTable() {
+    const q = document.getElementById("lsSearch").value.toLowerCase();
+    const risk = document.getElementById("lsRiskFilter").value;
+    const cat = document.getElementById("lsCatFilter").value;
+    const st = document.getElementById("lsStatusFilter").value;
+
+    const rows = state.exceptions.map((ex, idx) => ({ ex, idx })).filter(({ ex }) => {
+      if (risk !== "ALL" && ex.risk !== risk) return false;
+      if (cat !== "ALL" && ex.category !== cat) return false;
+      if (st !== "ALL" && ex.status !== st) return false;
+      if (q && !(ex.party.toLowerCase().includes(q) || ex.vch.toLowerCase().includes(q) || ex.rule.toLowerCase().includes(q))) return false;
+      return true;
+    });
+
+    document.getElementById("lsBody").innerHTML = rows.map(({ ex, idx }) => {
+      const cls = ex.risk === "HIGH" ? "badge-high" : (ex.risk === "MEDIUM" ? "badge-med" : "badge-low");
+      return `
+        <tr class="clickable-row" onclick="openExceptionModal(${idx})">
+          <td><span class="badge ${cls}">${ex.risk}</span></td>
+          <td><span class="tag">${esc(ex.category)}</span></td>
+          <td><strong>${esc(ex.rule)}</strong> <span style="color:var(--accent); font-size:0.75rem;">↗</span></td>
+          <td style="white-space:nowrap">${esc(ex.date)}</td>
+          <td style="white-space:nowrap">${esc(ex.vch)}</td>
+          <td>${esc(ex.party)}</td>
+          <td class="num"><strong>${fmtINR(ex.amount)}</strong></td>
+          <td>${statusSelectHTML(ex.status, `setExcStatus(${idx}, this.value, this)`)}</td>
+          <td onclick="event.stopPropagation()">
+            <input class="inline-remark" type="text" placeholder="Add remark..." value="${esc(ex.remark)}"
+              oninput="state.exceptions[${idx}].remark = this.value" />
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  // ---------------------------------------------------------
+  // LEDGER DRILL-DOWN DRAWER
+  // ---------------------------------------------------------
+  function openLedgerDrawer(idx) {
+    if (idx < 0 || idx >= state.ledgers.length) return;
+    activeLedgerIndex = idx;
+    const l = state.ledgers[idx];
+
+    document.getElementById("ldTitle").textContent = l.name;
+    document.getElementById("ldSub").textContent = `Group Path: ${l.chain.join(" → ")} | Nature: ${l.nature}${l.pan ? " | PAN: " + l.pan : ""}${l.gstin ? " | GSTIN: " + l.gstin : ""}`;
+
+    const vBox = document.getElementById("ldVerdictBox");
+    if (l.findings.length > 0) {
+      vBox.className = "verdict-box flagged";
+      vBox.innerHTML = `
+        <h4 style="color:#b45309;">Behavioral Classification &amp; Audit Observations (${l.findings.length}):</h4>
+        <ul>${l.findings.map(f => `<li><strong>[${f.severity}] ${esc(f.type)}:</strong> ${esc(f.message)}</li>`).join("")}</ul>
+      `;
+    } else {
+      vBox.className = "verdict-box";
+      vBox.innerHTML = `<h4 style="color:#15803d;">Classification Check Passed:</h4><p style="font-size:0.81rem;">Transaction patterns align with Tally group <strong>${esc(l.parent)}</strong> (${esc(l.nature)}).</p>`;
+    }
+
+    const stSel = document.getElementById("ldStatusSelect");
+    stSel.value = l.status;
+    stSel.className = `status-select st-${l.status}`;
+    document.getElementById("ldRemarkInput").value = l.remark;
+
+    // Build chronological rows
+    let html = `
+      <tr style="background:#f8fafc; font-weight:700;">
+        <td>01-04-${state.config.startYear}</td>
+        <td>Opening Balance</td>
+        <td>-</td>
+        <td>-</td>
+        <td>Brought forward</td>
+        <td class="num">${l.openBal < 0 ? fmtINR(l.openBal) : ""}</td>
+        <td class="num">${l.openBal > 0 ? fmtINR(l.openBal) : ""}</td>
+        <td class="num">${fmtSignedBal(l.openBal)}</td>
+        <td></td>
+      </tr>
+    `;
+
+    l.txns.forEach(t => {
+      const vFlags = state.vouchers[t.vchIdx]?.flags || [];
+      const flagHtml = vFlags.length > 0 ? `<span class="badge badge-high">${esc(vFlags[0])}</span>` : "";
+      html += `
+        <tr class="clickable-row" onclick="openRawVoucherModal(${t.vchIdx})">
+          <td style="white-space:nowrap">${esc(t.fmtDate)}</td>
+          <td><strong>${esc(t.contraLabel)}</strong></td>
+          <td>${esc(t.vchType)}</td>
+          <td>${esc(t.vchNo)}</td>
+          <td>${esc(t.narration || "-")}</td>
+          <td class="num">${t.amount < 0 ? fmtINR(t.amount) : ""}</td>
+          <td class="num">${t.amount > 0 ? fmtINR(t.amount) : ""}</td>
+          <td class="num">${fmtSignedBal(t.runningBal)}</td>
+          <td>${flagHtml}</td>
+        </tr>
+      `;
+    });
+
+    html += `
+      <tr style="background:#f1f5f9; font-weight:700;">
+        <td>31-03-${state.config.endYear}</td>
+        <td>Closing Balance</td>
+        <td>-</td>
+        <td>-</td>
+        <td>Total Dr: ₹${fmtINR(l.drTotal)} | Total Cr: ₹${fmtINR(l.crTotal)}</td>
+        <td class="num">${fmtINR(l.drTotal)}</td>
+        <td class="num">${fmtINR(l.crTotal)}</td>
+        <td class="num">${fmtSignedBal(l.closeBal)}</td>
+        <td></td>
+      </tr>
+    `;
+
+    document.getElementById("ldTxnBody").innerHTML = html;
+    document.getElementById("ledgerDrawerOverlay").classList.remove("hidden");
+  }
+
+  function syncLedgerDrawerInputs() {
+    if (activeLedgerIndex < 0) return;
+    const l = state.ledgers[activeLedgerIndex];
+    l.status = document.getElementById("ldStatusSelect").value;
+    l.remark = document.getElementById("ldRemarkInput").value;
+    updateProgressTracker();
+    renderTBTable();
+    renderClassTable();
+  }
+
+  document.getElementById("ldStatusSelect").addEventListener("change", function() {
+    this.className = `status-select st-${this.value}`;
+    syncLedgerDrawerInputs();
+  });
+  document.getElementById("ldRemarkInput").addEventListener("input", syncLedgerDrawerInputs);
+  document.getElementById("prevLedgerBtn").addEventListener("click", () => {
+    syncLedgerDrawerInputs();
+    if (activeLedgerIndex > 0) openLedgerDrawer(activeLedgerIndex - 1);
+  });
+  document.getElementById("nextLedgerBtn").addEventListener("click", () => {
+    syncLedgerDrawerInputs();
+    if (activeLedgerIndex < state.ledgers.length - 1) openLedgerDrawer(activeLedgerIndex + 1);
+  });
+  function closeLedgerDrawer() {
+    syncLedgerDrawerInputs();
+    document.getElementById("ledgerDrawerOverlay").classList.add("hidden");
+    activeLedgerIndex = -1;
+  }
+  document.getElementById("closeLedgerDrawerBtn").addEventListener("click", closeLedgerDrawer);
+  document.getElementById("saveCloseLedgerBtn").addEventListener("click", closeLedgerDrawer);
+
+  // ---------------------------------------------------------
+  // DOUBLE-ENTRY VOUCHER DRILL-DOWN MODAL
+  // ---------------------------------------------------------
+  function populateVoucherDetails(vchIdx) {
+    const v = state.vouchers[vchIdx];
+    if (!v) {
+      document.getElementById("vmEntriesBody").innerHTML = `<tr><td colspan="5">Configuration-level control observation (no single voucher).</td></tr>`;
+      document.getElementById("vmNarrationBox").textContent = "Enable 'Maintain balances bill-by-bill' in Tally F11 Features.";
+      document.getElementById("vmBillBox").classList.add("hidden");
+      return;
+    }
+
+    document.getElementById("vmEntriesBody").innerHTML = v.entries.map(e => {
+      const lObj = state.ledgers.find(x => x.name.toLowerCase() === e.ledgerKey) || {};
+      const taxId = [lObj.pan ? "PAN: " + lObj.pan : "", lObj.gstin ? "GSTIN: " + lObj.gstin : ""].filter(Boolean).join(" | ") || "-";
+      return `
+        <tr>
+          <td><strong>${esc(e.ledgerName)}</strong></td>
+          <td>${esc(lObj.parent || "-")}</td>
+          <td style="font-size:0.76rem;">${esc(taxId)}</td>
+          <td class="num">${e.amount < 0 ? fmtINR(e.amount) : ""}</td>
+          <td class="num">${e.amount > 0 ? fmtINR(e.amount) : ""}</td>
+        </tr>
+      `;
+    }).join("");
+
+    document.getElementById("vmNarrationBox").innerHTML = `<strong>Tally Narration:</strong> ${esc(v.narration || "(Blank — no narration recorded)")}`;
+
+    const billBox = document.getElementById("vmBillBox");
+    if (v.bills && v.bills.length > 0) {
+      billBox.classList.remove("hidden");
+      billBox.innerHTML = `<strong>Bill-Wise Allocations:</strong> ` + v.bills.map(b => `${esc(b.billType)}: <strong>${esc(b.billName)}</strong> (₹${fmtINR(b.amount)})`).join(" | ");
+    } else {
+      billBox.classList.add("hidden");
+    }
+  }
+
+  function openExceptionModal(excIdx) {
+    if (excIdx < 0 || excIdx >= state.exceptions.length) return;
+    activeExceptionIndex = excIdx;
+    const ex = state.exceptions[excIdx];
+
+    document.getElementById("vmTitle").textContent = `${ex.vch} (${ex.date})`;
+    document.getElementById("vmSub").textContent = `Account: ${ex.party} | Flagged Amount: ₹ ${fmtINR(ex.amount)}`;
+
+    const alertsBox = document.getElementById("vmAlertsBox");
+    alertsBox.className = "verdict-box flagged";
+    alertsBox.innerHTML = `<h4 style="color:#b91c1c;">Triggered Audit Rule [${ex.risk}]:</h4><p style="font-size:0.83rem;">${esc(ex.rule)}</p>`;
+
+    populateVoucherDetails(ex.vchIdx);
+
+    document.getElementById("vmSignoffArea").classList.remove("hidden");
+    document.getElementById("vmNavBtns").classList.remove("hidden");
+    const stSel = document.getElementById("vmStatusSelect");
+    stSel.value = ex.status;
+    stSel.className = `status-select st-${ex.status}`;
+    document.getElementById("vmRemarkInput").value = ex.remark;
+
+    document.getElementById("voucherModalOverlay").classList.remove("hidden");
+  }
+
+  function openRawVoucherModal(vchIdx) {
+    activeExceptionIndex = -1;
+    const v = state.vouchers[vchIdx];
+    document.getElementById("vmTitle").textContent = `${v.vchType} #${v.vchNo} (${v.fmtDate})`;
+    document.getElementById("vmSub").textContent = "Full Double-Entry Voucher Inspection";
+
+    const alertsBox = document.getElementById("vmAlertsBox");
+    if (v.flags.length > 0) {
+      alertsBox.className = "verdict-box flagged";
+      alertsBox.innerHTML = `<h4 style="color:#b91c1c;">Audit Flags on This Voucher:</h4><p style="font-size:0.82rem;">${esc(v.flags.join(" • "))}</p>`;
+    } else {
+      alertsBox.className = "verdict-box";
+      alertsBox.innerHTML = `<h4 style="color:#15803d;">No Automated Exceptions on This Voucher</h4>`;
+    }
+
+    populateVoucherDetails(vchIdx);
+    document.getElementById("vmSignoffArea").classList.add("hidden");
+    document.getElementById("vmNavBtns").classList.add("hidden");
+    document.getElementById("voucherModalOverlay").classList.remove("hidden");
+  }
+
+  function syncVoucherModalInputs() {
+    if (activeExceptionIndex < 0) return;
+    const ex = state.exceptions[activeExceptionIndex];
+    ex.status = document.getElementById("vmStatusSelect").value;
+    ex.remark = document.getElementById("vmRemarkInput").value;
+    updateProgressTracker();
+    renderScrutinyTable();
+  }
+
+  document.getElementById("vmStatusSelect").addEventListener("change", function() {
+    this.className = `status-select st-${this.value}`;
+    syncVoucherModalInputs();
+  });
+  document.getElementById("vmRemarkInput").addEventListener("input", syncVoucherModalInputs);
+  document.getElementById("prevExcBtn").addEventListener("click", () => {
+    syncVoucherModalInputs();
+    if (activeExceptionIndex > 0) openExceptionModal(activeExceptionIndex - 1);
+  });
+  document.getElementById("nextExcBtn").addEventListener("click", () => {
+    syncVoucherModalInputs();
+    if (activeExceptionIndex < state.exceptions.length - 1) openExceptionModal(activeExceptionIndex + 1);
+  });
+  function closeVoucherModal() {
+    syncVoucherModalInputs();
+    document.getElementById("voucherModalOverlay").classList.add("hidden");
+    activeExceptionIndex = -1;
+  }
+  document.getElementById("closeVoucherModalBtn").addEventListener("click", closeVoucherModal);
+  document.getElementById("saveCloseVoucherBtn").addEventListener("click", closeVoucherModal);
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      if (!document.getElementById("voucherModalOverlay").classList.contains("hidden")) closeVoucherModal();
+      else if (!document.getElementById("ledgerDrawerOverlay").classList.contains("hidden")) closeLedgerDrawer();
+    }
+  });
+
+  // ---------------------------------------------------------
+  // SAVE / RESUME AUDIT SESSION & CSV EXPORTS
+  // ---------------------------------------------------------
+  document.getElementById("saveSessionBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(state)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${state.companyName.replace(/[^a-z0-9]/gi, "_")}_AuditSession_FY${state.config.fy}.json`;
+    a.click();
+  });
+
+  document.getElementById("resumeSessionBtn").addEventListener("click", () => {
+    document.getElementById("sessionFileInput").click();
+  });
+
+  document.getElementById("sessionFileInput").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      if (!parsed.ledgers || !parsed.config) throw new Error("Invalid AuditFlow session file.");
+      state = parsed;
+      document.getElementById("setupPanel").classList.add("hidden");
+      document.getElementById("toggleSetupBtn").classList.remove("hidden");
+      showStatus(`Resumed saved audit session for ${state.companyName} (FY ${state.config.fy}).`);
+      renderWorkspace();
+    } catch (err) {
+      showStatus(err.message, true);
+    }
+  });
+
+  function downloadCSV(filename, rows) {
+    const csv = rows.map(r => r.map(c => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+  }
+
+  document.getElementById("exportTbBtn").addEventListener("click", () => {
+    const hdr = ["Ledger Name", "Tally Group", "Nature", "Opening Bal", "Total Dr", "Total Cr", "Closing Bal", "Classification / TB Findings", "Audit Status", "CA Remark"];
+    const data = state.ledgers.map(l => [
+      l.name, l.parent, l.nature, fmtSignedBal(l.openBal), l.drTotal.toFixed(2), l.crTotal.toFixed(2), fmtSignedBal(l.closeBal),
+      l.findings.map(f => `${f.type}: ${f.message}`).join(" | ") || "OK", l.status, l.remark
+    ]);
+    downloadCSV(`Trial_Balance_Audit_${state.config.fy}.csv`, [hdr, ...data]);
+  });
+
+  document.getElementById("exportClassBtn").addEventListener("click", () => {
+    const hdr = ["Severity", "Ledger Name", "Tally Group", "Closing Bal", "Classification Findings", "Audit Status", "CA Remark"];
+    const data = state.ledgers.filter(l => l.findings.length > 0).map(l => [
+      l.findings[0].severity, l.name, l.parent, fmtSignedBal(l.closeBal),
+      l.findings.map(f => `${f.type}: ${f.message}`).join(" | "), l.status, l.remark
+    ]);
+    downloadCSV(`Classification_Audit_${state.config.fy}.csv`, [hdr, ...data]);
+  });
+
+  document.getElementById("exportLsBtn").addEventListener("click", () => {
+    const hdr = ["Risk", "Category", "Audit Rule", "Date", "Voucher", "Party / Ledger", "Amount (INR)", "Audit Status", "CA Remark"];
+    const data = state.exceptions.map(e => [
+      e.risk, e.category, e.rule, e.date, e.vch, e.party, e.amount.toFixed(2), e.status, e.remark
+    ]);
+    downloadCSV(`Scrutiny_Working_Paper_${state.config.fy}.csv`, [hdr, ...data]);
+  });
+
+  document.getElementById("exportQueriesBtn").addEventListener("click", () => {
+    const hdr = ["Query Source", "Date / Group", "Voucher / Ledger", "Party / Account", "Amount / Balance", "Audit Query / Issue", "CA Note"];
+    const ledgerQueries = state.ledgers.filter(l => l.status === "ToBeDiscussed").map(l => [
+      "Ledger Classification", l.parent, l.name, l.name, fmtSignedBal(l.closeBal),
+      l.findings.map(f => f.message).join(" | ") || "Ledger review discussion required", l.remark
+    ]);
+    const txnQueries = state.exceptions.filter(e => e.status === "ToBeDiscussed").map(e => [
+      "Transaction Scrutiny", e.date, e.vch, e.party, e.amount.toFixed(2), e.rule, e.remark
+    ]);
+    const allQ = [...ledgerQueries, ...txnQueries];
+    if (allQ.length === 0) {
+      showStatus("No items are marked 'To Be Discussed' yet. Mark items during review to generate a Client Query Sheet.", true);
+      return;
+    }
+    downloadCSV(`Client_Audit_Queries_${state.config.fy}.csv`, [hdr, ...allQ]);
+  });
+
+  // Tabs & Filters
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      ["tbTab", "classTab", "scrutinyTab"].forEach(id =>
+        document.getElementById(id).classList.toggle("hidden", btn.dataset.tab !== id)
+      );
+    });
+  });
+
+  ["tbSearch", "tbNatureFilter", "tbFlagFilter", "tbStatusFilter"].forEach(id =>
+    document.getElementById(id).addEventListener("input", renderTBTable)
+  );
+  ["lsSearch", "lsRiskFilter", "lsCatFilter", "lsStatusFilter"].forEach(id =>
+    document.getElementById(id).addEventListener("input", renderScrutinyTable)
+  );
+  document.getElementById("toggleSetupBtn").addEventListener("click", () => {
+    document.getElementById("setupPanel").classList.toggle("hidden");
+  });
+
+  function showStatus(msg, isErr = false) {
+    const bar = document.getElementById("statusBar");
+    bar.style.display = "block";
+    bar.className = isErr ? "status-err" : "status-ok";
+    bar.textContent = msg;
+  }
+
+  // Run Audit on Uploaded XML Files
+  document.getElementById("runAuditBtn").addEventListener("click", async () => {
+    const mFile = document.getElementById("masterFile").files[0];
+    const dFile = document.getElementById("daybookFile").files[0];
+    if (!mFile || !dFile) {
+      showStatus("Please upload both Master.xml and DayBook.xml exported from Tally.", true);
+      return;
+    }
+    try {
+      showStatus("Running behavioral ledger classification & statutory scrutiny locally...");
+      const config = getConfig();
+      const [mDoc, dDoc] = await Promise.all([readAndCleanTallyXML(mFile), readAndCleanTallyXML(dFile)]);
+      const masterData = parseMasters(mDoc);
+      const result = runFullAudit(dDoc, masterData, config);
+
+      state = { version: "2.0", companyName: masterData.companyName, config, ...result };
+      document.getElementById("setupPanel").classList.add("hidden");
+      document.getElementById("toggleSetupBtn").classList.remove("hidden");
+      showStatus(`Audit complete! Scanned ${result.stats.voucherCount} vouchers across ${result.stats.ledgerCount} ledgers.`);
+      renderWorkspace();
+    } catch (err) {
+      showStatus(err.message, true);
+    }
+  });
+
+  // Built-in Rich FY 24-25 Demo Company
+  document.getElementById("loadSampleBtn").addEventListener("click", () => {
+    const config = getConfig();
+    const sampleMaster = `<ENVELOPE>
+      <GROUP NAME="Unsecured Loans"><PARENT>Loans (Liability)</PARENT></GROUP>
+      <LEDGER NAME="Cash"><PARENT>Cash-in-Hand</PARENT><OPENINGBALANCE>-180000.00</OPENINGBALANCE></LEDGER>
+      <LEDGER NAME="ICICI Bank Current A/c"><PARENT>Bank Accounts</PARENT><OPENINGBALANCE>-640000.00</OPENINGBALANCE></LEDGER>
+      <LEDGER NAME="Share Capital"><PARENT>Capital Account</PARENT><OPENINGBALANCE>820000.00</OPENINGBALANCE></LEDGER>
+      <LEDGER NAME="Sales Account"><PARENT>Sales Accounts</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
+      <LEDGER NAME="Repairs &amp; Maintenance"><PARENT>Indirect Expenses</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
+      <LEDGER NAME="Insurance Expenses"><PARENT>Indirect Expenses</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
+      <LEDGER NAME="Rates &amp; Taxes"><PARENT>Indirect Expenses</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
+      <LEDGER NAME="Staff Welfare Expenses"><PARENT>Indirect Expenses</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
+      <LEDGER NAME="Apex Traders (Debtor)"><PARENT>Sundry Debtors</PARENT><OPENINGBALANCE>0</OPENINGBALANCE><INCOMETAXNUMBER>AABCA1234F</INCOMETAXNUMBER></LEDGER>
+      <LEDGER NAME="Metro Transport Co."><PARENT>Sundry Creditors</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
+      <LEDGER NAME="Director Loan A/c"><PARENT>Unsecured Loans</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
+    </ENVELOPE>`;
+
+    const sampleDaybook = `<ENVELOPE>
+      <VOUCHER><DATE>20240612</DATE><VOUCHERTYPENAME>Purchase</VOUCHERTYPENAME><VOUCHERNUMBER>PUR-19</VOUCHERNUMBER><NARRATION>Purchased 2 HP Laptops for accounts team</NARRATION>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Repairs &amp; Maintenance</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-68000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>ICICI Bank Current A/c</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>68000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+      </VOUCHER>
+      <VOUCHER><DATE>20250210</DATE><VOUCHERTYPENAME>Payment</VOUCHERTYPENAME><VOUCHERNUMBER>PAY-142</VOUCHERNUMBER><NARRATION>Annual fire &amp; burglary insurance policy for 12 months wef Feb 2025</NARRATION>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Insurance Expenses</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-36000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>ICICI Bank Current A/c</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>36000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+      </VOUCHER>
+      <VOUCHER><DATE>20240818</DATE><VOUCHERTYPENAME>Payment</VOUCHERTYPENAME><VOUCHERNUMBER>PAY-61</VOUCHERNUMBER><NARRATION>Cash freight paid part 1</NARRATION>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Metro Transport Co.</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-8000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Cash</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>8000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+      </VOUCHER>
+      <VOUCHER><DATE>20240818</DATE><VOUCHERTYPENAME>Payment</VOUCHERTYPENAME><VOUCHERNUMBER>PAY-62</VOUCHERNUMBER><NARRATION>Cash freight paid part 2</NARRATION>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Metro Transport Co.</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-5500.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Cash</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>5500.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+      </VOUCHER>
+      <VOUCHER><DATE>20241005</DATE><VOUCHERTYPENAME>Receipt</VOUCHERTYPENAME><VOUCHERNUMBER>REC-30</VOUCHERNUMBER><NARRATION>Advance received from customer against future supply</NARRATION>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>ICICI Bank Current A/c</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-125000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Apex Traders (Debtor)</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>125000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+      </VOUCHER>
+      <VOUCHER><DATE>20241122</DATE><VOUCHERTYPENAME>Payment</VOUCHERTYPENAME><VOUCHERNUMBER>PAY-98</VOUCHERNUMBER><NARRATION>Paid GST late fee and interest on delayed return</NARRATION>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Rates &amp; Taxes</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-6400.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>ICICI Bank Current A/c</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>6400.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+      </VOUCHER>
+      <VOUCHER><DATE>20250115</DATE><VOUCHERTYPENAME>Journal</VOUCHERTYPENAME><VOUCHERNUMBER>JV-41</VOUCHERNUMBER><NARRATION></NARRATION>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Staff Welfare Expenses</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-45000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>ICICI Bank Current A/c</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>45000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+      </VOUCHER>
+    </ENVELOPE>`;
+
+    const parser = new DOMParser();
+    const masterData = parseMasters(parser.parseFromString(sampleMaster, "text/xml"));
+    const result = runFullAudit(parser.parseFromString(sampleDaybook, "text/xml"), masterData, config);
+
+    state = { version: "2.0", companyName: "Demo Manufacturing Pvt Ltd", config, ...result };
+    document.getElementById("setupPanel").classList.add("hidden");
+    document.getElementById("toggleSetupBtn").classList.remove("hidden");
+    showStatus("Loaded FY 2024–25 Demo Company! Click any Trial Balance row or Scrutiny Flag to test the interactive drill-down.");
+    renderWorkspace();
+  });
+</script>
+</body>
+</html>
