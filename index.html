@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AuditFlow Pro v2.0 — Interactive Statutory Audit &amp; Classification Suite</title>
+  <title>AuditFlow Pro v2.4 — Statutory Audit & Classification Suite</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -27,6 +27,9 @@
       --blue-bg: #eff6ff;
       --blue-text: #1d4ed8;
       --blue-border: #bfdbfe;
+      --purple-bg: #f5f3ff;
+      --purple-text: #6d28d9;
+      --purple-border: #ddd6fe;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,14 +38,14 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      font-size: 14px;
+      font-size: 13.5px;
+      padding-bottom: 46px;
     }
 
-    /* Top Header */
     header {
       background: var(--primary);
       color: #ffffff;
-      padding: 14px 24px;
+      padding: 13px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -50,28 +53,27 @@
       gap: 12px;
       border-bottom: 3px solid #1d4ed8;
     }
-    .brand h1 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; }
-    .brand p { font-size: 0.78rem; color: #cbd5e1; }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; }
+    .brand p { font-size: 0.77rem; color: #cbd5e1; }
     .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .privacy-pill {
       background: rgba(255,255,255,0.12);
       border: 1px solid rgba(255,255,255,0.25);
       padding: 5px 10px;
       border-radius: 6px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: #e2e8f0;
     }
 
-    .container { max-width: 1420px; margin: 18px auto; padding: 0 18px; }
+    .container { max-width: 1460px; margin: 16px auto; padding: 0 18px; }
 
-    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border-light);
       border-radius: 10px;
-      padding: 18px 20px;
+      padding: 16px 18px;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .card-header {
       display: flex;
@@ -83,58 +85,56 @@
       border-bottom: 1px solid var(--border-light);
       padding-bottom: 10px;
     }
-    .card-header h2 { font-size: 1rem; font-weight: 700; color: var(--primary); }
+    .card-header h2 { font-size: 0.98rem; font-weight: 700; color: var(--primary); }
 
-    /* Form Controls */
     .setup-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .field label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       color: #334155;
       margin-bottom: 4px;
     }
-    .field small { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+    .field small { display: block; font-size: 0.71rem; color: var(--muted); margin-top: 3px; }
     select, input[type="text"], input[type="number"] {
       width: 100%;
       padding: 7px 10px;
       border: 1px solid var(--border);
       border-radius: 6px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       background: #fff;
       color: var(--text);
     }
-    select:focus, input:focus, textarea:focus {
+    select:focus, input:focus {
       outline: 2px solid #93c5fd;
       border-color: var(--accent);
     }
 
     .upload-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 14px;
       align-items: end;
       background: #f8fafc;
-      padding: 14px;
+      padding: 13px;
       border-radius: 8px;
       border: 1px solid var(--border-light);
     }
-    .file-box label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
-    .file-box small { display: block; font-size: 0.73rem; color: var(--muted); margin-top: 4px; }
-    input[type="file"] { font-size: 0.82rem; width: 100%; }
+    .file-box label { display: block; font-size: 0.81rem; font-weight: 700; margin-bottom: 5px; }
+    .file-box small { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
+    input[type="file"] { font-size: 0.81rem; width: 100%; }
 
-    /* Buttons */
     button {
       cursor: pointer;
       border: none;
       border-radius: 6px;
-      padding: 8px 14px;
-      font-size: 0.83rem;
+      padding: 8px 13px;
+      font-size: 0.82rem;
       font-weight: 600;
       transition: all 0.15s;
     }
@@ -142,55 +142,80 @@
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-accent:hover { background: #1d4ed8; }
+    .btn-ok { background: #15803d; color: #fff; }
+    .btn-ok:hover { background: #166534; }
     .btn-secondary { background: #e2e8f0; color: #1e293b; }
     .btn-secondary:hover { background: #cbd5e1; }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
     .btn-outline:hover { background: #f8fafc; }
-    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+    .btn-outline.active-toggle {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+    .btn-sm { padding: 5px 10px; font-size: 0.77rem; }
+    .btn-xs { padding: 3px 7px; font-size: 0.72rem; border-radius: 4px; }
 
     #statusBar {
       margin-top: 12px;
-      padding: 9px 13px;
-      border-radius: 6px;
-      font-size: 0.83rem;
+      padding: 11px 14px;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      font-weight: 600;
       display: none;
     }
     .status-ok { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
-    .status-err { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
+    .status-err { background: var(--red-bg); color: var(--red-text); border: 1.5px solid #f87171; }
 
-    /* Engagement & Sign-Off Bar */
+    /* Engagement & Live Thresholds Bar */
     .audit-bar {
       background: var(--surface);
       border: 1px solid var(--border-light);
       border-radius: 10px;
-      padding: 14px 18px;
-      margin-bottom: 16px;
+      padding: 13px 18px;
+      margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 14px;
     }
-    .eng-meta h3 { font-size: 1rem; font-weight: 700; }
+    .eng-meta h3 { font-size: 0.98rem; font-weight: 700; }
     .eng-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
     .tag {
       background: #f1f5f9;
       border: 1px solid #cbd5e1;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 4px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: #334155;
+      white-space: nowrap;
     }
 
-    .progress-box { min-width: 290px; }
+    .live-limits {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      padding: 6px 10px;
+      border-radius: 7px;
+      flex-wrap: wrap;
+    }
+    .live-limits label { font-size: 0.74rem; font-weight: 700; color: #334155; }
+    .live-limits input { width: 105px; padding: 4px 7px; font-size: 0.8rem; }
+
+    .progress-box { min-width: 280px; }
     .progress-stats {
       display: flex;
-      gap: 12px;
-      font-size: 0.78rem;
+      gap: 10px;
+      font-size: 0.77rem;
       font-weight: 700;
       margin-bottom: 5px;
     }
+    .prog-pill { cursor: pointer; padding: 2px 6px; border-radius: 4px; }
+    .prog-pill:hover { background: #f1f5f9; text-decoration: underline; }
     .progress-track {
       height: 8px;
       background: #e2e8f0;
@@ -201,24 +226,39 @@
     .prog-checked { background: #16a34a; transition: width 0.25s; }
     .prog-discuss { background: #dc2626; transition: width 0.25s; }
 
-    /* KPI Grid */
+    /* Clickable KPI Cards */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
     .kpi {
       background: var(--surface);
-      border: 1px solid var(--border-light);
+      border: 1.5px solid var(--border-light);
       border-radius: 9px;
-      padding: 14px 16px;
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .kpi .label { font-size: 0.73rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
-    .kpi .value { font-size: 1.28rem; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
-    .kpi .sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .kpi:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.10);
+    }
+    .kpi.kpi-active { border-color: var(--primary); background: #f8fafc; }
+    .kpi .label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+    }
+    .kpi .value { font-size: 1.32rem; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .kpi .sub { font-size: 0.74rem; color: var(--accent); font-weight: 600; margin-top: 3px; }
 
-    /* Navigation Tabs */
+    /* Tabs */
     .tabs {
       display: flex;
       gap: 6px;
@@ -230,16 +270,12 @@
       background: transparent;
       color: var(--muted);
       border-radius: 6px 6px 0 0;
-      padding: 9px 16px;
-      font-size: 0.86rem;
+      padding: 9px 15px;
+      font-size: 0.85rem;
       border-bottom: 3px solid transparent;
       margin-bottom: -2px;
     }
-    .tab-btn.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-      background: #ffffff;
-    }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); background: #ffffff; }
 
     /* Tables */
     .toolbar {
@@ -251,17 +287,17 @@
       flex-wrap: wrap;
     }
     .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .filters input[type="text"] { width: 230px; }
-    .filters select { width: auto; min-width: 165px; }
+    .filters input[type="text"] { width: 225px; }
+    .filters select { width: auto; min-width: 155px; }
 
     .table-wrap {
       overflow-x: auto;
-      max-height: 580px;
+      max-height: 560px;
       border: 1px solid var(--border);
       border-radius: 7px;
       background: #fff;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
     th {
       position: sticky;
       top: 0;
@@ -269,26 +305,33 @@
       color: #334155;
       font-weight: 700;
       text-align: left;
-      padding: 9px 10px;
+      padding: 8px 9px;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
       z-index: 2;
     }
     td {
-      padding: 8px 10px;
+      padding: 7px 9px;
       border-bottom: 1px solid #f1f5f9;
       vertical-align: middle;
     }
     tr.clickable-row { cursor: pointer; }
     tr.clickable-row:hover td { background: #eff6ff; }
+    tr.row-flagged td { background: #fffbeb; }
+    tr.kb-selected td {
+      background: #dbeafe !important;
+      border-top: 1px solid #93c5fd;
+      border-bottom: 1px solid #93c5fd;
+    }
+    tr.kb-selected td:first-child { box-shadow: inset 4px 0 0 var(--primary); }
     .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .nowrap { white-space: nowrap; }
 
-    /* Badges & Status Selectors */
     .badge {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.70rem;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -297,77 +340,83 @@
     .badge-low { background: var(--blue-bg); color: var(--blue-text); border: 1px solid var(--blue-border); }
     .badge-ok { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
 
-    .status-select {
-      padding: 4px 7px;
-      font-size: 0.76rem;
+    .tax-pills { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 3px; }
+    .tax-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.68rem;
       font-weight: 700;
-      border-radius: 5px;
-      width: 132px;
+      white-space: nowrap;
     }
+    .tp-gst { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
+    .tp-tds { background: var(--purple-bg); color: var(--purple-text); border: 1px solid var(--purple-border); }
+    .tp-tcs { background: var(--blue-bg); color: var(--blue-text); border: 1px solid var(--blue-border); }
+    .tp-none { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
+
+    .status-select { padding: 4px 6px; font-size: 0.75rem; font-weight: 700; border-radius: 5px; width: 124px; }
     .st-Pending { background: #fffbeb; color: #b45309; border-color: #fcd34d; }
     .st-Checked { background: #f0fdf4; color: #15803d; border-color: #86efac; }
     .st-ToBeDiscussed { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
 
-    .inline-remark {
-      width: 170px;
+    .inline-remark { width: 155px; padding: 4px 7px; font-size: 0.77rem; border: 1px solid #cbd5e1; border-radius: 4px; }
+    .inline-flag-edit {
+      width: 100%;
+      min-width: 220px;
       padding: 4px 7px;
       font-size: 0.78rem;
-      border: 1px solid #cbd5e1;
+      font-weight: 600;
+      border: 1px solid transparent;
+      background: transparent;
       border-radius: 4px;
+      color: var(--text);
     }
+    .inline-flag-edit:hover, .inline-flag-edit:focus { background: #fff; border-color: var(--accent); }
 
-    /* Slide-Over Drawer & Modal */
+    /* Drawer & Modal */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.58);
       z-index: 50;
       display: flex;
       justify-content: flex-end;
     }
-    .overlay.center-modal {
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-    }
+    .overlay.center-modal { justify-content: center; align-items: center; padding: 16px; z-index: 60; }
     .drawer {
       width: 100%;
-      max-width: 960px;
+      max-width: 1260px;
       background: #fff;
       height: 100%;
       display: flex;
       flex-direction: column;
-      box-shadow: -8px 0 24px rgba(0,0,0,0.18);
+      box-shadow: -8px 0 28px rgba(0,0,0,0.22);
     }
     .modal-box {
       width: 100%;
-      max-width: 780px;
+      max-width: 840px;
       max-height: 92vh;
       background: #fff;
       border-radius: 10px;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
       overflow: hidden;
     }
     .drawer-head {
       background: #1e293b;
       color: #fff;
-      padding: 14px 20px;
+      padding: 12px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
-    .drawer-head h3 { font-size: 1.02rem; }
-    .drawer-head p { font-size: 0.77rem; color: #cbd5e1; margin-top: 2px; }
-    .drawer-body {
-      padding: 18px 20px;
-      overflow-y: auto;
-      flex: 1;
-    }
+    .drawer-head h3 { font-size: 1rem; }
+    .drawer-head p { font-size: 0.76rem; color: #cbd5e1; margin-top: 2px; }
+    .drawer-body { padding: 14px 18px; overflow-y: auto; flex: 1; }
     .drawer-foot {
-      padding: 12px 20px;
+      padding: 10px 18px;
       background: #f8fafc;
       border-top: 1px solid var(--border);
       display: flex;
@@ -378,28 +427,54 @@
     }
 
     .verdict-box {
-      padding: 12px 14px;
+      padding: 10px 14px;
       border-radius: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       border: 1px solid var(--border);
       background: #f8fafc;
     }
-    .verdict-box.flagged {
-      background: #fffbeb;
-      border-color: #fcd34d;
-    }
-    .verdict-box h4 { font-size: 0.85rem; margin-bottom: 4px; }
-    .verdict-box ul { margin-left: 18px; font-size: 0.82rem; color: #334155; }
+    .verdict-box.flagged { background: #fffbeb; border-color: #fcd34d; }
+    .verdict-box h4 { font-size: 0.83rem; margin-bottom: 4px; }
+    .verdict-box ul { margin-left: 18px; font-size: 0.8rem; color: #334155; }
 
     .signoff-strip {
       display: grid;
-      grid-template-columns: 180px 1fr;
+      grid-template-columns: 175px 1fr;
       gap: 12px;
       background: #f1f5f9;
-      padding: 12px;
+      padding: 10px 12px;
       border-radius: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       align-items: center;
+    }
+
+    .hotkey-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 7px 18px;
+      font-size: 0.74rem;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      z-index: 80;
+      border-top: 2px solid #2563eb;
+    }
+    .hk { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .hk kbd {
+      background: #334155;
+      color: #fff;
+      border: 1px solid #64748b;
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-family: monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
     }
     .hidden { display: none !important; }
   </style>
@@ -408,26 +483,24 @@
 
 <header>
   <div class="brand">
-    <h1>AuditFlow Pro v2.0 — Statutory Audit &amp; Classification Suite</h1>
-    <p>Behavioral Ledger Audit • Interactive Voucher Drill-Down • CA Sign-Off &amp; Query Workflow</p>
+    <h1>AuditFlow Pro v2.4 — Statutory Audit & Classification Suite</h1>
+    <p>Live Materiality & Capex Controls • Editable Flags & Mark OK • Keyboard-First Review</p>
   </div>
   <div class="header-actions">
-    <button class="btn-outline btn-sm" id="resumeSessionBtn" title="Load a previously saved .json audit session">
-      Resume Saved Session (.json)
-    </button>
+    <button class="btn-outline btn-sm" id="resumeSessionBtn">Resume Saved Session (.json)</button>
     <input type="file" id="sessionFileInput" accept=".json" class="hidden" />
     <div class="privacy-pill">100% Local Browser Engine • Zero Data Uploaded</div>
   </div>
 </header>
 
 <div class="container">
-  <!-- ENGAGEMENT CONFIGURATION & TALLY UPLOAD -->
+  <!-- ENGAGEMENT SETUP & TALLY UPLOAD -->
   <div class="card">
     <div class="card-header">
-      <h2>1. Engagement Profile &amp; Tally Data Ingestion</h2>
+      <h2>1. Engagement Profile & Tally Data Ingestion</h2>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn-outline btn-sm" id="loadSampleBtn">Load FY 24-25 Demo Company</button>
-        <button class="btn-outline btn-sm hidden" id="toggleSetupBtn">Show / Hide Setup</button>
+        <button class="btn-accent btn-sm hidden" id="toggleSetupBtn">Show / Hide Engagement Setup</button>
       </div>
     </div>
 
@@ -440,7 +513,7 @@
             <option value="2025-26">FY 2025–26 (01-04-2025 to 31-03-2026)</option>
             <option value="2026-27">FY 2026–27 (01-04-2026 to 31-03-2027)</option>
           </select>
-          <small>Controls cut-off dates &amp; statutory citations</small>
+          <small>Controls cut-off dates & statutory citations</small>
         </div>
 
         <div class="field">
@@ -461,10 +534,10 @@
           <select id="cfgFramework">
             <option value="Schedule III (AS)" selected>Companies Act — Schedule III (AS)</option>
             <option value="Schedule III (Ind AS)">Companies Act — Schedule III (Ind AS)</option>
-            <option value="ICAI Non-Corporate / LLP">ICAI Non-Corporate &amp; LLP Format</option>
-            <option value="Traditional">Traditional Balance Sheet &amp; P&amp;L</option>
+            <option value="ICAI Non-Corporate / LLP">ICAI Non-Corporate & LLP Format</option>
+            <option value="Traditional">Traditional Balance Sheet & P&L</option>
           </select>
-          <small>Guides classification &amp; grouping checks</small>
+          <small>Guides classification & grouping checks</small>
         </div>
 
         <div class="field">
@@ -477,26 +550,26 @@
         </div>
 
         <div class="field">
-          <label for="cfgGST">GST &amp; Tax Audit Status</label>
+          <label for="cfgGST">GST & Tax Audit Status</label>
           <select id="cfgGST">
             <option value="Regular_44AB" selected>GST Regular + Tax Audit (44AB)</option>
             <option value="Regular_Non44AB">GST Regular (Non-Tax Audit)</option>
             <option value="Composition">GST Composition Dealer</option>
             <option value="Unregistered">GST Unregistered</option>
           </select>
-          <small>Activates Sec 17(5) ITC &amp; Form 3CD rules</small>
+          <small>Activates GST ITC / TDS / TCS & Form 3CD checks</small>
+        </div>
+
+        <div class="field">
+          <label for="cfgMat">Overall Audit Materiality (₹)</label>
+          <input type="number" id="cfgMat" value="15000" min="0" step="1000" />
+          <small>Filters out smaller non-statutory items</small>
         </div>
 
         <div class="field">
           <label for="cfgCapex">Capex Scrutiny Threshold (₹)</label>
-          <input type="number" id="cfgCapex" value="15000" min="1000" step="1000" />
+          <input type="number" id="cfgCapex" value="25000" min="1000" step="1000" />
           <small>Flags single expense bills ≥ this amount</small>
-        </div>
-
-        <div class="field">
-          <label for="cfgMat">High-Value / Narration Threshold (₹)</label>
-          <input type="number" id="cfgMat" value="25000" min="1000" step="1000" />
-          <small>Flags missing narrations &amp; year-end spikes</small>
         </div>
       </div>
 
@@ -508,14 +581,14 @@
         </div>
 
         <div class="file-box">
-          <label for="daybookFile">DayBook.xml (All Vouchers &amp; Bill Allocations)</label>
+          <label for="daybookFile">DayBook.xml (All Vouchers & Bill Allocations)</label>
           <input type="file" id="daybookFile" accept=".xml" />
           <small>Tally: Alt+E → Transactions → All Vouchers → XML</small>
         </div>
 
         <div>
           <button class="btn-primary" style="width:100%; padding:11px;" id="runAuditBtn">
-            Run Complete Behavioral Audit
+            Run / Recalculate Behavioral Audit
           </button>
         </div>
       </div>
@@ -526,11 +599,19 @@
 
   <!-- INTERACTIVE AUDIT WORKSPACE -->
   <div id="workspace" class="hidden">
-    <!-- Top Engagement & Audit Sign-Off Bar -->
     <div class="audit-bar">
       <div class="eng-meta">
         <h3 id="wsCompanyTitle">Company Name</h3>
         <div class="eng-tags" id="wsEngTags"></div>
+      </div>
+
+      <!-- Live Threshold Controls Right on Dashboard -->
+      <div class="live-limits">
+        <label for="quickMatInput">Materiality (₹):</label>
+        <input type="number" id="quickMatInput" min="0" step="1000" />
+        <label for="quickCapexInput">Capex Limit (₹):</label>
+        <input type="number" id="quickCapexInput" min="1000" step="1000" />
+        <button class="btn-accent btn-sm" id="quickRecalcBtn">Apply & Recalculate</button>
       </div>
 
       <div class="progress-box">
@@ -542,26 +623,24 @@
       </div>
 
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn-accent btn-sm" id="saveSessionBtn">Save Audit Session (.json)</button>
-        <button class="btn-outline btn-sm" id="exportQueriesBtn">Export Client Queries ("To Be Discussed")</button>
+        <button class="btn-outline btn-sm" id="saveSessionBtn" title="Shortcut: Alt + S">Save Session (.json)</button>
+        <button class="btn-outline btn-sm" id="exportQueriesBtn">Export Client Queries</button>
       </div>
     </div>
 
-    <!-- KPI Summary -->
     <div class="kpi-grid" id="kpiGrid"></div>
 
-    <!-- Main Audit Tabs -->
     <div class="tabs">
-      <button class="tab-btn active" data-tab="tbTab">1. Trial Balance &amp; Ledger Inspection</button>
-      <button class="tab-btn" data-tab="classTab">2. Classification Audit (<span id="classCountBadge">0</span>)</button>
-      <button class="tab-btn" data-tab="scrutinyTab">3. Transaction Scrutiny Flags (<span id="excCountBadge">0</span>)</button>
+      <button class="tab-btn active" data-tab="tbTab">[1] Trial Balance & Ledger Inspection</button>
+      <button class="tab-btn" data-tab="classTab">[2] Classification Audit (<span id="classCountBadge">0</span>)</button>
+      <button class="tab-btn" data-tab="scrutinyTab">[3] Transaction Scrutiny Flags (<span id="excCountBadge">0</span>)</button>
     </div>
 
     <!-- TAB 1: TRIAL BALANCE -->
     <div id="tbTab" class="card">
       <div class="toolbar">
         <div class="filters">
-          <input type="text" id="tbSearch" placeholder="Search ledger or Tally group..." />
+          <input type="text" id="tbSearch" placeholder="Search ledger or group (Press /)..." />
           <select id="tbNatureFilter">
             <option value="ALL">All Natures</option>
             <option value="Assets">Assets</option>
@@ -571,7 +650,7 @@
           </select>
           <select id="tbFlagFilter">
             <option value="ALL">All Ledgers</option>
-            <option value="FLAGGED">Flagged / Misclassified Only</option>
+            <option value="FLAGGED">Flagged / Misclassified Only (F)</option>
           </select>
           <select id="tbStatusFilter">
             <option value="ALL">All Review Statuses</option>
@@ -583,18 +662,18 @@
         <button class="btn-secondary btn-sm" id="exportTbBtn">Export Trial Balance + Remarks (CSV)</button>
       </div>
 
-      <div class="table-wrap">
+      <div class="table-wrap" id="tbTableWrap">
         <table>
           <thead>
             <tr>
-              <th>Ledger Name (Click to Open Ledger)</th>
+              <th>Ledger Name (Enter to Inspect)</th>
               <th>Tally Group</th>
               <th>Nature</th>
               <th class="num">Opening Bal</th>
               <th class="num">Debit</th>
               <th class="num">Credit</th>
               <th class="num">Closing Bal</th>
-              <th>Classification &amp; TB Verdict</th>
+              <th>Classification & TB Verdict</th>
               <th>Audit Status</th>
               <th>CA Remark</th>
             </tr>
@@ -607,21 +686,27 @@
     <!-- TAB 2: LEDGER CLASSIFICATION AUDIT -->
     <div id="classTab" class="card hidden">
       <div class="toolbar">
-        <div style="font-size:0.84rem; color:#334155;">
-          <strong>Behavioral Classification Check:</strong> Ledgers where transaction patterns suggest wrong head of account, capex-in-revenue, prepaid cut-off, or Schedule III reclassification. Click any row to inspect entries.
+        <div class="filters">
+          <input type="text" id="clsSearch" placeholder="Filter flagged ledgers (Press /)..." />
+          <select id="clsStatusFilter">
+            <option value="ALL">All Review Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="ToBeDiscussed">To Be Discussed</option>
+            <option value="Checked">Checked</option>
+          </select>
         </div>
         <button class="btn-secondary btn-sm" id="exportClassBtn">Export Classification Sheet (CSV)</button>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap" id="clsTableWrap">
         <table>
           <thead>
             <tr>
               <th>Severity</th>
-              <th>Ledger Name (Click to Inspect)</th>
+              <th>Ledger Name (Enter to Inspect)</th>
               <th>Current Tally Group</th>
               <th class="num">Closing Bal</th>
-              <th>Behavioral Audit Finding &amp; Suggested Action</th>
-              <th>Audit Status</th>
+              <th>Behavioral Audit Finding & Suggested Action</th>
+              <th>Status & Quick Action</th>
               <th>CA Remark</th>
             </tr>
           </thead>
@@ -634,7 +719,7 @@
     <div id="scrutinyTab" class="card hidden">
       <div class="toolbar">
         <div class="filters">
-          <input type="text" id="lsSearch" placeholder="Search party, voucher no, rule..." />
+          <input type="text" id="lsSearch" placeholder="Search party, voucher no, rule (Press /)..." />
           <select id="lsRiskFilter">
             <option value="ALL">All Severities</option>
             <option value="HIGH">High Risk</option>
@@ -658,18 +743,18 @@
         <button class="btn-secondary btn-sm" id="exportLsBtn">Export Scrutiny Working Paper (CSV)</button>
       </div>
 
-      <div class="table-wrap">
+      <div class="table-wrap" id="lsTableWrap">
         <table>
           <thead>
             <tr>
               <th>Risk</th>
               <th>Category</th>
-              <th>Audit Rule Triggered (Click for Voucher)</th>
+              <th>Audit Flag / Rule (Editable — Click Vch↗ for Double-Entry)</th>
               <th>Date</th>
               <th>Vch No</th>
               <th>Account / Party</th>
               <th class="num">Amount (₹)</th>
-              <th>Audit Status</th>
+              <th>Status & Quick Action</th>
               <th>CA Remark</th>
             </tr>
           </thead>
@@ -686,7 +771,7 @@
     <div class="drawer-head">
       <div>
         <h3 id="ldTitle">Ledger Account</h3>
-        <p id="ldSub">Group hierarchy &amp; Tax IDs</p>
+        <p id="ldSub">Group hierarchy & Tax IDs</p>
       </div>
       <button class="btn-secondary btn-sm" id="closeLedgerDrawerBtn">Close (Esc)</button>
     </div>
@@ -696,36 +781,39 @@
 
       <div class="signoff-strip">
         <div>
-          <label style="font-size:0.75rem; font-weight:700; display:block; margin-bottom:3px;">Ledger Audit Status</label>
+          <label style="font-size:0.74rem; font-weight:700; display:block; margin-bottom:3px;">Ledger Audit Status (C / D / P)</label>
           <select id="ldStatusSelect" class="status-select" style="width:100%;">
             <option value="Pending">Pending</option>
             <option value="ToBeDiscussed">To Be Discussed</option>
-            <option value="Checked">Checked</option>
+            <option value="Checked">Checked (OK)</option>
           </select>
         </div>
         <div>
-          <label style="font-size:0.75rem; font-weight:700; display:block; margin-bottom:3px;">Ledger-Level CA Observation / Working Note</label>
+          <label style="font-size:0.74rem; font-weight:700; display:block; margin-bottom:3px;">Ledger-Level CA Observation (Press R to edit)</label>
           <input type="text" id="ldRemarkInput" placeholder="Write classification note, client explanation, or sample conclusion..." />
         </div>
       </div>
 
-      <div style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">
-        <strong>Chronological Ledger Entries</strong> (Click any voucher row below to inspect full Double-Entry journal &amp; bill details):
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+        <div style="font-size:0.79rem; color:var(--muted);">
+          <strong>Chronological Entries</strong> (Use <strong>↑/↓</strong> to move, <strong>Enter</strong> for full Double-Entry Voucher):
+        </div>
+        <button class="btn-outline btn-sm" id="ldFlagFilterBtn">Flagged Entries Only (F)</button>
       </div>
 
-      <div class="table-wrap" style="max-height:420px;">
+      <div class="table-wrap" style="max-height:430px;" id="ldTableWrap">
         <table>
           <thead>
             <tr>
-              <th>Date</th>
-              <th>Particulars (Contra Account)</th>
+              <th style="width:94px;">Date</th>
+              <th>Particulars (Counterparty) & Tax Compliance</th>
               <th>Vch Type</th>
               <th>Vch No</th>
               <th>Narration</th>
               <th class="num">Debit (₹)</th>
               <th class="num">Credit (₹)</th>
               <th class="num">Running Bal</th>
-              <th>Flags</th>
+              <th>Row Audit Flag</th>
             </tr>
           </thead>
           <tbody id="ldTxnBody"></tbody>
@@ -738,7 +826,7 @@
         <button class="btn-outline btn-sm" id="prevLedgerBtn">← Previous Ledger</button>
         <button class="btn-outline btn-sm" id="nextLedgerBtn">Next Ledger →</button>
       </div>
-      <button class="btn-primary btn-sm" id="saveCloseLedgerBtn">Done</button>
+      <button class="btn-primary btn-sm" id="saveCloseLedgerBtn">Done (Esc)</button>
     </div>
   </div>
 </div>
@@ -749,7 +837,7 @@
     <div class="drawer-head">
       <div>
         <h3 id="vmTitle">Voucher Inspection</h3>
-        <p id="vmSub">Double-Entry Breakdown &amp; Audit Sign-Off</p>
+        <p id="vmSub">Double-Entry Breakdown & Editable Audit Flag</p>
       </div>
       <button class="btn-secondary btn-sm" id="closeVoucherModalBtn">Close (Esc)</button>
     </div>
@@ -757,9 +845,26 @@
     <div class="drawer-body">
       <div id="vmAlertsBox" class="verdict-box flagged"></div>
 
-      <div style="margin-bottom:14px;">
-        <strong style="font-size:0.83rem;">Complete Double-Entry Accounting Lines:</strong>
-        <div class="table-wrap" style="margin-top:6px; max-height:230px;">
+      <div id="vmEditFlagBox" class="verdict-box hidden" style="background:#fff; border-color:#93c5fd;">
+        <div style="display:grid; grid-template-columns: 140px 1fr; gap:10px; align-items:center;">
+          <div>
+            <label style="font-size:0.73rem; font-weight:700; display:block; margin-bottom:3px;">Flag Severity</label>
+            <select id="vmRiskEditSelect" style="padding:5px 8px; font-size:0.8rem;">
+              <option value="HIGH">HIGH Risk</option>
+              <option value="MEDIUM">MEDIUM Risk</option>
+              <option value="LOW">LOW Risk</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.73rem; font-weight:700; display:block; margin-bottom:3px;">Edit Flag Description / Observation Title</label>
+            <input type="text" id="vmRuleEditInput" placeholder="Edit or customize the audit flag text..." />
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <strong style="font-size:0.82rem;">Complete Double-Entry Accounting Lines:</strong>
+        <div class="table-wrap" style="margin-top:6px; max-height:220px;">
           <table>
             <thead>
               <tr>
@@ -775,21 +880,21 @@
         </div>
       </div>
 
-      <div id="vmBillBox" class="verdict-box hidden" style="font-size:0.81rem;"></div>
-      <div id="vmNarrationBox" style="background:#f8fafc; border:1px solid var(--border-light); padding:10px; border-radius:6px; margin-bottom:14px; font-size:0.82rem;"></div>
+      <div id="vmBillBox" class="verdict-box hidden" style="font-size:0.8rem;"></div>
+      <div id="vmNarrationBox" style="background:#f8fafc; border:1px solid var(--border-light); padding:9px 11px; border-radius:6px; margin-bottom:12px; font-size:0.81rem;"></div>
 
       <div id="vmSignoffArea" class="signoff-strip">
         <div>
-          <label style="font-size:0.75rem; font-weight:700; display:block; margin-bottom:3px;">Exception Status</label>
+          <label style="font-size:0.74rem; font-weight:700; display:block; margin-bottom:3px;">Audit Status (C / D / P)</label>
           <select id="vmStatusSelect" class="status-select" style="width:100%;">
             <option value="Pending">Pending</option>
             <option value="ToBeDiscussed">To Be Discussed</option>
-            <option value="Checked">Checked</option>
+            <option value="Checked">Checked (OK)</option>
           </select>
         </div>
         <div>
-          <label style="font-size:0.75rem; font-weight:700; display:block; margin-bottom:3px;">CA Audit Remark / Query for Client</label>
-          <input type="text" id="vmRemarkInput" placeholder="e.g., Verify invoice copy; capitalize under Office Equipment if > ₹15k..." />
+          <label style="font-size:0.74rem; font-weight:700; display:block; margin-bottom:3px;">CA Audit Remark / Query (Press R to edit)</label>
+          <input type="text" id="vmRemarkInput" placeholder="e.g., Verified invoice copy; allowable business expense..." />
         </div>
       </div>
     </div>
@@ -799,15 +904,37 @@
         <button class="btn-outline btn-sm" id="prevExcBtn">← Prev Exception</button>
         <button class="btn-outline btn-sm" id="nextExcBtn">Next Exception →</button>
       </div>
-      <button class="btn-primary btn-sm" id="saveCloseVoucherBtn">Save &amp; Close</button>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-ok btn-sm" id="modalMarkOkBtn">Mark as OK (Checked)</button>
+        <button class="btn-primary btn-sm" id="saveCloseVoucherBtn">Save & Close (Esc)</button>
+      </div>
     </div>
   </div>
 </div>
 
+<!-- PERSISTENT KEYBOARD HOTKEY BAR -->
+<div class="hotkey-bar">
+  <span class="hk"><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+  <span class="hk"><kbd>Enter</kbd> Open</span>
+  <span class="hk"><kbd>Esc</kbd> Back / Close</span>
+  <span class="hk"><kbd>C</kbd> Mark OK</span>
+  <span class="hk"><kbd>D</kbd> To Be Discussed</span>
+  <span class="hk"><kbd>P</kbd> Pending</span>
+  <span class="hk"><kbd>R</kbd> Remark</span>
+  <span class="hk"><kbd>F</kbd> Flagged Only</span>
+  <span class="hk"><kbd>/</kbd> Search</span>
+  <span class="hk"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> Tabs</span>
+  <span class="hk"><kbd>←</kbd><kbd>→</kbd> Prev/Next</span>
+  <span class="hk"><kbd>Alt+S</kbd> Save</span>
+</div>
+
 <script>
-  // Global Application State
+  let cachedMasterDoc = null;
+  let cachedDaybookDoc = null;
+  let filesDirty = false;
+
   let state = {
-    version: "2.0",
+    version: "2.4",
     companyName: "",
     config: {},
     ledgers: [],
@@ -816,8 +943,12 @@
     stats: {}
   };
 
+  let activeTab = "tbTab";
+  let cursor = { tbTab: 0, classTab: 0, scrutinyTab: 0, drawer: 0 };
+  let visibleLists = { tbTab: [], classTab: [], scrutinyTab: [], drawer: [] };
   let activeLedgerIndex = -1;
   let activeExceptionIndex = -1;
+  let drawerFlagOnly = false;
 
   const PRIMARY_NATURE_MAP = {
     "current assets": "Assets",
@@ -839,10 +970,10 @@
 
   function esc(str) {
     return String(str ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/&/g, "&")
+      .replace(/</g, "<")
+      .replace(/>/g, ">")
+      .replace(/"/g, """);
   }
 
   function fmtINR(num) {
@@ -854,9 +985,16 @@
     return val < 0 ? `${fmtINR(val)} Dr` : `${fmtINR(val)} Cr`;
   }
 
+  function fmtTallyDate(raw) {
+    if (!raw || raw.length !== 8) return raw || "-";
+    return `${raw.slice(6, 8)}-${raw.slice(4, 6)}-${raw.slice(0, 4)}`;
+  }
+
   function getConfig() {
     const fy = document.getElementById("cfgFY").value;
     const startYear = parseInt(fy.split("-")[0], 10);
+    const matVal = parseFloat(document.getElementById("cfgMat").value);
+    const capexVal = parseFloat(document.getElementById("cfgCapex").value);
     return {
       fy,
       startYear,
@@ -869,13 +1007,19 @@
       framework: document.getElementById("cfgFramework").value,
       billWise: document.getElementById("cfgBillWise").value,
       gstStatus: document.getElementById("cfgGST").value,
-      capexLimit: parseFloat(document.getElementById("cfgCapex").value) || 15000,
-      matLimit: parseFloat(document.getElementById("cfgMat").value) || 25000
+      matLimit: isNaN(matVal) ? 15000 : Math.max(0, matVal),
+      capexLimit: isNaN(capexVal) ? 25000 : Math.max(0, capexVal)
     };
   }
 
-  // XML Decoder & Control-Char Sanitizer
   async function readAndCleanTallyXML(file) {
+    if (!file.name.toLowerCase().endsWith(".xml")) {
+      throw new Error(`Wrong File Type: "${file.name}" is not an .xml file. In Tally, press Alt+E → Configure → set File Format to "XML (Data Interchange)".`);
+    }
+    if (file.size === 0) {
+      throw new Error(`Empty File: "${file.name}" is 0 bytes. Please re-export from Tally.`);
+    }
+
     const buffer = await file.arrayBuffer();
     const bytes = new Uint8Array(buffer);
     let text = "";
@@ -894,9 +1038,8 @@
 
     const parser = new DOMParser();
     const doc = parser.parseFromString(text, "text/xml");
-    const parseErr = doc.querySelector("parsererror");
-    if (parseErr) {
-      throw new Error("XML parse error in " + file.name + ": " + parseErr.textContent.slice(0, 110));
+    if (doc.querySelector("parsererror")) {
+      throw new Error(`Corrupted XML in "${file.name}". Please ensure it is a valid Tally XML export.`);
     }
     return doc;
   }
@@ -913,7 +1056,55 @@
     return nameTag ? nameTag.textContent.trim() : "";
   }
 
-  // Step 1: Parse Masters
+  function inspectTallyXML(doc, fileName) {
+    const hasEnvelope = doc.querySelector("ENVELOPE, TALLYMESSAGE, BODY") !== null;
+    const ledgerCount = doc.querySelectorAll("LEDGER").length;
+    const groupCount = doc.querySelectorAll("GROUP").length;
+    const vouchers = doc.querySelectorAll("VOUCHER");
+
+    let minDate = "";
+    let maxDate = "";
+    vouchers.forEach(v => {
+      const d = getTagText(v, "DATE");
+      if (d && d.length === 8) {
+        if (!minDate || d < minDate) minDate = d;
+        if (!maxDate || d > maxDate) maxDate = d;
+      }
+    });
+
+    return { fileName, hasEnvelope, groupCount, ledgerCount, voucherCount: vouchers.length, minDate, maxDate };
+  }
+
+  function validateUploadedPair(mDoc, mFileName, dDoc, dFileName, config) {
+    const mInfo = inspectTallyXML(mDoc, mFileName);
+    const dInfo = inspectTallyXML(dDoc, dFileName);
+
+    if (!mInfo.hasEnvelope) {
+      throw new Error(`Invalid Tally File: "${mFileName}" is not a Tally XML export (missing Tally ENVELOPE). Upload Master.xml exported from Tally.`);
+    }
+    if (!dInfo.hasEnvelope) {
+      throw new Error(`Invalid Tally File: "${dFileName}" is not a Tally XML export (missing Tally ENVELOPE). Upload DayBook.xml exported from Tally.`);
+    }
+    if (mInfo.voucherCount > 0 && mInfo.ledgerCount === 0 && dInfo.ledgerCount > 0 && dInfo.voucherCount === 0) {
+      throw new Error(`Files Swapped: You uploaded "${mFileName}" (DayBook) in the Master.xml box and "${dFileName}" (Masters) in the DayBook.xml box. Swap them and run again.`);
+    }
+    if (mInfo.voucherCount > 0 && mInfo.ledgerCount === 0) {
+      throw new Error(`Wrong File in Master.xml Box: "${mFileName}" contains ${mInfo.voucherCount} vouchers instead of Masters. Export Masters via Alt+E → Masters → All Masters → XML.`);
+    }
+    if (dInfo.voucherCount === 0 && dInfo.ledgerCount > 0) {
+      throw new Error(`Wrong File in DayBook.xml Box: "${dFileName}" contains Master Ledgers and 0 vouchers. Select DayBook.xml in the second box.`);
+    }
+    if (mInfo.ledgerCount === 0) {
+      throw new Error(`No Ledgers Found in "${mFileName}". In Tally, press Alt+E → Masters → Configure → set Type of Master to "All Masters".`);
+    }
+    if (dInfo.voucherCount === 0) {
+      throw new Error(`No Vouchers Found in "${dFileName}". Set the full FY period (Alt+F2) before exporting Transactions.`);
+    }
+    if (dInfo.minDate && dInfo.maxDate && (dInfo.maxDate < config.fyStartRaw || dInfo.minDate > config.fyEndRaw)) {
+      throw new Error(`Financial Year Mismatch: Selected FY ${config.fy}, but vouchers in "${dFileName}" are dated ${fmtTallyDate(dInfo.minDate)} to ${fmtTallyDate(dInfo.maxDate)}. Change the Financial Year dropdown.`);
+    }
+  }
+
   function parseMasters(masterDoc) {
     const groups = {};
     const ledgers = {};
@@ -979,7 +1170,7 @@
         crTotal: 0,
         closeBal: openRaw,
         txns: [],
-        findings: [], // { severity, type, message }
+        findings: [],
         status: "Pending",
         remark: ""
       };
@@ -988,13 +1179,93 @@
     return { companyName, ledgers };
   }
 
-  // Step 2: Process DayBook + Run Behavioral Ledger Classification & Statutory Audit
-  function runFullAudit(daybookDoc, masterData, config) {
+  function decomposeVoucherLeg(entries, myEntry, ledgers, config) {
+    const others = entries.filter(o => o !== myEntry);
+    if (others.length === 0) {
+      return { contraLabel: myEntry.ledgerName, taxPills: [] };
+    }
+
+    const opposite = others.filter(o => (myEntry.amount < 0 ? o.amount > 0 : o.amount < 0));
+    const candidates = opposite.length > 0 ? opposite : others;
+
+    const getPriorityScore = (lObj, name) => {
+      const n = name.toLowerCase();
+      const c = (lObj?.chain || []).join("|").toLowerCase();
+      if (c.includes("sundry creditors") || c.includes("sundry debtors") || c.includes("bank") || c.includes("cash-in-hand") || c.includes("loans") || c.includes("capital")) {
+        return 100;
+      }
+      if (c.includes("duties & taxes") || n.includes("cgst") || n.includes("sgst") || n.includes("igst") || n.includes("tds") || n.includes("tcs") || n.includes("round off")) {
+        return 10;
+      }
+      return 60;
+    };
+
+    const sortedCandidates = [...candidates].sort((a, b) => {
+      const sa = getPriorityScore(ledgers[a.ledgerKey], a.ledgerName);
+      const sb = getPriorityScore(ledgers[b.ledgerKey], b.ledgerName);
+      if (sb !== sa) return sb - sa;
+      return Math.abs(b.amount) - Math.abs(a.amount);
+    });
+
+    const primary = sortedCandidates[0];
+    const nonTaxExtras = sortedCandidates.slice(1).filter(x => getPriorityScore(ledgers[x.ledgerKey], x.ledgerName) > 10);
+    const contraLabel = nonTaxExtras.length > 0
+      ? `${primary.ledgerName} (+${nonTaxExtras.length} more)`
+      : primary.ledgerName;
+
+    let gstInput = 0, gstOutput = 0, tdsDeducted = 0, tdsRec = 0, tcsCollected = 0;
+    others.forEach(o => {
+      const n = o.ledgerName.toLowerCase();
+      const lObj = ledgers[o.ledgerKey];
+      const c = (lObj?.chain || []).join("|").toLowerCase();
+      const absA = Math.abs(o.amount);
+
+      const isTaxGroup = c.includes("duties & taxes");
+      const isGSTName = n.includes("cgst") || n.includes("sgst") || n.includes("igst") || n.includes("utgst") || (n.includes("gst") && !n.includes("late") && !n.includes("interest"));
+
+      if (n.includes("tds")) {
+        if (o.amount > 0) tdsDeducted += absA;
+        else tdsRec += absA;
+      } else if (n.includes("tcs")) {
+        if (o.amount > 0) tcsCollected += absA;
+      } else if (isGSTName || (isTaxGroup && !n.includes("tds") && !n.includes("tcs"))) {
+        if (o.amount < 0) gstInput += absA;
+        else gstOutput += absA;
+      }
+    });
+
+    const taxPills = [];
+    if (gstInput > 0) taxPills.push({ cls: "tp-gst", text: `GST ITC: ₹${fmtINR(gstInput)}` });
+    if (gstOutput > 0) taxPills.push({ cls: "tp-gst", text: `Out GST: ₹${fmtINR(gstOutput)}` });
+    if (tdsDeducted > 0) taxPills.push({ cls: "tp-tds", text: `TDS: ₹${fmtINR(tdsDeducted)}` });
+    if (tdsRec > 0) taxPills.push({ cls: "tp-tds", text: `TDS Rec: ₹${fmtINR(tdsRec)}` });
+    if (tcsCollected > 0) taxPills.push({ cls: "tp-tcs", text: `TCS: ₹${fmtINR(tcsCollected)}` });
+
+    const myLedger = ledgers[myEntry.ledgerKey];
+    const myChain = (myLedger?.chain || []).join("|").toLowerCase();
+    const priChain = (ledgers[primary.ledgerKey]?.chain || []).join("|").toLowerCase();
+    if (
+      config.gstStatus.startsWith("Regular") &&
+      myEntry.amount < 0 &&
+      gstInput === 0 &&
+      (myLedger?.nature === "Expenses" || myChain.includes("fixed assets") || myChain.includes("purchase accounts")) &&
+      !priChain.includes("bank") &&
+      !priChain.includes("cash") &&
+      !myLedger?.name.toLowerCase().includes("salary") &&
+      !myLedger?.name.toLowerCase().includes("depreciation")
+    ) {
+      taxPills.push({ cls: "tp-none", text: "No GST" });
+    }
+
+    return { contraLabel, taxPills };
+  }
+
+  function runFullAudit(daybookDoc, masterData, config, prevReviewMap = null) {
     const { ledgers } = masterData;
     const vouchers = [];
     const exceptions = [];
+    const mat = config.matLimit;
 
-    // Helper checks
     const chainHas = (l, ...terms) => {
       if (!l) return false;
       const c = l.chain.map(x => x.toLowerCase()).join(" | ");
@@ -1004,20 +1275,22 @@
     const isCash = l => chainHas(l, "cash-in-hand") || l?.name.toLowerCase() === "cash";
     const isBank = l => chainHas(l, "bank accounts", "bank od");
     const isLoan = l => chainHas(l, "loans (liability)", "unsecured loans", "secured loans", "deposits");
-    const isDebtor = l => chainHas(l, "sundry debtors");
-    const isCreditor = l => chainHas(l, "sundry creditors");
     const isFixedAsset = l => chainHas(l, "fixed assets");
 
     const addException = (ex) => {
+      const sigKey = `${ex.vch}|${ex.party}|${ex.category}|${ex.date}`;
+      const saved = prevReviewMap?.excMap?.[sigKey];
       exceptions.push({
         id: exceptions.length + 1,
-        status: "Pending",
-        remark: "",
-        ...ex
+        sigKey,
+        status: saved ? saved.status : "Pending",
+        remark: saved ? saved.remark : "",
+        ...ex,
+        rule: saved && saved.customRule ? saved.customRule : ex.rule,
+        risk: saved && saved.customRisk ? saved.customRisk : ex.risk
       });
     };
 
-    // Parse Vouchers
     daybookDoc.querySelectorAll("VOUCHER").forEach(v => {
       const isCancelled = (v.getAttribute("ISCANCELLED") || getTagText(v, "ISCANCELLED")).toLowerCase() === "yes";
       const isOptional = (v.getAttribute("ISOPTIONAL") || getTagText(v, "ISOPTIONAL")).toLowerCase() === "yes";
@@ -1025,9 +1298,11 @@
       if (isCancelled || isOptional || isDeleted) return;
 
       const rawDate = getTagText(v, "DATE");
-      const fmtDate = rawDate.length === 8
-        ? `${rawDate.slice(6,8)}-${rawDate.slice(4,6)}-${rawDate.slice(0,4)}`
-        : rawDate;
+      if (rawDate && rawDate.length === 8 && (rawDate < config.fyStartRaw || rawDate > config.fyEndRaw)) {
+        return;
+      }
+
+      const fmtDate = fmtTallyDate(rawDate);
       const vchType = getTagText(v, "VOUCHERTYPENAME");
       const vchNo = getTagText(v, "VOUCHERNUMBER") || "-";
       const narration = getTagText(v, "NARRATION");
@@ -1086,13 +1361,8 @@
       const vchObj = { vchIdx, rawDate, fmtDate, vchType, vchNo, narration, entries, bills, flags: [] };
       vouchers.push(vchObj);
 
-      // Map transactions into each participating Ledger for Ledger Drill-Down
       entries.forEach(ent => {
-        const others = entries.filter(o => o !== ent).map(o => o.ledgerName);
-        const contraLabel = others.length === 0
-          ? ent.ledgerName
-          : (others.length === 1 ? others[0] : `${others[0]} (+${others.length - 1} more)`);
-
+        const { contraLabel, taxPills } = decomposeVoucherLeg(entries, ent, ledgers, config);
         ledgers[ent.ledgerKey].txns.push({
           vchIdx,
           rawDate,
@@ -1101,13 +1371,23 @@
           vchNo,
           narration,
           contraLabel,
-          amount: ent.amount // <0 Dr, >0 Cr
+          taxPills,
+          amount: ent.amount,
+          rowFlags: []
         });
       });
     });
 
-    // Sort transactions chronologically inside every ledger & compute running balances
+    if (vouchers.length === 0) {
+      throw new Error(`No Active Vouchers Found for FY ${config.fy}: Vouchers were either cancelled/optional or outside 01-04-${config.startYear} to 31-03-${config.endYear}.`);
+    }
+
     Object.values(ledgers).forEach(l => {
+      const savedL = prevReviewMap?.ledgerMap?.[l.name.toLowerCase()];
+      if (savedL) {
+        l.status = savedL.status;
+        l.remark = savedL.remark;
+      }
       l.txns.sort((a, b) => a.rawDate.localeCompare(b.rawDate));
       let run = l.openBal;
       l.txns.forEach(t => {
@@ -1117,9 +1397,6 @@
       l.closeBal = run;
     });
 
-    // ---------------------------------------------------------
-    // PART A: BEHAVIORAL LEDGER CLASSIFICATION & TB AUDIT ENGINE
-    // ---------------------------------------------------------
     const capexKeywords = ["laptop", "computer", "desktop", "printer", "scanner", "ac ", "air conditioner", "furniture", "chair", "table", "inverter", "battery", "mobile", "iphone", "machinery", "equipment", "renovation", "cctv", "server"];
     const repairKeywords = ["toner", "cartridge", "amc", "servicing", "repair", "maintenance", "refill", "consumable"];
     const prepaidKeywords = ["annual", "12 months", "1 year", "one year", "prepaid", "wef", "w.e.f", config.nextFyTag, String(config.endYear + 1)];
@@ -1128,49 +1405,41 @@
     const taxPenaltyKeywords = ["income tax", "advance tax", "self assessment", "tds payment", "gst late fee", "late fee", "interest on tds", "interest on gst", "penalty", "fine"];
     const blocked17_5Keywords = ["food", "catering", "restaurant", "zomato", "swiggy", "motor car", "car repair", "club", "health insurance", "life insurance"];
 
+    const pushRowFlag = (txn, vchIdx, label) => {
+      if (!txn.rowFlags.includes(label)) txn.rowFlags.push(label);
+      if (vouchers[vchIdx] && !vouchers[vchIdx].flags.includes(label)) {
+        vouchers[vchIdx].flags.push(label);
+      }
+    };
+
     Object.values(ledgers).forEach(l => {
       const nameL = l.name.toLowerCase();
       const chainL = l.chain.join(" > ").toLowerCase();
 
-      // 1. Suspense / Difference in Opening
-      if ((chainL.includes("suspense") || nameL.includes("suspense") || nameL.includes("difference")) && Math.abs(l.closeBal) > 0.01) {
+      if ((chainL.includes("suspense") || nameL.includes("suspense") || nameL.includes("difference")) && Math.abs(l.closeBal) >= mat) {
         l.findings.push({
           severity: "HIGH",
           type: "Unreconciled Suspense",
-          message: `Suspense/Difference ledger holds closing balance of ${fmtSignedBal(l.closeBal)}. Must be investigated and cleared before finalization.`
+          message: `Suspense/Difference ledger holds closing balance of ${fmtSignedBal(l.closeBal)}. Clear before finalization.`
         });
       }
 
-      // 2. Contra / Abnormal Closing Balances & Schedule III Reclassification
       if (isCash(l) && l.closeBal > 0.01) {
         l.findings.push({
           severity: "HIGH",
           type: "Negative Cash Balance",
-          message: `Cash ledger has a Credit closing balance of ${fmtSignedBal(l.closeBal)}, indicating unrecorded cash receipts or wrong date sequence.`
+          message: `Cash ledger has a Credit closing balance of ${fmtSignedBal(l.closeBal)}. Verify unrecorded receipts or date sequence.`
         });
       }
-      if (isDebtor(l) && l.closeBal > 0.01) {
-        l.findings.push({
-          severity: "MEDIUM",
-          type: "Reclassify: Credit Debtor",
-          message: `Sundry Debtor has a Credit balance (${fmtSignedBal(l.closeBal)}). Reclassify under "Advances from Customers" (${config.framework}) and check GST on service advances.`
-        });
-      }
-      if (isCreditor(l) && l.closeBal < -0.01) {
-        l.findings.push({
-          severity: "MEDIUM",
-          type: "Reclassify: Debit Creditor",
-          message: `Sundry Creditor has a Debit balance (${fmtSignedBal(l.closeBal)}). Reclassify under "Advances to Suppliers" (${config.framework}) instead of netting off against Trade Payables.`
-        });
-      }
-      if (l.nature === "Expenses" && l.closeBal > 0.01) {
+
+      if (l.nature === "Expenses" && l.closeBal >= mat) {
         l.findings.push({
           severity: "MEDIUM",
           type: "Abnormal Credit in Expense",
-          message: `Expense ledger closed with a Credit balance (${fmtSignedBal(l.closeBal)}). Verify if excess provision reversal or income was wrongly credited here.`
+          message: `Expense ledger closed with a Credit balance (${fmtSignedBal(l.closeBal)}). Verify if income or excess reversal was credited here.`
         });
       }
-      if (l.nature === "Income" && l.closeBal < -0.01) {
+      if (l.nature === "Income" && l.closeBal <= -mat) {
         l.findings.push({
           severity: "MEDIUM",
           type: "Abnormal Debit in Income",
@@ -1178,35 +1447,31 @@
         });
       }
 
-      // 3. Improper Netting Off Inside Expense Ledgers (Mixed Debit & Credit Movements)
-      if (l.nature === "Expenses" && l.drTotal > 0 && l.crTotal > 0 && (l.crTotal / l.drTotal) >= 0.15) {
+      if (l.nature === "Expenses" && l.drTotal > 0 && l.crTotal >= mat && (l.crTotal / l.drTotal) >= 0.15) {
         l.findings.push({
           severity: "MEDIUM",
           type: "Improper Netting Off",
-          message: `Expense ledger has ₹${fmtINR(l.crTotal)} in Credit entries against ₹${fmtINR(l.drTotal)} Debits. Check if recoveries, deposits, or advances were netted off against expenses.`
+          message: `Expense ledger has ₹${fmtINR(l.crTotal)} in Credit entries against ₹${fmtINR(l.drTotal)} Debits. Check if recoveries or advances were netted off.`
+        });
+        l.txns.forEach(t => {
+          if (t.amount >= mat) pushRowFlag(t, t.vchIdx, "Credit Netting in Expense");
         });
       }
 
-      // 4. Behavioral Transaction Inspection Inside Expense Ledgers
       if (l.nature === "Expenses" && l.txns.length > 0) {
-        let capexHits = [];
-        let prepaidHits = [];
-        let priorHits = [];
-        let personalHits = [];
-        let taxHits = [];
+        let capexCount = 0, prepaidCount = 0, priorCount = 0, taxCount = 0;
 
         l.txns.forEach(t => {
-          if (t.amount >= 0) return; // inspect debit expense bookings
+          if (t.amount >= 0) return;
           const absAmt = Math.abs(t.amount);
           const text = (t.narration + " " + l.name).toLowerCase();
 
-          // Capex in Revenue check
           const kwCap = capexKeywords.find(k => text.includes(k));
           const isRepairHead = nameL.includes("repair") || nameL.includes("maint") || nameL.includes("office") || nameL.includes("general") || nameL.includes("consumable");
-          if ((absAmt >= config.capexLimit && (kwCap || isRepairHead)) || (kwCap && absAmt >= config.capexLimit * 0.6)) {
-            capexHits.push(t);
-            const reason = kwCap ? `asset keyword "${kwCap}"` : `lump-sum bill ≥ ₹${fmtINR(config.capexLimit)} in ${l.name}`;
-            vouchers[t.vchIdx].flags.push(`Capex vs Revenue (${reason})`);
+          if (absAmt >= config.capexLimit && (kwCap || isRepairHead)) {
+            capexCount++;
+            const reason = kwCap ? `asset keyword "${kwCap}"` : `lump-sum ≥ ₹${fmtINR(config.capexLimit)}`;
+            pushRowFlag(t, t.vchIdx, `Suspected Capex (${reason})`);
             addException({
               risk: "HIGH",
               category: "Classification",
@@ -1220,13 +1485,12 @@
             });
           }
 
-          // Prepaid Expense Cut-Off check
           const isPrepaidHead = nameL.includes("insurance") || nameL.includes("amc") || nameL.includes("software") || nameL.includes("subscription") || nameL.includes("license") || nameL.includes("rent");
           const kwPre = prepaidKeywords.find(k => text.includes(k));
           const isQ4 = t.rawDate >= `${config.endYear}0101`;
-          if (kwPre || (isPrepaidHead && isQ4 && absAmt >= 10000)) {
-            prepaidHits.push(t);
-            vouchers[t.vchIdx].flags.push("Prepaid / Cut-Off Verification");
+          if (absAmt >= mat && (kwPre || (isPrepaidHead && isQ4))) {
+            prepaidCount++;
+            pushRowFlag(t, t.vchIdx, "Prepaid / Cut-Off Check");
             addException({
               risk: "MEDIUM",
               category: "Classification",
@@ -1240,11 +1504,10 @@
             });
           }
 
-          // Prior Period check
           const kwPrior = priorKeywords.find(k => text.includes(k));
-          if (kwPrior) {
-            priorHits.push(t);
-            vouchers[t.vchIdx].flags.push(`Prior Period Cue ("${kwPrior}")`);
+          if (kwPrior && absAmt >= mat) {
+            priorCount++;
+            pushRowFlag(t, t.vchIdx, `Prior Period ("${kwPrior}")`);
             addException({
               risk: "MEDIUM",
               category: "Classification",
@@ -1258,11 +1521,9 @@
             });
           }
 
-          // Personal / Drawings leakage
           const kwPers = personalKeywords.find(k => text.includes(k));
-          if (kwPers) {
-            personalHits.push(t);
-            vouchers[t.vchIdx].flags.push(`Personal / Sec 37(1) Risk ("${kwPers}")`);
+          if (kwPers && absAmt >= mat) {
+            pushRowFlag(t, t.vchIdx, `Personal / Sec 37(1) ("${kwPers}")`);
             addException({
               risk: "MEDIUM",
               category: "Statutory",
@@ -1278,11 +1539,10 @@
             });
           }
 
-          // Direct Tax / Penalty Contamination
           const kwTax = taxPenaltyKeywords.find(k => text.includes(k));
-          if (kwTax) {
-            taxHits.push(t);
-            vouchers[t.vchIdx].flags.push(`Disallowable Tax/Penalty ("${kwTax}")`);
+          if (kwTax && absAmt >= mat) {
+            taxCount++;
+            pushRowFlag(t, t.vchIdx, `Disallowable Tax/Penalty ("${kwTax}")`);
             addException({
               risk: "HIGH",
               category: "Statutory",
@@ -1297,74 +1557,76 @@
           }
         });
 
-        if (capexHits.length > 0) {
+        if (capexCount > 0) {
           l.findings.push({
             severity: "HIGH",
             type: "Suspected Capex in Revenue",
-            message: `${capexHits.length} transaction(s) show capital asset characteristics (≥ ₹${fmtINR(config.capexLimit)} or asset keywords). Verify invoices for Fixed Asset capitalization.`
+            message: `${capexCount} transaction(s) ≥ ₹${fmtINR(config.capexLimit)} show capital asset characteristics. Press F inside this ledger to isolate them.`
           });
         }
-        if (prepaidHits.length > 0 && l.crTotal === 0) {
+        if (prepaidCount > 0 && l.crTotal === 0) {
           l.findings.push({
             severity: "MEDIUM",
             type: "Prepaid Cut-Off Risk",
-            message: `${prepaidHits.length} entry(ies) indicate multi-period/Q4 service coverage with zero year-end Prepaid reversal credit in this ledger.`
+            message: `${prepaidCount} entry(ies) ≥ ₹${fmtINR(mat)} indicate multi-period/Q4 coverage with zero year-end Prepaid reversal credit.`
           });
         }
-        if (priorHits.length > 0) {
+        if (priorCount > 0) {
           l.findings.push({
             severity: "MEDIUM",
             type: "Prior-Period Expenses",
-            message: `${priorHits.length} entry(ies) reference prior financial year (${config.prevFyTag}). Disclose separately as Prior Period Items.`
+            message: `${priorCount} entry(ies) ≥ ₹${fmtINR(mat)} reference prior financial year (${config.prevFyTag}). Disclose separately as Prior Period Items.`
           });
         }
-        if (taxHits.length > 0) {
+        if (taxCount > 0) {
           l.findings.push({
             severity: "HIGH",
             type: "Disallowable Tax/Penalty",
-            message: `${taxHits.length} entry(ies) contain Income Tax, GST late fee, or statutory interest/penalties. Disallow in tax computation.`
+            message: `${taxCount} entry(ies) ≥ ₹${fmtINR(mat)} contain Income Tax, GST late fee, or statutory interest/penalties.`
           });
         }
       }
 
-      // 5. Revenue Items Inside Fixed Assets
       if (isFixedAsset(l) && l.txns.length > 0) {
-        const revInAsset = l.txns.filter(t => {
+        let revCount = 0;
+        l.txns.forEach(t => {
           const txt = t.narration.toLowerCase();
-          return t.amount < 0 && (Math.abs(t.amount) < 5000 || repairKeywords.some(k => txt.includes(k)));
+          const matchedRep = repairKeywords.find(k => txt.includes(k));
+          if (t.amount < 0 && matchedRep && Math.abs(t.amount) >= mat) {
+            revCount++;
+            pushRowFlag(t, t.vchIdx, `Suspected Revenue ("${matchedRep}")`);
+          }
         });
-        if (revInAsset.length > 0) {
+        if (revCount > 0) {
           l.findings.push({
             severity: "MEDIUM",
             type: "Suspected Revenue in Fixed Asset",
-            message: `${revInAsset.length} small or routine repair/AMC entry(ies) capitalized inside Fixed Assets. Verify if these belong in P&L.`
+            message: `${revCount} routine repair/AMC entry(ies) ≥ ₹${fmtINR(mat)} capitalized inside Fixed Assets. Highlighted below (press F to filter).`
           });
         }
       }
 
-      // 6. Entity-Specific Checks (Firm/LLP vs Company)
-      if ((config.entity === "Firm" || config.entity === "LLP") && (nameL.includes("partner") || nameL.includes("remuneration") || nameL.includes("interest on capital"))) {
+      if ((config.entity === "Firm" || config.entity === "LLP") && (nameL.includes("partner") || nameL.includes("remuneration") || nameL.includes("interest on capital")) && Math.abs(l.closeBal) >= mat) {
         l.findings.push({
           severity: "MEDIUM",
           type: "Sec 40(b) Partnership Check",
-          message: `Verify Partnership Deed / LLP Agreement authorization and Sec 40(b) book-profit limits for Partner Remuneration/Interest.`
+          message: `Verify Partnership Deed / LLP Agreement authorization and Sec 40(b) book-profit limits.`
         });
       }
-      if (config.entity === "Company" && nameL.includes("director") && (isLoan(l) || chainL.includes("loans & advances"))) {
+      if (config.entity === "Company" && nameL.includes("director") && (isLoan(l) || chainL.includes("loans & advances")) && Math.abs(l.closeBal) >= mat) {
         l.findings.push({
           severity: "HIGH",
           type: "Companies Act Sec 185 Check",
-          message: `Director loan/advance detected. Verify compliance with Section 185 restrictions and Schedule III related-party disclosures.`
+          message: `Director loan/advance detected. Verify Section 185 compliance and Schedule III related-party disclosures.`
         });
       }
 
-      // 7. GST Input Blocked Credit Sec 17(5) Check
       if (config.gstStatus.startsWith("Regular") && (nameL.includes("cgst") || nameL.includes("sgst") || nameL.includes("igst") || nameL.includes("input gst"))) {
         l.txns.forEach(t => {
           const txt = t.narration.toLowerCase();
           const kw17 = blocked17_5Keywords.find(k => txt.includes(k));
-          if (t.amount < 0 && kw17) {
-            vouchers[t.vchIdx].flags.push(`Sec 17(5) Blocked ITC ("${kw17}")`);
+          if (t.amount < 0 && kw17 && Math.abs(t.amount) >= mat) {
+            pushRowFlag(t, t.vchIdx, `Sec 17(5) Blocked ITC ("${kw17}")`);
             addException({
               risk: "HIGH",
               category: "Statutory",
@@ -1381,21 +1643,16 @@
       }
     });
 
-    // ---------------------------------------------------------
-    // PART B: VOUCHER-LEVEL STATUTORY & ANOMALY ENGINE
-    // ---------------------------------------------------------
     const cashDailyTracker = {};
 
     vouchers.forEach(v => {
       const cashEntries = v.entries.filter(e => isCash(ledgers[e.ledgerKey]));
       const nonCashEntries = v.entries.filter(e => !isCash(ledgers[e.ledgerKey]));
 
-      // Cash Transaction Rules
       if (cashEntries.length > 0 && nonCashEntries.length > 0) {
-        const netCash = cashEntries.reduce((s, e) => s + e.amount, 0); // >0 Cash Cr (Paid), <0 Cash Dr (Received)
+        const netCash = cashEntries.reduce((s, e) => s + e.amount, 0);
 
-        // Direct Journal entry touching Cash/Bank
-        if (v.vchType.toLowerCase() === "journal") {
+        if (v.vchType.toLowerCase() === "journal" && Math.abs(netCash) >= mat) {
           v.flags.push("Journal Entry Touching Cash");
           addException({
             risk: "MEDIUM",
@@ -1415,7 +1672,6 @@
           if (isBank(pObj)) return;
           const absAmt = Math.abs(party.amount);
 
-          // Sec 40A(3) Daily Aggregation
           if (netCash > 0 && party.amount < 0) {
             const dayKey = `${v.rawDate}|${party.ledgerName}`;
             if (!cashDailyTracker[dayKey]) {
@@ -1430,7 +1686,6 @@
             cashDailyTracker[dayKey].total += absAmt;
             cashDailyTracker[dayKey].vchNos.push(v.vchNo);
 
-            // Threshold skirting (₹9,000 - ₹9,999)
             if (absAmt >= 9000 && absAmt <= 10000) {
               v.flags.push("Cash Threshold Skirting (₹9k-10k)");
               addException({
@@ -1447,7 +1702,6 @@
             }
           }
 
-          // Sec 269SS / 269T Loan/Deposit >= 20,000
           if (isLoan(pObj) && absAmt >= 20000) {
             const sec = netCash < 0 ? "Sec 269SS: Cash Loan/Deposit Accepted ≥ ₹20k" : "Sec 269T: Cash Loan/Deposit Repaid ≥ ₹20k";
             v.flags.push(sec);
@@ -1464,7 +1718,6 @@
             });
           }
 
-          // Sec 269ST Cash Receipt >= 2,00,000
           if (netCash < 0 && party.amount > 0 && absAmt >= 200000) {
             v.flags.push("Sec 269ST Cash Receipt ≥ ₹2L");
             addException({
@@ -1482,14 +1735,13 @@
         });
       }
 
-      // Missing Narration on High-Value Voucher
       const maxAmt = Math.max(...v.entries.map(e => Math.abs(e.amount)));
-      if (!v.narration && maxAmt >= config.matLimit && ["payment", "receipt", "journal"].includes(v.vchType.toLowerCase())) {
+      if (!v.narration && maxAmt >= mat && ["payment", "receipt", "journal"].includes(v.vchType.toLowerCase())) {
         v.flags.push("Missing Narration");
         addException({
           risk: "LOW",
           category: "Anomaly",
-          rule: `Missing Narration on High-Value Voucher (≥ ₹${fmtINR(config.matLimit)})`,
+          rule: `Missing Narration on Material Voucher (≥ ₹${fmtINR(mat)})`,
           date: v.fmtDate,
           vch: `${v.vchType} #${v.vchNo}`,
           party: v.entries[0].ledgerName,
@@ -1499,8 +1751,7 @@
         });
       }
 
-      // Year-End Window Dressing (Last 7 days of March)
-      if (v.rawDate >= `${config.endYear}0325` && v.rawDate <= `${config.endYear}0331` && maxAmt >= config.matLimit * 2 && ["sales", "journal"].includes(v.vchType.toLowerCase())) {
+      if (v.rawDate >= `${config.endYear}0325` && v.rawDate <= `${config.endYear}0331` && maxAmt >= mat * 2 && ["sales", "journal"].includes(v.vchType.toLowerCase())) {
         v.flags.push("March-End High-Value Cut-Off");
         addException({
           risk: "MEDIUM",
@@ -1516,7 +1767,6 @@
       }
     });
 
-    // Emit Aggregated Sec 40A(3) Cash Breaches
     Object.values(cashDailyTracker).forEach(item => {
       if (item.total > 10000) {
         const isSplit = item.vchNos.length > 1;
@@ -1537,7 +1787,6 @@
       }
     });
 
-    // Bill-wise Control Observation if Not Maintained
     if (config.billWise === "NotMaintained") {
       addException({
         risk: "MEDIUM",
@@ -1552,7 +1801,6 @@
       });
     }
 
-    // Totals
     const ledgerList = Object.values(ledgers).sort((a, b) => a.name.localeCompare(b.name));
     let totalOpenSigned = 0, totalCloseDr = 0, totalCloseCr = 0;
     ledgerList.forEach(l => {
@@ -1578,9 +1826,53 @@
     };
   }
 
-  // ---------------------------------------------------------
-  // UI RENDERING & INTERACTIVE SIGN-OFF
-  // ---------------------------------------------------------
+  function captureReviewSnapshot() {
+    const ledgerMap = {};
+    state.ledgers.forEach(l => {
+      if (l.status !== "Pending" || l.remark) {
+        ledgerMap[l.name.toLowerCase()] = { status: l.status, remark: l.remark };
+      }
+    });
+    const excMap = {};
+    state.exceptions.forEach(ex => {
+      if (ex.sigKey) {
+        excMap[ex.sigKey] = {
+          status: ex.status,
+          remark: ex.remark,
+          customRule: ex.rule,
+          customRisk: ex.risk
+        };
+      }
+    });
+    return { ledgerMap, excMap };
+  }
+
+  function switchTab(tabId, scrollToTable = false) {
+    activeTab = tabId;
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+    ["tbTab", "classTab", "scrutinyTab"].forEach(id =>
+      document.getElementById(id).classList.toggle("hidden", id !== tabId)
+    );
+    document.querySelectorAll(".kpi").forEach(k => k.classList.toggle("kpi-active", k.dataset.target === tabId));
+
+    if (scrollToTable) {
+      document.getElementById(tabId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function filterByProgressStatus(statusVal) {
+    if (activeTab === "tbTab") {
+      document.getElementById("tbStatusFilter").value = statusVal;
+      renderTBTable();
+    } else if (activeTab === "classTab") {
+      document.getElementById("clsStatusFilter").value = statusVal;
+      renderClassTable();
+    } else if (activeTab === "scrutinyTab") {
+      document.getElementById("lsStatusFilter").value = statusVal;
+      renderScrutinyTable();
+    }
+  }
+
   function updateProgressTracker() {
     const allItems = [...state.ledgers, ...state.exceptions];
     const total = allItems.length || 1;
@@ -1589,9 +1881,9 @@
     const pending = allItems.filter(x => x.status === "Pending").length;
 
     document.getElementById("progressStats").innerHTML = `
-      <span style="color:#15803d;">Checked: ${checked}</span>
-      <span style="color:#b45309;">Pending: ${pending}</span>
-      <span style="color:#b91c1c;">To Be Discussed: ${discuss}</span>
+      <span class="prog-pill" style="color:#15803d;" onclick="filterByProgressStatus('Checked')">Checked (OK): ${checked}</span>
+      <span class="prog-pill" style="color:#b45309;" onclick="filterByProgressStatus('Pending')">Pending: ${pending}</span>
+      <span class="prog-pill" style="color:#b91c1c;" onclick="filterByProgressStatus('ToBeDiscussed')">To Be Discussed: ${discuss}</span>
     `;
     document.getElementById("progChecked").style.width = `${(checked / total) * 100}%`;
     document.getElementById("progDiscuss").style.width = `${(discuss / total) * 100}%`;
@@ -1607,29 +1899,32 @@
       <span class="tag">${esc(c.entity)}</span>
       <span class="tag">${esc(c.framework)}</span>
       <span class="tag">Bill-Wise: ${c.billWise === "Maintained" ? "Yes" : "No"}</span>
-      <span class="tag">Capex Limit: ₹${fmtINR(c.capexLimit)}</span>
     `;
 
+    // Sync live threshold inputs
+    document.getElementById("quickMatInput").value = c.matLimit;
+    document.getElementById("quickCapexInput").value = c.capexLimit;
+
     document.getElementById("kpiGrid").innerHTML = `
-      <div class="kpi">
-        <div class="label">Rebuilt Trial Balance</div>
+      <div class="kpi kpi-active" data-target="tbTab" onclick="switchTab('tbTab', true)">
+        <div class="label"><span>Rebuilt Trial Balance</span><span>↗</span></div>
         <div class="value">₹ ${fmtINR(s.totalCloseDr)}</div>
-        <div class="sub">${s.tbDiff < 0.05 ? "Tallied (Dr = Cr)" : "Diff: ₹ " + fmtINR(s.tbDiff)}</div>
+        <div class="sub">${s.tbDiff < 0.05 ? "Tallied (Dr = Cr) • View TB" : "Diff: ₹ " + fmtINR(s.tbDiff) + " • View TB"}</div>
       </div>
-      <div class="kpi">
-        <div class="label">Vouchers Scanned</div>
+      <div class="kpi" data-target="tbTab" onclick="switchTab('tbTab', true); document.getElementById('tbSearch').focus();">
+        <div class="label"><span>Vouchers Scanned</span><span>↗</span></div>
         <div class="value">${s.voucherCount.toLocaleString("en-IN")}</div>
-        <div class="sub">Across ${s.ledgerCount} ledgers</div>
+        <div class="sub">Across ${s.ledgerCount} ledgers • Search Ledgers</div>
       </div>
-      <div class="kpi">
-        <div class="label">Ledgers Needing Reclassification</div>
+      <div class="kpi" data-target="classTab" onclick="switchTab('classTab', true)">
+        <div class="label"><span>Ledgers Needing Review</span><span>↗</span></div>
         <div class="value" style="color:#b45309;">${s.classFlagCount}</div>
-        <div class="sub">Behavioral head-of-account flags</div>
+        <div class="sub">Click to open & review all ${s.classFlagCount} ledgers →</div>
       </div>
-      <div class="kpi">
-        <div class="label">Transaction Scrutiny Flags</div>
+      <div class="kpi" data-target="scrutinyTab" onclick="switchTab('scrutinyTab', true)">
+        <div class="label"><span>Transaction Scrutiny Flags</span><span>↗</span></div>
         <div class="value" style="color:#b91c1c;">${s.excCount}</div>
-        <div class="sub">Click any row to inspect double-entry</div>
+        <div class="sub">Click to edit flags or mark OK (${s.excCount}) →</div>
       </div>
     `;
 
@@ -1647,7 +1942,7 @@
       <select class="status-select st-${currentStatus}" onclick="event.stopPropagation()" onchange="${onChangeCode}">
         <option value="Pending" ${currentStatus === "Pending" ? "selected" : ""}>Pending</option>
         <option value="ToBeDiscussed" ${currentStatus === "ToBeDiscussed" ? "selected" : ""}>To Be Discussed</option>
-        <option value="Checked" ${currentStatus === "Checked" ? "selected" : ""}>Checked</option>
+        <option value="Checked" ${currentStatus === "Checked" ? "selected" : ""}>Checked (OK)</option>
       </select>
     `;
   }
@@ -1658,10 +1953,23 @@
     updateProgressTracker();
   }
 
+  function markLedgerOkQuick(idx) {
+    state.ledgers[idx].status = "Checked";
+    updateProgressTracker();
+    renderClassTable();
+    renderTBTable();
+  }
+
   function setExcStatus(idx, val, el) {
     state.exceptions[idx].status = val;
     if (el) el.className = `status-select st-${val}`;
     updateProgressTracker();
+  }
+
+  function markExcOkQuick(idx) {
+    state.exceptions[idx].status = "Checked";
+    updateProgressTracker();
+    renderScrutinyTable();
   }
 
   function renderTBTable() {
@@ -1678,15 +1986,19 @@
       return true;
     });
 
-    document.getElementById("tbBody").innerHTML = rows.map(({ l, idx }) => {
+    visibleLists.tbTab = rows.map(r => r.idx);
+    if (cursor.tbTab >= rows.length) cursor.tbTab = Math.max(0, rows.length - 1);
+
+    document.getElementById("tbBody").innerHTML = rows.map(({ l, idx }, visPos) => {
       let verdictHtml = `<span class="badge badge-ok">Verified OK</span>`;
       if (l.findings.length > 0) {
         const top = l.findings[0];
         const cls = top.severity === "HIGH" ? "badge-high" : "badge-med";
         verdictHtml = `<span class="badge ${cls}">${esc(top.type)}${l.findings.length > 1 ? ` (+${l.findings.length - 1})` : ""}</span>`;
       }
+      const selCls = visPos === cursor.tbTab ? "kb-selected" : "";
       return `
-        <tr class="clickable-row" onclick="openLedgerDrawer(${idx})">
+        <tr class="clickable-row ${selCls}" data-vispos="${visPos}" onclick="cursor.tbTab=${visPos}; openLedgerDrawer(${idx})">
           <td><strong>${esc(l.name)}</strong> <span style="color:var(--accent); font-size:0.75rem;">↗</span></td>
           <td>${esc(l.parent)}</td>
           <td>${esc(l.nature)}</td>
@@ -1697,7 +2009,7 @@
           <td>${verdictHtml}</td>
           <td>${statusSelectHTML(l.status, `setLedgerStatus(${idx}, this.value, this)`)}</td>
           <td onclick="event.stopPropagation()">
-            <input class="inline-remark" type="text" placeholder="Add remark..." value="${esc(l.remark)}"
+            <input class="inline-remark" id="tb-rem-${visPos}" type="text" placeholder="Add remark..." value="${esc(l.remark)}"
               oninput="state.ledgers[${idx}].remark = this.value" />
           </td>
         </tr>
@@ -1706,21 +2018,39 @@
   }
 
   function renderClassTable() {
-    const rows = state.ledgers.map((l, idx) => ({ l, idx })).filter(({ l }) => l.findings.length > 0);
-    document.getElementById("classBody").innerHTML = rows.map(({ l, idx }) => {
+    const q = document.getElementById("clsSearch").value.toLowerCase();
+    const st = document.getElementById("clsStatusFilter").value;
+
+    const rows = state.ledgers.map((l, idx) => ({ l, idx })).filter(({ l }) => {
+      if (l.findings.length === 0) return false;
+      if (st !== "ALL" && l.status !== st) return false;
+      if (q && !(l.name.toLowerCase().includes(q) || l.parent.toLowerCase().includes(q) || l.findings.some(f => f.type.toLowerCase().includes(q)))) return false;
+      return true;
+    });
+
+    visibleLists.classTab = rows.map(r => r.idx);
+    if (cursor.classTab >= rows.length) cursor.classTab = Math.max(0, rows.length - 1);
+
+    document.getElementById("classBody").innerHTML = rows.map(({ l, idx }, visPos) => {
       const top = l.findings[0];
       const cls = top.severity === "HIGH" ? "badge-high" : "badge-med";
       const msgs = l.findings.map(f => `• <strong>${esc(f.type)}:</strong> ${esc(f.message)}`).join("<br/>");
+      const selCls = visPos === cursor.classTab ? "kb-selected" : "";
       return `
-        <tr class="clickable-row" onclick="openLedgerDrawer(${idx})">
+        <tr class="clickable-row ${selCls}" data-vispos="${visPos}" onclick="cursor.classTab=${visPos}; openLedgerDrawer(${idx})">
           <td><span class="badge ${cls}">${top.severity}</span></td>
           <td><strong>${esc(l.name)}</strong> <span style="color:var(--accent); font-size:0.75rem;">↗</span></td>
           <td>${esc(l.parent)}</td>
           <td class="num"><strong>${fmtSignedBal(l.closeBal)}</strong></td>
-          <td style="font-size:0.8rem; line-height:1.45;">${msgs}</td>
-          <td>${statusSelectHTML(l.status, `setLedgerStatus(${idx}, this.value, this)`)}</td>
+          <td style="font-size:0.79rem; line-height:1.45;">${msgs}</td>
+          <td onclick="event.stopPropagation()" class="nowrap">
+            <div style="display:flex; gap:5px; align-items:center;">
+              ${statusSelectHTML(l.status, `setLedgerStatus(${idx}, this.value, this)`)}
+              ${l.status !== "Checked" ? `<button class="btn-ok btn-xs" onclick="markLedgerOkQuick(${idx})">OK</button>` : ""}
+            </div>
+          </td>
           <td onclick="event.stopPropagation()">
-            <input class="inline-remark" type="text" placeholder="Add remark..." value="${esc(l.remark)}"
+            <input class="inline-remark" id="cls-rem-${visPos}" type="text" placeholder="Add remark..." value="${esc(l.remark)}"
               oninput="state.ledgers[${idx}].remark = this.value" />
           </td>
         </tr>
@@ -1742,20 +2072,35 @@
       return true;
     });
 
-    document.getElementById("lsBody").innerHTML = rows.map(({ ex, idx }) => {
+    visibleLists.scrutinyTab = rows.map(r => r.idx);
+    if (cursor.scrutinyTab >= rows.length) cursor.scrutinyTab = Math.max(0, rows.length - 1);
+
+    document.getElementById("lsBody").innerHTML = rows.map(({ ex, idx }, visPos) => {
       const cls = ex.risk === "HIGH" ? "badge-high" : (ex.risk === "MEDIUM" ? "badge-med" : "badge-low");
+      const selCls = visPos === cursor.scrutinyTab ? "kb-selected" : "";
       return `
-        <tr class="clickable-row" onclick="openExceptionModal(${idx})">
+        <tr class="clickable-row ${selCls}" data-vispos="${visPos}" onclick="cursor.scrutinyTab=${visPos}; openExceptionModal(${idx})">
           <td><span class="badge ${cls}">${ex.risk}</span></td>
           <td><span class="tag">${esc(ex.category)}</span></td>
-          <td><strong>${esc(ex.rule)}</strong> <span style="color:var(--accent); font-size:0.75rem;">↗</span></td>
-          <td style="white-space:nowrap">${esc(ex.date)}</td>
-          <td style="white-space:nowrap">${esc(ex.vch)}</td>
+          <td onclick="event.stopPropagation()" style="min-width:250px;">
+            <div style="display:flex; align-items:center; gap:4px;">
+              <input class="inline-flag-edit" type="text" value="${esc(ex.rule)}" title="Click to edit flag description"
+                oninput="state.exceptions[${idx}].rule = this.value" />
+              <button class="btn-outline btn-xs" onclick="openExceptionModal(${idx})" title="Inspect Full Voucher">Vch↗</button>
+            </div>
+          </td>
+          <td class="nowrap">${esc(ex.date)}</td>
+          <td class="nowrap">${esc(ex.vch)}</td>
           <td>${esc(ex.party)}</td>
           <td class="num"><strong>${fmtINR(ex.amount)}</strong></td>
-          <td>${statusSelectHTML(ex.status, `setExcStatus(${idx}, this.value, this)`)}</td>
+          <td onclick="event.stopPropagation()" class="nowrap">
+            <div style="display:flex; gap:5px; align-items:center;">
+              ${statusSelectHTML(ex.status, `setExcStatus(${idx}, this.value, this)`)}
+              ${ex.status !== "Checked" ? `<button class="btn-ok btn-xs" onclick="markExcOkQuick(${idx})" title="Mark Flag as OK">OK</button>` : ""}
+            </div>
+          </td>
           <td onclick="event.stopPropagation()">
-            <input class="inline-remark" type="text" placeholder="Add remark..." value="${esc(ex.remark)}"
+            <input class="inline-remark" id="ls-rem-${visPos}" type="text" placeholder="Add remark..." value="${esc(ex.remark)}"
               oninput="state.exceptions[${idx}].remark = this.value" />
           </td>
         </tr>
@@ -1763,58 +2108,65 @@
     }).join("");
   }
 
-  // ---------------------------------------------------------
-  // LEDGER DRILL-DOWN DRAWER
-  // ---------------------------------------------------------
-  function openLedgerDrawer(idx) {
-    if (idx < 0 || idx >= state.ledgers.length) return;
-    activeLedgerIndex = idx;
-    const l = state.ledgers[idx];
+  function renderLedgerDrawerRows() {
+    if (activeLedgerIndex < 0) return;
+    const l = state.ledgers[activeLedgerIndex];
 
-    document.getElementById("ldTitle").textContent = l.name;
-    document.getElementById("ldSub").textContent = `Group Path: ${l.chain.join(" → ")} | Nature: ${l.nature}${l.pan ? " | PAN: " + l.pan : ""}${l.gstin ? " | GSTIN: " + l.gstin : ""}`;
+    const flaggedCount = l.txns.filter(t => t.rowFlags.length > 0 || (state.vouchers[t.vchIdx]?.flags.length > 0)).length;
+    const fBtn = document.getElementById("ldFlagFilterBtn");
+    fBtn.textContent = drawerFlagOnly
+      ? `Showing Flagged Only (${flaggedCount}) — Press F for All`
+      : `Flagged Entries Only (${flaggedCount}) [F]`;
+    fBtn.classList.toggle("active-toggle", drawerFlagOnly);
 
-    const vBox = document.getElementById("ldVerdictBox");
-    if (l.findings.length > 0) {
-      vBox.className = "verdict-box flagged";
-      vBox.innerHTML = `
-        <h4 style="color:#b45309;">Behavioral Classification &amp; Audit Observations (${l.findings.length}):</h4>
-        <ul>${l.findings.map(f => `<li><strong>[${f.severity}] ${esc(f.type)}:</strong> ${esc(f.message)}</li>`).join("")}</ul>
+    const filteredTxns = drawerFlagOnly
+      ? l.txns.filter(t => t.rowFlags.length > 0 || (state.vouchers[t.vchIdx]?.flags.length > 0))
+      : l.txns;
+
+    visibleLists.drawer = filteredTxns.map(t => t.vchIdx);
+    if (cursor.drawer >= filteredTxns.length) cursor.drawer = Math.max(0, filteredTxns.length - 1);
+
+    let html = "";
+    if (!drawerFlagOnly) {
+      html += `
+        <tr style="background:#f8fafc; font-weight:700;">
+          <td class="nowrap">01-04-${state.config.startYear}</td>
+          <td>Opening Balance</td>
+          <td>-</td>
+          <td>-</td>
+          <td>Brought forward</td>
+          <td class="num">${l.openBal < 0 ? fmtINR(l.openBal) : ""}</td>
+          <td class="num">${l.openBal > 0 ? fmtINR(l.openBal) : ""}</td>
+          <td class="num">${fmtSignedBal(l.openBal)}</td>
+          <td></td>
+        </tr>
       `;
-    } else {
-      vBox.className = "verdict-box";
-      vBox.innerHTML = `<h4 style="color:#15803d;">Classification Check Passed:</h4><p style="font-size:0.81rem;">Transaction patterns align with Tally group <strong>${esc(l.parent)}</strong> (${esc(l.nature)}).</p>`;
     }
 
-    const stSel = document.getElementById("ldStatusSelect");
-    stSel.value = l.status;
-    stSel.className = `status-select st-${l.status}`;
-    document.getElementById("ldRemarkInput").value = l.remark;
+    filteredTxns.forEach((t, visPos) => {
+      const combinedFlags = [...new Set([...t.rowFlags, ...(state.vouchers[t.vchIdx]?.flags || [])])];
+      const isFlagged = combinedFlags.length > 0;
+      const flagHtml = isFlagged
+        ? combinedFlags.map(fl => `<span class="badge badge-high" style="display:block; margin-bottom:2px;">${esc(fl)}</span>`).join("")
+        : "";
+      const pillsHtml = t.taxPills && t.taxPills.length > 0
+        ? `<div class="tax-pills">${t.taxPills.map(p => `<span class="tax-pill ${p.cls}">${esc(p.text)}</span>`).join("")}</div>`
+        : "";
+      const rowClasses = [
+        "clickable-row",
+        isFlagged ? "row-flagged" : "",
+        visPos === cursor.drawer ? "kb-selected" : ""
+      ].filter(Boolean).join(" ");
 
-    // Build chronological rows
-    let html = `
-      <tr style="background:#f8fafc; font-weight:700;">
-        <td>01-04-${state.config.startYear}</td>
-        <td>Opening Balance</td>
-        <td>-</td>
-        <td>-</td>
-        <td>Brought forward</td>
-        <td class="num">${l.openBal < 0 ? fmtINR(l.openBal) : ""}</td>
-        <td class="num">${l.openBal > 0 ? fmtINR(l.openBal) : ""}</td>
-        <td class="num">${fmtSignedBal(l.openBal)}</td>
-        <td></td>
-      </tr>
-    `;
-
-    l.txns.forEach(t => {
-      const vFlags = state.vouchers[t.vchIdx]?.flags || [];
-      const flagHtml = vFlags.length > 0 ? `<span class="badge badge-high">${esc(vFlags[0])}</span>` : "";
       html += `
-        <tr class="clickable-row" onclick="openRawVoucherModal(${t.vchIdx})">
-          <td style="white-space:nowrap">${esc(t.fmtDate)}</td>
-          <td><strong>${esc(t.contraLabel)}</strong></td>
-          <td>${esc(t.vchType)}</td>
-          <td>${esc(t.vchNo)}</td>
+        <tr class="${rowClasses}" data-vispos="${visPos}" onclick="cursor.drawer=${visPos}; openRawVoucherModal(${t.vchIdx})">
+          <td class="nowrap">${esc(t.fmtDate)}</td>
+          <td>
+            <strong>${esc(t.contraLabel)}</strong>
+            ${pillsHtml}
+          </td>
+          <td class="nowrap">${esc(t.vchType)}</td>
+          <td class="nowrap">${esc(t.vchNo)}</td>
           <td>${esc(t.narration || "-")}</td>
           <td class="num">${t.amount < 0 ? fmtINR(t.amount) : ""}</td>
           <td class="num">${t.amount > 0 ? fmtINR(t.amount) : ""}</td>
@@ -1824,21 +2176,52 @@
       `;
     });
 
-    html += `
-      <tr style="background:#f1f5f9; font-weight:700;">
-        <td>31-03-${state.config.endYear}</td>
-        <td>Closing Balance</td>
-        <td>-</td>
-        <td>-</td>
-        <td>Total Dr: ₹${fmtINR(l.drTotal)} | Total Cr: ₹${fmtINR(l.crTotal)}</td>
-        <td class="num">${fmtINR(l.drTotal)}</td>
-        <td class="num">${fmtINR(l.crTotal)}</td>
-        <td class="num">${fmtSignedBal(l.closeBal)}</td>
-        <td></td>
-      </tr>
-    `;
+    if (!drawerFlagOnly) {
+      html += `
+        <tr style="background:#f1f5f9; font-weight:700;">
+          <td class="nowrap">31-03-${state.config.endYear}</td>
+          <td>Closing Balance</td>
+          <td>-</td>
+          <td>-</td>
+          <td>Total Dr: ₹${fmtINR(l.drTotal)} | Total Cr: ₹${fmtINR(l.crTotal)}</td>
+          <td class="num">${fmtINR(l.drTotal)}</td>
+          <td class="num">${fmtINR(l.crTotal)}</td>
+          <td class="num">${fmtSignedBal(l.closeBal)}</td>
+          <td></td>
+        </tr>
+      `;
+    }
 
     document.getElementById("ldTxnBody").innerHTML = html;
+  }
+
+  function openLedgerDrawer(idx) {
+    if (idx < 0 || idx >= state.ledgers.length) return;
+    activeLedgerIndex = idx;
+    cursor.drawer = 0;
+    const l = state.ledgers[idx];
+
+    document.getElementById("ldTitle").textContent = l.name;
+    document.getElementById("ldSub").textContent = `Group Path: ${l.chain.join(" → ")} | Nature: ${l.nature}${l.pan ? " | PAN: " + l.pan : ""}${l.gstin ? " | GSTIN: " + l.gstin : ""}`;
+
+    const vBox = document.getElementById("ldVerdictBox");
+    if (l.findings.length > 0) {
+      vBox.className = "verdict-box flagged";
+      vBox.innerHTML = `
+        <h4 style="color:#b45309;">Behavioral Classification & Audit Observations (${l.findings.length}):</h4>
+        <ul>${l.findings.map(f => `<li><strong>[${f.severity}] ${esc(f.type)}:</strong> ${esc(f.message)}</li>`).join("")}</ul>
+      `;
+    } else {
+      vBox.className = "verdict-box";
+      vBox.innerHTML = `<h4 style="color:#15803d;">Classification Check Passed:</h4><p style="font-size:0.8rem;">Transaction patterns align with Tally group <strong>${esc(l.parent)}</strong> (${esc(l.nature)}).</p>`;
+    }
+
+    const stSel = document.getElementById("ldStatusSelect");
+    stSel.value = l.status;
+    stSel.className = `status-select st-${l.status}`;
+    document.getElementById("ldRemarkInput").value = l.remark;
+
+    renderLedgerDrawerRows();
     document.getElementById("ledgerDrawerOverlay").classList.remove("hidden");
   }
 
@@ -1852,6 +2235,11 @@
     renderClassTable();
   }
 
+  document.getElementById("ldFlagFilterBtn").addEventListener("click", () => {
+    drawerFlagOnly = !drawerFlagOnly;
+    cursor.drawer = 0;
+    renderLedgerDrawerRows();
+  });
   document.getElementById("ldStatusSelect").addEventListener("change", function() {
     this.className = `status-select st-${this.value}`;
     syncLedgerDrawerInputs();
@@ -1869,13 +2257,11 @@
     syncLedgerDrawerInputs();
     document.getElementById("ledgerDrawerOverlay").classList.add("hidden");
     activeLedgerIndex = -1;
+    drawerFlagOnly = false;
   }
   document.getElementById("closeLedgerDrawerBtn").addEventListener("click", closeLedgerDrawer);
   document.getElementById("saveCloseLedgerBtn").addEventListener("click", closeLedgerDrawer);
 
-  // ---------------------------------------------------------
-  // DOUBLE-ENTRY VOUCHER DRILL-DOWN MODAL
-  // ---------------------------------------------------------
   function populateVoucherDetails(vchIdx) {
     const v = state.vouchers[vchIdx];
     if (!v) {
@@ -1892,7 +2278,7 @@
         <tr>
           <td><strong>${esc(e.ledgerName)}</strong></td>
           <td>${esc(lObj.parent || "-")}</td>
-          <td style="font-size:0.76rem;">${esc(taxId)}</td>
+          <td style="font-size:0.75rem;">${esc(taxId)}</td>
           <td class="num">${e.amount < 0 ? fmtINR(e.amount) : ""}</td>
           <td class="num">${e.amount > 0 ? fmtINR(e.amount) : ""}</td>
         </tr>
@@ -1920,12 +2306,17 @@
 
     const alertsBox = document.getElementById("vmAlertsBox");
     alertsBox.className = "verdict-box flagged";
-    alertsBox.innerHTML = `<h4 style="color:#b91c1c;">Triggered Audit Rule [${ex.risk}]:</h4><p style="font-size:0.83rem;">${esc(ex.rule)}</p>`;
+    alertsBox.innerHTML = `<h4 style="color:#b91c1c;">Triggered Audit Flag [${ex.risk}]:</h4><p style="font-size:0.82rem;">${esc(ex.rule)}</p>`;
+
+    document.getElementById("vmEditFlagBox").classList.remove("hidden");
+    document.getElementById("vmRiskEditSelect").value = ex.risk;
+    document.getElementById("vmRuleEditInput").value = ex.rule;
 
     populateVoucherDetails(ex.vchIdx);
 
     document.getElementById("vmSignoffArea").classList.remove("hidden");
     document.getElementById("vmNavBtns").classList.remove("hidden");
+    document.getElementById("modalMarkOkBtn").classList.remove("hidden");
     const stSel = document.getElementById("vmStatusSelect");
     stSel.value = ex.status;
     stSel.className = `status-select st-${ex.status}`;
@@ -1937,13 +2328,15 @@
   function openRawVoucherModal(vchIdx) {
     activeExceptionIndex = -1;
     const v = state.vouchers[vchIdx];
+    if (!v) return;
     document.getElementById("vmTitle").textContent = `${v.vchType} #${v.vchNo} (${v.fmtDate})`;
     document.getElementById("vmSub").textContent = "Full Double-Entry Voucher Inspection";
 
+    document.getElementById("vmEditFlagBox").classList.add("hidden");
     const alertsBox = document.getElementById("vmAlertsBox");
     if (v.flags.length > 0) {
       alertsBox.className = "verdict-box flagged";
-      alertsBox.innerHTML = `<h4 style="color:#b91c1c;">Audit Flags on This Voucher:</h4><p style="font-size:0.82rem;">${esc(v.flags.join(" • "))}</p>`;
+      alertsBox.innerHTML = `<h4 style="color:#b91c1c;">Audit Flags on This Voucher:</h4><p style="font-size:0.81rem;">${esc(v.flags.join(" • "))}</p>`;
     } else {
       alertsBox.className = "verdict-box";
       alertsBox.innerHTML = `<h4 style="color:#15803d;">No Automated Exceptions on This Voucher</h4>`;
@@ -1952,23 +2345,47 @@
     populateVoucherDetails(vchIdx);
     document.getElementById("vmSignoffArea").classList.add("hidden");
     document.getElementById("vmNavBtns").classList.add("hidden");
+    document.getElementById("modalMarkOkBtn").classList.add("hidden");
     document.getElementById("voucherModalOverlay").classList.remove("hidden");
   }
 
   function syncVoucherModalInputs() {
     if (activeExceptionIndex < 0) return;
     const ex = state.exceptions[activeExceptionIndex];
+    ex.risk = document.getElementById("vmRiskEditSelect").value;
+    ex.rule = document.getElementById("vmRuleEditInput").value;
     ex.status = document.getElementById("vmStatusSelect").value;
     ex.remark = document.getElementById("vmRemarkInput").value;
     updateProgressTracker();
     renderScrutinyTable();
   }
 
+  document.getElementById("vmRiskEditSelect").addEventListener("change", () => {
+    syncVoucherModalInputs();
+    if (activeExceptionIndex >= 0) {
+      const ex = state.exceptions[activeExceptionIndex];
+      document.getElementById("vmAlertsBox").innerHTML = `<h4 style="color:#b91c1c;">Triggered Audit Flag [${ex.risk}]:</h4><p style="font-size:0.82rem;">${esc(ex.rule)}</p>`;
+    }
+  });
+  document.getElementById("vmRuleEditInput").addEventListener("input", () => {
+    syncVoucherModalInputs();
+    if (activeExceptionIndex >= 0) {
+      const ex = state.exceptions[activeExceptionIndex];
+      document.getElementById("vmAlertsBox").innerHTML = `<h4 style="color:#b91c1c;">Triggered Audit Flag [${ex.risk}]:</h4><p style="font-size:0.82rem;">${esc(ex.rule)}</p>`;
+    }
+  });
   document.getElementById("vmStatusSelect").addEventListener("change", function() {
     this.className = `status-select st-${this.value}`;
     syncVoucherModalInputs();
   });
   document.getElementById("vmRemarkInput").addEventListener("input", syncVoucherModalInputs);
+  document.getElementById("modalMarkOkBtn").addEventListener("click", () => {
+    if (activeExceptionIndex >= 0) {
+      document.getElementById("vmStatusSelect").value = "Checked";
+      syncVoucherModalInputs();
+      closeVoucherModal();
+    }
+  });
   document.getElementById("prevExcBtn").addEventListener("click", () => {
     syncVoucherModalInputs();
     if (activeExceptionIndex > 0) openExceptionModal(activeExceptionIndex - 1);
@@ -1985,16 +2402,170 @@
   document.getElementById("closeVoucherModalBtn").addEventListener("click", closeVoucherModal);
   document.getElementById("saveCloseVoucherBtn").addEventListener("click", closeVoucherModal);
 
+  function moveTableCursor(containerId, listKey, delta) {
+    const list = visibleLists[listKey];
+    if (!list || list.length === 0) return;
+    cursor[listKey] = Math.max(0, Math.min(list.length - 1, cursor[listKey] + delta));
+    const wrap = document.getElementById(containerId);
+    wrap.querySelectorAll("tr.kb-selected").forEach(r => r.classList.remove("kb-selected"));
+    const targetRow = wrap.querySelector(`tr[data-vispos="${cursor[listKey]}"]`);
+    if (targetRow) {
+      targetRow.classList.add("kb-selected");
+      targetRow.scrollIntoView({ block: "nearest" });
+    }
+  }
+
+  function quickMarkActiveItem(newStatus, focusRemark = false) {
+    const voucherOpen = !document.getElementById("voucherModalOverlay").classList.contains("hidden");
+    const drawerOpen = !document.getElementById("ledgerDrawerOverlay").classList.contains("hidden");
+
+    if (voucherOpen && activeExceptionIndex >= 0) {
+      const sel = document.getElementById("vmStatusSelect");
+      sel.value = newStatus;
+      sel.className = `status-select st-${newStatus}`;
+      syncVoucherModalInputs();
+      if (focusRemark) document.getElementById("vmRemarkInput").focus();
+      return;
+    }
+
+    if (drawerOpen && activeLedgerIndex >= 0) {
+      const sel = document.getElementById("ldStatusSelect");
+      sel.value = newStatus;
+      sel.className = `status-select st-${newStatus}`;
+      syncLedgerDrawerInputs();
+      if (focusRemark) document.getElementById("ldRemarkInput").focus();
+      return;
+    }
+
+    if (activeTab === "tbTab" && visibleLists.tbTab.length > 0) {
+      const pos = cursor.tbTab;
+      const idx = visibleLists.tbTab[pos];
+      state.ledgers[idx].status = newStatus;
+      updateProgressTracker();
+      if (!focusRemark && newStatus === "Checked" && pos < visibleLists.tbTab.length - 1) cursor.tbTab++;
+      renderTBTable();
+      if (focusRemark) document.getElementById(`tb-rem-${pos}`)?.focus();
+    } else if (activeTab === "classTab" && visibleLists.classTab.length > 0) {
+      const pos = cursor.classTab;
+      const idx = visibleLists.classTab[pos];
+      state.ledgers[idx].status = newStatus;
+      updateProgressTracker();
+      if (!focusRemark && newStatus === "Checked" && pos < visibleLists.classTab.length - 1) cursor.classTab++;
+      renderClassTable();
+      if (focusRemark) document.getElementById(`cls-rem-${pos}`)?.focus();
+    } else if (activeTab === "scrutinyTab" && visibleLists.scrutinyTab.length > 0) {
+      const pos = cursor.scrutinyTab;
+      const idx = visibleLists.scrutinyTab[pos];
+      state.exceptions[idx].status = newStatus;
+      updateProgressTracker();
+      if (!focusRemark && newStatus === "Checked" && pos < visibleLists.scrutinyTab.length - 1) cursor.scrutinyTab++;
+      renderScrutinyTable();
+      if (focusRemark) document.getElementById(`ls-rem-${pos}`)?.focus();
+    }
+  }
+
   document.addEventListener("keydown", e => {
+    const tag = document.activeElement?.tagName;
+    const isTyping = tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA";
+    const voucherOpen = !document.getElementById("voucherModalOverlay").classList.contains("hidden");
+    const drawerOpen = !document.getElementById("ledgerDrawerOverlay").classList.contains("hidden");
+
+    if (e.altKey && e.key.toLowerCase() === "s") {
+      e.preventDefault();
+      document.getElementById("saveSessionBtn")?.click();
+      return;
+    }
+
     if (e.key === "Escape") {
-      if (!document.getElementById("voucherModalOverlay").classList.contains("hidden")) closeVoucherModal();
-      else if (!document.getElementById("ledgerDrawerOverlay").classList.contains("hidden")) closeLedgerDrawer();
+      if (isTyping) { document.activeElement.blur(); return; }
+      if (voucherOpen) { closeVoucherModal(); return; }
+      if (drawerOpen) { closeLedgerDrawer(); return; }
+      return;
+    }
+
+    if (isTyping) {
+      if (e.key === "Enter" && tag === "INPUT" && document.activeElement.type === "text") {
+        e.preventDefault();
+        document.activeElement.blur();
+      }
+      return;
+    }
+
+    if (document.getElementById("workspace").classList.contains("hidden")) return;
+
+    if (voucherOpen) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); document.getElementById("prevExcBtn").click(); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); document.getElementById("nextExcBtn").click(); }
+      else if (e.key.toLowerCase() === "c") { e.preventDefault(); quickMarkActiveItem("Checked"); }
+      else if (e.key.toLowerCase() === "d") { e.preventDefault(); quickMarkActiveItem("ToBeDiscussed", true); }
+      else if (e.key.toLowerCase() === "p") { e.preventDefault(); quickMarkActiveItem("Pending"); }
+      else if (e.key.toLowerCase() === "r") { e.preventDefault(); document.getElementById("vmRemarkInput").focus(); }
+      return;
+    }
+
+    if (drawerOpen) {
+      if (e.key === "ArrowDown") { e.preventDefault(); moveTableCursor("ldTableWrap", "drawer", 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); moveTableCursor("ldTableWrap", "drawer", -1); }
+      else if (e.key === "Enter" && visibleLists.drawer.length > 0) { e.preventDefault(); openRawVoucherModal(visibleLists.drawer[cursor.drawer]); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); document.getElementById("prevLedgerBtn").click(); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); document.getElementById("nextLedgerBtn").click(); }
+      else if (e.key.toLowerCase() === "f") { e.preventDefault(); document.getElementById("ldFlagFilterBtn").click(); }
+      else if (e.key.toLowerCase() === "c") { e.preventDefault(); quickMarkActiveItem("Checked"); }
+      else if (e.key.toLowerCase() === "d") { e.preventDefault(); quickMarkActiveItem("ToBeDiscussed", true); }
+      else if (e.key.toLowerCase() === "p") { e.preventDefault(); quickMarkActiveItem("Pending"); }
+      else if (e.key.toLowerCase() === "r") { e.preventDefault(); document.getElementById("ldRemarkInput").focus(); }
+      return;
+    }
+
+    if (e.key === "1") { switchTab("tbTab"); return; }
+    if (e.key === "2") { switchTab("classTab"); return; }
+    if (e.key === "3") { switchTab("scrutinyTab"); return; }
+
+    if (e.key === "/") {
+      e.preventDefault();
+      if (activeTab === "tbTab") document.getElementById("tbSearch").focus();
+      else if (activeTab === "classTab") document.getElementById("clsSearch").focus();
+      else document.getElementById("lsSearch").focus();
+      return;
+    }
+
+    if (e.key.toLowerCase() === "f" && activeTab === "tbTab") {
+      e.preventDefault();
+      const sel = document.getElementById("tbFlagFilter");
+      sel.value = sel.value === "FLAGGED" ? "ALL" : "FLAGGED";
+      renderTBTable();
+      return;
+    }
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      const wrapId = activeTab === "tbTab" ? "tbTableWrap" : (activeTab === "classTab" ? "clsTableWrap" : "lsTableWrap");
+      moveTableCursor(wrapId, activeTab, 1);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      const wrapId = activeTab === "tbTab" ? "tbTableWrap" : (activeTab === "classTab" ? "clsTableWrap" : "lsTableWrap");
+      moveTableCursor(wrapId, activeTab, -1);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (activeTab === "tbTab" && visibleLists.tbTab.length > 0) openLedgerDrawer(visibleLists.tbTab[cursor.tbTab]);
+      else if (activeTab === "classTab" && visibleLists.classTab.length > 0) openLedgerDrawer(visibleLists.classTab[cursor.classTab]);
+      else if (activeTab === "scrutinyTab" && visibleLists.scrutinyTab.length > 0) openExceptionModal(visibleLists.scrutinyTab[cursor.scrutinyTab]);
+    } else if (e.key.toLowerCase() === "c") {
+      e.preventDefault();
+      quickMarkActiveItem("Checked");
+    } else if (e.key.toLowerCase() === "d") {
+      e.preventDefault();
+      quickMarkActiveItem("ToBeDiscussed", true);
+    } else if (e.key.toLowerCase() === "p") {
+      e.preventDefault();
+      quickMarkActiveItem("Pending");
+    } else if (e.key.toLowerCase() === "r") {
+      e.preventDefault();
+      const prefix = activeTab === "tbTab" ? "tb" : (activeTab === "classTab" ? "cls" : "ls");
+      document.getElementById(`${prefix}-rem-${cursor[activeTab]}`)?.focus();
     }
   });
 
-  // ---------------------------------------------------------
-  // SAVE / RESUME AUDIT SESSION & CSV EXPORTS
-  // ---------------------------------------------------------
   document.getElementById("saveSessionBtn").addEventListener("click", () => {
     const blob = new Blob([JSON.stringify(state)], { type: "application/json" });
     const a = document.createElement("a");
@@ -2069,25 +2640,21 @@
     ]);
     const allQ = [...ledgerQueries, ...txnQueries];
     if (allQ.length === 0) {
-      showStatus("No items are marked 'To Be Discussed' yet. Mark items during review to generate a Client Query Sheet.", true);
+      showStatus("No items marked 'To Be Discussed' yet. Press D on any item to mark it for client discussion.", true, false);
       return;
     }
     downloadCSV(`Client_Audit_Queries_${state.config.fy}.csv`, [hdr, ...allQ]);
   });
 
-  // Tabs & Filters
   document.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      ["tbTab", "classTab", "scrutinyTab"].forEach(id =>
-        document.getElementById(id).classList.toggle("hidden", btn.dataset.tab !== id)
-      );
-    });
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab, false));
   });
 
   ["tbSearch", "tbNatureFilter", "tbFlagFilter", "tbStatusFilter"].forEach(id =>
     document.getElementById(id).addEventListener("input", renderTBTable)
+  );
+  ["clsSearch", "clsStatusFilter"].forEach(id =>
+    document.getElementById(id).addEventListener("input", renderClassTable)
   );
   ["lsSearch", "lsRiskFilter", "lsCatFilter", "lsStatusFilter"].forEach(id =>
     document.getElementById(id).addEventListener("input", renderScrutinyTable)
@@ -2096,39 +2663,85 @@
     document.getElementById("setupPanel").classList.toggle("hidden");
   });
 
-  function showStatus(msg, isErr = false) {
+  document.getElementById("masterFile").addEventListener("change", () => { filesDirty = true; });
+  document.getElementById("daybookFile").addEventListener("change", () => { filesDirty = true; });
+
+  function showStatus(msg, isErr = false, hideWorkspaceOnErr = true) {
     const bar = document.getElementById("statusBar");
     bar.style.display = "block";
     bar.className = isErr ? "status-err" : "status-ok";
     bar.textContent = msg;
+    if (isErr && hideWorkspaceOnErr) {
+      document.getElementById("workspace").classList.add("hidden");
+    }
   }
 
-  // Run Audit on Uploaded XML Files
-  document.getElementById("runAuditBtn").addEventListener("click", async () => {
-    const mFile = document.getElementById("masterFile").files[0];
-    const dFile = document.getElementById("daybookFile").files[0];
-    if (!mFile || !dFile) {
-      showStatus("Please upload both Master.xml and DayBook.xml exported from Tally.", true);
+  function recalculateFromCache() {
+    if (!cachedMasterDoc || !cachedDaybookDoc) {
+      showStatus("No Tally XML files cached in memory yet. Please upload Master.xml and DayBook.xml first.", true, false);
       return;
     }
     try {
-      showStatus("Running behavioral ledger classification & statutory scrutiny locally...");
+      const config = getConfig();
+      const snapshot = captureReviewSnapshot();
+      const masterData = parseMasters(cachedMasterDoc);
+      const result = runFullAudit(cachedDaybookDoc, masterData, config, snapshot);
+
+      state = { version: "2.4", companyName: masterData.companyName, config, ...result };
+      document.getElementById("setupPanel").classList.add("hidden");
+      showStatus(`Recalculated with Materiality ₹${fmtINR(config.matLimit)} & Capex Limit ₹${fmtINR(config.capexLimit)}. Existing statuses & remarks preserved.`);
+      renderWorkspace();
+    } catch (err) {
+      showStatus(err.message, true, false);
+    }
+  }
+
+  // Live Threshold Bar Recalculate Handler
+  document.getElementById("quickRecalcBtn").addEventListener("click", () => {
+    document.getElementById("cfgMat").value = document.getElementById("quickMatInput").value;
+    document.getElementById("cfgCapex").value = document.getElementById("quickCapexInput").value;
+    recalculateFromCache();
+  });
+
+  // Main Run / Recalculate Handler
+  document.getElementById("runAuditBtn").addEventListener("click", async () => {
+    const mFile = document.getElementById("masterFile").files[0];
+    const dFile = document.getElementById("daybookFile").files[0];
+
+    // If files are already cached and user didn't pick new ones, recalculate immediately
+    if (!filesDirty && cachedMasterDoc && cachedDaybookDoc) {
+      recalculateFromCache();
+      return;
+    }
+
+    if (!mFile || !dFile) {
+      showStatus("Missing Required Files: Please select both Master.xml and DayBook.xml exported from Tally.", true);
+      return;
+    }
+
+    try {
       const config = getConfig();
       const [mDoc, dDoc] = await Promise.all([readAndCleanTallyXML(mFile), readAndCleanTallyXML(dFile)]);
-      const masterData = parseMasters(mDoc);
-      const result = runFullAudit(dDoc, masterData, config);
+      validateUploadedPair(mDoc, mFile.name, dDoc, dFile.name, config);
 
-      state = { version: "2.0", companyName: masterData.companyName, config, ...result };
+      cachedMasterDoc = mDoc;
+      cachedDaybookDoc = dDoc;
+      filesDirty = false;
+
+      const masterData = parseMasters(cachedMasterDoc);
+      const result = runFullAudit(cachedDaybookDoc, masterData, config, null);
+
+      state = { version: "2.4", companyName: masterData.companyName, config, ...result };
       document.getElementById("setupPanel").classList.add("hidden");
       document.getElementById("toggleSetupBtn").classList.remove("hidden");
-      showStatus(`Audit complete! Scanned ${result.stats.voucherCount} vouchers across ${result.stats.ledgerCount} ledgers.`);
+      showStatus(`Audit complete! Verified ${result.stats.ledgerCount} ledgers and ${result.stats.voucherCount} vouchers (Materiality: ₹${fmtINR(config.matLimit)} | Capex Limit: ₹${fmtINR(config.capexLimit)}).`);
       renderWorkspace();
     } catch (err) {
       showStatus(err.message, true);
     }
   });
 
-  // Built-in Rich FY 24-25 Demo Company
+  // Built-in Demo Company
   document.getElementById("loadSampleBtn").addEventListener("click", () => {
     const config = getConfig();
     const sampleMaster = `<ENVELOPE>
@@ -2137,54 +2750,52 @@
       <LEDGER NAME="ICICI Bank Current A/c"><PARENT>Bank Accounts</PARENT><OPENINGBALANCE>-640000.00</OPENINGBALANCE></LEDGER>
       <LEDGER NAME="Share Capital"><PARENT>Capital Account</PARENT><OPENINGBALANCE>820000.00</OPENINGBALANCE></LEDGER>
       <LEDGER NAME="Sales Account"><PARENT>Sales Accounts</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
-      <LEDGER NAME="Repairs &amp; Maintenance"><PARENT>Indirect Expenses</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
+      <LEDGER NAME="Output IGST"><PARENT>Duties & Taxes</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
+      <LEDGER NAME="Input IGST (Capital Goods)"><PARENT>Duties & Taxes</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
+      <LEDGER NAME="TDS Payable 194C"><PARENT>Duties & Taxes</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
+      <LEDGER NAME="TCS Payable 206C"><PARENT>Duties & Taxes</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
+      <LEDGER NAME="Plant & Machinery"><PARENT>Fixed Assets</PARENT><OPENINGBALANCE>-1500000.00</OPENINGBALANCE></LEDGER>
+      <LEDGER NAME="Repairs & Maintenance"><PARENT>Indirect Expenses</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
       <LEDGER NAME="Insurance Expenses"><PARENT>Indirect Expenses</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
-      <LEDGER NAME="Rates &amp; Taxes"><PARENT>Indirect Expenses</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
-      <LEDGER NAME="Staff Welfare Expenses"><PARENT>Indirect Expenses</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
-      <LEDGER NAME="Apex Traders (Debtor)"><PARENT>Sundry Debtors</PARENT><OPENINGBALANCE>0</OPENINGBALANCE><INCOMETAXNUMBER>AABCA1234F</INCOMETAXNUMBER></LEDGER>
-      <LEDGER NAME="Metro Transport Co."><PARENT>Sundry Creditors</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
-      <LEDGER NAME="Director Loan A/c"><PARENT>Unsecured Loans</PARENT><OPENINGBALANCE>0</OPENINGBALANCE></LEDGER>
+      <LEDGER NAME="Apex Traders (Debtor)"><PARENT>Sundry Debtors</PARENT><OPENINGBALANCE>-250000.00</OPENINGBALANCE><INCOMETAXNUMBER>AABCA1234F</INCOMETAXNUMBER></LEDGER>
+      <LEDGER NAME="Bharat Steel Works (Creditor)"><PARENT>Sundry Creditors</PARENT><OPENINGBALANCE>0</OPENINGBALANCE><INCOMETAXNUMBER>AAACB9876K</INCOMETAXNUMBER></LEDGER>
     </ENVELOPE>`;
 
     const sampleDaybook = `<ENVELOPE>
-      <VOUCHER><DATE>20240612</DATE><VOUCHERTYPENAME>Purchase</VOUCHERTYPENAME><VOUCHERNUMBER>PUR-19</VOUCHERNUMBER><NARRATION>Purchased 2 HP Laptops for accounts team</NARRATION>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Repairs &amp; Maintenance</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-68000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>ICICI Bank Current A/c</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>68000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+      <VOUCHER><DATE>20240531</DATE><VOUCHERTYPENAME>Journal</VOUCHERTYPENAME><VOUCHERNUMBER>RKL/MAY/088</VOUCHERNUMBER><NARRATION>ALUMINIUM SHEET FOR PLANT</NARRATION>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Plant & Machinery</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-15500.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Input IGST (Capital Goods)</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-2790.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Bharat Steel Works (Creditor)</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>18290.00</AMOUNT></ALLLEDGERENTRIES.LIST>
       </VOUCHER>
-      <VOUCHER><DATE>20250210</DATE><VOUCHERTYPENAME>Payment</VOUCHERTYPENAME><VOUCHERNUMBER>PAY-142</VOUCHERNUMBER><NARRATION>Annual fire &amp; burglary insurance policy for 12 months wef Feb 2025</NARRATION>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Insurance Expenses</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-36000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>ICICI Bank Current A/c</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>36000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+      <VOUCHER><DATE>20240615</DATE><VOUCHERTYPENAME>Journal</VOUCHERTYPENAME><VOUCHERNUMBER>RKL/JUN/14</VOUCHERNUMBER><NARRATION>Routine annual servicing & cartridge refill</NARRATION>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Plant & Machinery</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-18500.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Bharat Steel Works (Creditor)</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>18500.00</AMOUNT></ALLLEDGERENTRIES.LIST>
       </VOUCHER>
-      <VOUCHER><DATE>20240818</DATE><VOUCHERTYPENAME>Payment</VOUCHERTYPENAME><VOUCHERNUMBER>PAY-61</VOUCHERNUMBER><NARRATION>Cash freight paid part 1</NARRATION>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Metro Transport Co.</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-8000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Cash</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>8000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+      <VOUCHER><DATE>20240710</DATE><VOUCHERTYPENAME>Sales</VOUCHERTYPENAME><VOUCHERNUMBER>INV-204</VOUCHERNUMBER><NARRATION>Industrial carbon dispatch with IGST & TCS</NARRATION>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Apex Traders (Debtor)</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-118118.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Sales Account</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>100000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Output IGST</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>18000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>TCS Payable 206C</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>118.00</AMOUNT></ALLLEDGERENTRIES.LIST>
       </VOUCHER>
-      <VOUCHER><DATE>20240818</DATE><VOUCHERTYPENAME>Payment</VOUCHERTYPENAME><VOUCHERNUMBER>PAY-62</VOUCHERNUMBER><NARRATION>Cash freight paid part 2</NARRATION>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Metro Transport Co.</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-5500.00</AMOUNT></ALLLEDGERENTRIES.LIST>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Cash</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>5500.00</AMOUNT></ALLLEDGERENTRIES.LIST>
-      </VOUCHER>
-      <VOUCHER><DATE>20241005</DATE><VOUCHERTYPENAME>Receipt</VOUCHERTYPENAME><VOUCHERNUMBER>REC-30</VOUCHERNUMBER><NARRATION>Advance received from customer against future supply</NARRATION>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>ICICI Bank Current A/c</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-125000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Apex Traders (Debtor)</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>125000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
-      </VOUCHER>
-      <VOUCHER><DATE>20241122</DATE><VOUCHERTYPENAME>Payment</VOUCHERTYPENAME><VOUCHERNUMBER>PAY-98</VOUCHERNUMBER><NARRATION>Paid GST late fee and interest on delayed return</NARRATION>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Rates &amp; Taxes</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-6400.00</AMOUNT></ALLLEDGERENTRIES.LIST>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>ICICI Bank Current A/c</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>6400.00</AMOUNT></ALLLEDGERENTRIES.LIST>
-      </VOUCHER>
-      <VOUCHER><DATE>20250115</DATE><VOUCHERTYPENAME>Journal</VOUCHERTYPENAME><VOUCHERNUMBER>JV-41</VOUCHERNUMBER><NARRATION></NARRATION>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Staff Welfare Expenses</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-45000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
-        <ALLLEDGERENTRIES.LIST><LEDGERNAME>ICICI Bank Current A/c</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>45000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+      <VOUCHER><DATE>20240818</DATE><VOUCHERTYPENAME>Journal</VOUCHERTYPENAME><VOUCHERNUMBER>JV-88</VOUCHERNUMBER><NARRATION>Purchased 2 HP Laptops for accounts team</NARRATION>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Repairs & Maintenance</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-68000.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>TDS Payable 194C</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>680.00</AMOUNT></ALLLEDGERENTRIES.LIST>
+        <ALLLEDGERENTRIES.LIST><LEDGERNAME>Bharat Steel Works (Creditor)</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>67320.00</AMOUNT></ALLLEDGERENTRIES.LIST>
       </VOUCHER>
     </ENVELOPE>`;
 
     const parser = new DOMParser();
-    const masterData = parseMasters(parser.parseFromString(sampleMaster, "text/xml"));
-    const result = runFullAudit(parser.parseFromString(sampleDaybook, "text/xml"), masterData, config);
+    cachedMasterDoc = parser.parseFromString(sampleMaster, "text/xml");
+    cachedDaybookDoc = parser.parseFromString(sampleDaybook, "text/xml");
+    filesDirty = false;
 
-    state = { version: "2.0", companyName: "Demo Manufacturing Pvt Ltd", config, ...result };
+    const masterData = parseMasters(cachedMasterDoc);
+    const result = runFullAudit(cachedDaybookDoc, masterData, config, null);
+
+    state = { version: "2.4", companyName: "Demo Manufacturing Pvt Ltd", config, ...result };
     document.getElementById("setupPanel").classList.add("hidden");
     document.getElementById("toggleSetupBtn").classList.remove("hidden");
-    showStatus("Loaded FY 2024–25 Demo Company! Click any Trial Balance row or Scrutiny Flag to test the interactive drill-down.");
+    showStatus("Loaded FY 2024–25 Demo Company! Adjust Materiality or Capex Limit right on the top bar anytime.");
     renderWorkspace();
   });
 </script>
